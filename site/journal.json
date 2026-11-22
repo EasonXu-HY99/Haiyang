@@ -2515,5 +2515,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-11-22",
+  "slug": "2026-11-22-ai-briefing",
+  "title": "AI that calls, searches and speaks: three practical developments",
+  "scope": "22 November 2026 · Asia/Shanghai (UTC+8). Recent-week review of original reports published on 19–20 November; these are not same-day launch claims.",
+  "summary": "Google explains Gemini-powered business calls, NeuML explores compact retrieval models, and Metric-AI releases streaming Armenian speech synthesis.",
+  "intro": "Useful AI progress also happens outside the race for the largest general-purpose model. This weekend's selection examines three specific jobs: arranging something over a telephone, finding a relevant document and reading text aloud in an underserved language. The latest searches did not establish enough distinct, verified announcements within the past 24 hours for a full breaking-news edition. Instead, this AI-assisted news digest highlights three recent reports that have not appeared in this journal, with their original publication dates. Publisher claims are separated from editorial analysis, and the proposed evaluation ideas are not accounts of personal testing.",
+  "items": [
+    {
+      "date": "2026-11-20",
+      "title": "Google explains how Duplex now handles calls through Tasks in Gemini",
+      "news": "Google's November 20 research article describes Duplex's integration into Tasks in Gemini during that week. It traces a move from narrowly trained telephone systems to a Gemini-based stack combining understanding, planning and dialogue. Free-text requests can specify multiple constraints, such as appointment timing. Google says calls begin with disclosure that an automated Google system is calling, and businesses can opt out. Its discussion also emphasizes the difficulty of background noise, conversational pauses and knowing when to stop speaking.",
+      "analysis": "The practical opportunity is completing a request when a business has a telephone but no usable booking interface. A useful evaluation would track whether the final arrangement preserves every user constraint, including what should happen if the preferred option is unavailable. An assistant should distinguish an inquiry from a confirmed booking and retain the details needed to resolve a misunderstanding. For developers, a successful speech transcript is only one part of the outcome: the person answering must also understand the request and have an effective way to decline. The research article explains the system's direction; it should not be read as a guarantee of availability for every account, region or business category.",
+      "source": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
+      "sourceLabel": "Google Research · Duplex and Tasks in Gemini"
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Atto explores how small a useful retrieval model can be",
+      "news": "NeuML introduced Atto on November 19, presenting compact models for dense, sparse and token-level retrieval. Its reported evaluation uses three BEIR datasets: ArguAna, NFCorpus and SciFact. One 90,000-parameter dense configuration averages 0.4257 nDCG@10, compared with 0.4802 for the listed MiniLM baseline. The article also includes an 840-parameter late-interaction configuration, while explicitly cautioning that this does not make it a replacement for larger general-purpose embedding models. The release links model variants and usage examples.",
+      "analysis": "A small encoder could be attractive for searching a focused collection of technical notes, but the deployment decision needs more than a parameter count. Build a query set containing abbreviations, exact identifiers and paraphrases, then inspect which useful documents reach the first results page. Keep a lexical search baseline so that semantic matching earns its place. Measure indexing time, query latency and the size of the saved representations separately. The smallest model may produce a retrieval system whose document storage or scoring work is still substantial. Three benchmark datasets provide an initial signal; terminology and document structure in a different collection can change the outcome.",
+      "source": "https://huggingface.co/blog/NeuML/introducing-atto",
+      "sourceLabel": "NeuML · Atto announcement and evaluation"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "OhanTTS adds streaming speech focused on Armenian",
+      "news": "Metric-AI's November 20 announcement introduces OhanTTS-v0.1, an Armenian-focused text-to-speech model supporting eight languages. The team reports 331 milliseconds to first audio for one client over local HTTP on a shared NVIDIA GB10. Audio streams incrementally, but the complete input text must arrive first; streamed text input remains future work. The release uses CC BY-NC 4.0 and documents an approximately 20-second output limit per request, pronunciation issues and sensitivity to reference-recording quality.",
+      "analysis": "This offers a concrete starting point for non-commercial Armenian reading and accessibility prototypes. A meaningful trial should involve fluent listeners checking names, punctuation and switches between languages, rather than relying only on an automatic transcription score. Test the pause a listener experiences from submitting text to hearing speech, and repeat under realistic network and server load. For longer passages, inspect whether splitting sentences changes rhythm or meaning. Reference voice cloning also needs the speaker's permission, as the publisher requests. The non-commercial licence matters when deciding where a prototype can go next; an available model download does not by itself authorize a commercial service.",
+      "source": "https://huggingface.co/blog/Metric-AI/ohan-tts",
+      "sourceLabel": "Metric-AI · OhanTTS release, measurements and limitations"
+    }
+  ],
+  "takeaway": "Each development solves a different part of an application, so its success should be measured at that boundary. For a calling assistant, verify the agreed outcome. For retrieval, check whether the relevant evidence is actually found. For speech, assess intelligibility and waiting time with the people who will listen. Save failures alongside successful examples: they often reveal whether the next improvement belongs in the model, the surrounding software or the way the task is specified.",
+  "visual": {
+    "focus": "Where does useful AI become a dependable result?",
+    "branches": [
+      {
+        "label": "Call",
+        "detail": "Duplex: preserve constraints and confirm what the business agreed to."
+      },
+      {
+        "label": "Find",
+        "detail": "Atto: compare relevant results, index storage and query latency."
+      },
+      {
+        "label": "Speak",
+        "detail": "OhanTTS: test intelligibility, waiting time and longer passages."
+      }
+    ]
+  }
 }
 ]
