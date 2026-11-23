@@ -2567,5 +2567,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-11-23",
+  "slug": "2026-11-23-ai-briefing",
+  "title": "GLM-5.4 arrives as coding agents gain clearer comparisons and team defaults",
+  "scope": "23 November 2026 · Asia/Shanghai (UTC+8). Today's GLM-5.4 announcement, plus explicitly dated recent-week updates from GitHub on 17 and 18 November.",
+  "summary": "Z.ai introduces a looped flagship model, GitHub compares agent harnesses under matched settings, and Copilot adds shared plugin defaults for teams.",
+  "intro": "A coding assistant's behavior depends on more than the model selected in a menu. Today's GLM-5.4 announcement changes the model architecture; two useful GitHub updates from the past week address the environment around it. Together, they offer three different questions for a developer: what capability is available now, how fairly was it compared, and which configuration will colleagues actually receive? This AI-assisted news digest uses the original announcements and labels the older items as recent-week reviews. Publisher results remain attributed claims, and the evaluation suggestions are editorial analysis rather than personal test results.",
+  "items": [
+    {
+      "date": "2026-11-23",
+      "title": "GLM-5.4 reuses layers to increase computational depth",
+      "news": "Z.ai announced GLM-5.4 on November 23 as its first flagship Loop Transformer. The company says it adapts a pretrained base and runs a shared block of 28 layers for two iterations. Its release describes gated updates and cache-sharing changes intended to keep repeated computation practical. Z.ai also acknowledges that the model can spend excessively long periods reasoning. The announcement lists access through its Coding Plan, ZCode and chat; API access is marked coming soon, and weight release is a future plan following safety hardening.",
+      "analysis": "The practical question is whether extra internal computation produces a more useful completed artifact within an acceptable wait. A bounded trial could ask the assistant to repair a multi-file defect, with a known acceptance test and a fixed time budget. Compare correctness, elapsed time and the amount of manual correction required. The architecture description alone cannot answer those questions for a particular repository. Keep the distinction between hosted access and downloadable weights visible when planning an integration. Likewise, demonstrations of games or engineering artifacts are examples of what the publisher produced, not evidence that every generated design is valid. Independent checks remain necessary before treating an output as finished work.",
+      "source": "https://z.ai/blog/glm-5.4",
+      "sourceLabel": "Z.ai · GLM-5.4 launch and architecture report"
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Recent-week review: compare agent environments with the model held fixed",
+      "news": "GitHub's November 17 changelog introduces a public-preview harness comparison view alongside Terminal-Bench-Science 0.1. The view compares Copilot CLI, Claude Code and Codex CLI using exact model matches at medium reasoning effort. It displays resolution rate and average cost per task, with run-to-run variation and approximate bootstrap intervals for paired differences. Unmatched configurations are excluded. The science benchmark extends the site's coverage to research workflows across several disciplines.",
+      "analysis": "This helps separate a change in the model from a change in the software that supplies its tools and instructions. When assessing an agent migration, first keep the model and effort setting stable, then run the same tasks under each environment. Save unsuccessful attempts as carefully as successes: early stopping can lower apparent cost while leaving work incomplete. A chart's uncertainty ranges are also useful reminders to inspect small differences cautiously. These remain GitHub-published measurements under a specified setup. A team with different permissions, repositories or dependencies should reproduce the tasks that matter to it before assuming the ordering will carry over. Record the environment version so the comparison can be repeated later.",
+      "source": "https://github.blog/changelog/2026-11-17-github-copilot-benchmarks-site-adds-harness-comparisons/",
+      "sourceLabel": "GitHub · Harness comparisons and science benchmark preview"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Recent-week review: Copilot teams can share plugin defaults",
+      "news": "On November 18, GitHub announced general availability of team customizations for Copilot Business and Enterprise. Team maintainers and organization owners can select approved Agent Plugins as defaults for direct team members across VS Code, the Copilot app and Copilot CLI. Child teams do not inherit these defaults. Members may disable a team plugin where policy permits, while enterprise and organization policies continue to control allowed, required and blocked plugins.",
+      "analysis": "A shared starting configuration can reduce the repeated setup that makes two colleagues' assistants behave differently. A sensible rollout would begin with a small team, document the selected plugins and compare the effective client configuration with the intended defaults. Check direct membership separately from nested membership, and verify that existing policy still produces the expected result. Shared defaults are a distribution mechanism; they do not establish that a plugin is appropriate for every project or that every member is using it. Keep ownership and an update process clear, particularly when a plugin introduces tools or instructions that influence an agent's actions. That makes later behavior changes easier to trace.",
+      "source": "https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team/",
+      "sourceLabel": "GitHub · Team customizations release"
+    }
+  ],
+  "takeaway": "Treat the model, the agent environment and the effective team configuration as separate entries in an evaluation record. Change one at a time when diagnosing a regression. A stronger model can still work poorly with unsuitable tools, and consistent defaults can still distribute an unsuitable choice. The useful result is a workflow whose behavior can be explained, reproduced and checked against the task's actual requirements.",
+  "visual": {
+    "focus": "Three layers to check before adopting a coding agent update",
+    "branches": [
+      {
+        "label": "Model",
+        "detail": "GLM-5.4: distinguish current access from planned releases; measure completed work."
+      },
+      {
+        "label": "Environment",
+        "detail": "Harness comparisons: keep model and effort fixed, then compare outcomes and cost."
+      },
+      {
+        "label": "Configuration",
+        "detail": "Team defaults: verify direct membership, effective plugins and governing policy."
+      }
+    ]
+  }
 }
 ]
