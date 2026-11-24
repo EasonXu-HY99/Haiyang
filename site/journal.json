@@ -2619,5 +2619,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-11-24",
+  "slug": "2026-11-24-ai-briefing",
+  "title": "Making AI work traceable: usage identities, task states and connected tools",
+  "scope": "24 November 2026 · Asia/Shanghai (UTC+8). Two GitHub announcements dated 23 November, plus a recent-week review of the 18 November connector update. The reporting schema change takes effect on 1 December.",
+  "summary": "GitHub adds stable account IDs to AI usage exports, introduces issue states that agents can act on, and expands Copilot's connected services.",
+  "intro": "The less visible parts of an AI workflow often determine whether a team can operate it reliably. Can a cost report identify the right account after a rename? Can an agent distinguish work awaiting review from work ready to start? Can it reach the external information a task actually requires? Today's AI-assisted news digest examines three practical GitHub updates addressing those questions. Two announcements are dated November 23; the connector release is an explicitly dated look back at November 18. The suggested checks are editorial analysis, not claims that these features have been tested in the author's workplace.",
+  "items": [
+    {
+      "date": "2026-11-23",
+      "title": "Prepare AI usage parsers for a new account identifier",
+      "news": "GitHub announced that on December 1, reports containing a username column will gain an adjacent user_id column. This affects detailed, AI and premium-request usage exports, including REST API exports; summarized reports stay unchanged. Later columns shift one position. The identifier covers bot accounts and helps track renamed or deleted accounts, while unattributed usage has an empty value. GitHub recommends selecting columns by header name rather than position. Separately reported deleted accounts may also create small rounding differences in summed totals.",
+      "analysis": "For a team tracking AI adoption, the immediate action is to inspect its import logic before the effective date. A spreadsheet formula or parser that assumes a fixed column number can silently read the wrong field after a schema change. Test an example containing an extra column, a renamed account and a missing identifier, then verify the resulting totals and mappings. Preserve the original export alongside transformed data so discrepancies can be investigated. An account identifier helps correlate records, but an empty value should remain explicitly unattributed instead of being guessed. Access to usage reports should also match the sensitivity of the account-level activity they reveal.",
+      "source": "https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1/",
+      "sourceLabel": "GitHub · Usage report schema announcement"
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Issue states become shared context for people and agents",
+      "news": "GitHub's November 23 public preview adds issue statuses and repository boards. Agents can read and update status through GraphQL, REST and MCP, and status changes can trigger Copilot automations. The release describes automatic transitions: assigning an agent moves an issue to In progress, while linking an open pull request moves it to In review. Repository boards can group issues by status, with dragging between columns updating that status. Matching status values can synchronize with a GitHub Project.",
+      "analysis": "A richer state can help an assistant avoid starting work that is already being reviewed. It also makes the definition of a transition worth documenting. In progress establishes that work has been assigned or started; it does not establish that the result is correct. Before connecting an automation, choose a small test repository and observe which events change the state, including manual moves and linked pull requests. Check that one transition does not launch duplicate work when several integrations react to it. Keep the acceptance criteria in the issue itself and require evidence before treating a task as complete. The preview adds coordination signals, while the team still defines what those signals mean operationally.",
+      "source": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/",
+      "sourceLabel": "GitHub · Issue statuses and repository boards preview"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Recent-week review: Copilot adds eight service connectors",
+      "news": "GitHub's November 18 update adds public-preview connectors for Box, Buildkite, Calendly, ClickUp, Mixpanel, Supabase, Webflow and Wix. These use GitHub-verified MCP servers and are available across Copilot surfaces. The announcement gives examples such as inspecting a failed build or consulting a database schema before drafting a migration. Business and Enterprise users need the Editor preview features policy enabled, and individually configured MCP allowlists may need additions. Some services also require approval on their own side.",
+      "analysis": "Connected context can reduce the copying that otherwise separates an agent from the evidence it needs. Start with one bounded task, such as explaining a failed build, and verify that the connector returns the intended project's data. Distinguish reading information from changing it when selecting permissions and describing the task. The existence of a connector does not establish access for every user, nor does it make every available action appropriate. Record which service supplied a fact and when it was retrieved, especially if the assistant later proposes a code or schema change. That record makes a misleading result easier to trace to stale data, an incorrect project selection or the agent's interpretation.",
+      "source": "https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot/",
+      "sourceLabel": "GitHub · New Copilot connectors and availability"
+    }
+  ],
+  "takeaway": "These updates make identity, progress and external context easier to expose to an AI workflow. Their value depends on preserving meaning as information moves between systems. A stable ID should map to the right account, a state change should represent the intended event, and a connector response should come from the correct project. Small, repeatable checks at those boundaries can prevent errors that a more capable language model alone would not resolve.",
+  "visual": {
+    "focus": "Three boundaries to verify in an AI workflow",
+    "branches": [
+      {
+        "label": "Identity",
+        "detail": "Usage exports: read headers and retain missing-account cases explicitly."
+      },
+      {
+        "label": "Progress",
+        "detail": "Issue states: test transitions and prevent duplicate automated work."
+      },
+      {
+        "label": "Context",
+        "detail": "Connectors: verify project scope, permissions and the source of each fact."
+      }
+    ]
+  }
 }
 ]
