@@ -2671,5 +2671,49 @@
       }
     ]
   }
+},
+{
+  "date": "2026-11-25",
+  "slug": "2026-11-25-ai-briefing",
+  "title": "Model migrations, proof rewards and a faster schedule for looped inference",
+  "scope": "25 November 2026 · Asia/Shanghai (UTC+8). QwenCloud's change took effect today at 10:00 UTC+8; both research reports were published on 24 November.",
+  "summary": "Qwen retires a preview endpoint without breaking its identifier, FineProofEnvs reports gains with an imperfect judge, and Loop-Behind explores parallel execution of recurrent layers.",
+  "intro": "Today's selection spans an immediate deployment change and two small-model research reports. The shared lesson is to inspect what a measurement or interface actually represents. A working model identifier may now route elsewhere, a high proof score may still contain errors, and faster decoding may come from scheduling rather than less computation. This AI-assisted news digest draws on the provider's changelog and the researchers' own reports. Performance figures are attributed to their authors; the practical evaluation ideas are editorial analysis, not claims of independent reproduction.",
+  "items": [
+    {
+      "date": "2026-11-25",
+      "title": "Qwen's preview identifier now routes to the production model",
+      "news": "QwenCloud says qwen4-max-preview retired at 10:00 on November 25, UTC+8. The old identifier remains callable, but requests are automatically routed to qwen4-max. Usage accounting and credit deductions follow the production model, and the preview discount no longer applies. The provider advises changing the configured identifier to qwen4-max. This is a change in routing and charging behavior, distinct from the earlier model launch.",
+      "analysis": "A successful request is therefore insufficient evidence that an application is still using its original model and commercial terms. Review configuration files, scheduled jobs and evaluation scripts for the preview name, then compare a small set of representative requests after the migration. Preserve response metadata and usage records wherever the provider exposes them. For budgets, use the current production rate rather than projecting from discounted preview usage. If an application depends on a particular output format or tool-calling behavior, recheck those expectations explicitly. Silent compatibility at the endpoint can be useful operationally, but it should not hide a dependency change from the people maintaining the application.",
+      "source": "https://docs.qwencloud.com/changelog/models",
+      "sourceLabel": "QwenCloud · November 25 model retirement notice"
+    },
+    {
+      "date": "2026-11-24",
+      "title": "FineProofEnvs reports better proof scores and documents judge weaknesses",
+      "news": "FineEnvs published a reinforcement-learning replication using Qwen3.5-2B, without supervised fine-tuning, on November 24. After 500 updates, the authors report a normalized held-out rubric score rising from 0.217 to 0.407 across 64 problems with four attempts each. They release the model, environment, logs and evaluation attempts. Crucially, two of four manually inspected full-mark proofs still contained false statements. The authors identify the small evaluation set, one training run and one judge family as limitations.",
+      "analysis": "The useful contribution includes the evidence needed to examine a result, rather than only its headline improvement. Anyone reusing this approach should read a sample of the highest-scoring outputs and inspect the judge's reasoning before treating reward as correctness. A second automated grader can offer a comparison, but agreement is not a substitute for checking the mathematical argument. This distinction also applies to non-mathematical agent training: the reward may favor a convincing artifact that only partially satisfies the task. Keep held-out examples separate from training, investigate near-duplicates and record where human review disagrees. The report is an experiment in plain-language proof generation, not a guarantee of formally verified proofs.",
+      "source": "https://huggingface.co/blog/FineEnvs/fineproofenvs-rl-2b-prover",
+      "sourceLabel": "FineEnvs · FineProofEnvs experiment and limitations"
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Loop-Behind moves extra recurrent work off the serial decoding path",
+      "news": "Xijie Gong and Tonghan Wang's November 24 report studies where repeated layers help looped language models. On Dory-4B, their experiments attribute most of the measured extra-loop benefit to deeper key-value states used by later tokens. Loop-Behind emits a token after its first loop and overlaps remaining work with subsequent tokens. The authors report retaining most multi-loop accuracy without retraining and release a vLLM implementation. They caution that the pattern did not hold for every tested architecture and that the extra arithmetic remains.",
+      "analysis": "For inference developers, this is a scheduling idea worth evaluating on supported models rather than a universal acceleration switch. Compare latency and accuracy under the same prompts, hardware and workload, including more than one concurrency level. An optimization that reduces waiting on memory can help less when arithmetic already dominates execution time. The published code and architectural boundaries are therefore central to deciding whether a trial is relevant. This also adds nuance to recent interest in looped models: repeating a block can affect information available to future tokens, so the timing of those repeats matters. The diagram illustrates that change in execution order; it does not establish a speedup for unrelated production models.",
+      "source": "https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i",
+      "sourceLabel": "Xijie Gong and Tonghan Wang · Loop-Behind research report"
+    }
+  ],
+  "takeaway": "Before acting on an AI update, identify what changed and what stayed measurable. For the Qwen migration, inspect the resolved service and usage accounting. For reward-based training, inspect the gap between the score and a correct answer. For inference research, inspect which resource limits the workload. Keeping those distinctions explicit makes a release easier to evaluate without turning a promising result into a broader claim than its evidence supports.",
+  "cover": {
+    "src": "https://raw.githubusercontent.com/XijieGo/LoopBehind/main/assets/figure3.png",
+    "alt": "Loop-Behind authors' diagram comparing serial extra loops with loops executed in parallel behind token readout.",
+    "caption": "Figure 3 from the Loop-Behind repository: the extra loop is scheduled alongside later-token work. Original figure, unchanged. Repository licence: Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0).",
+    "credit": "Copyright 2026 Loop-Behind Contributors · Apache-2.0",
+    "source": "https://github.com/XijieGo/LoopBehind",
+    "width": 1548,
+    "height": 1016
+  }
 }
 ]
