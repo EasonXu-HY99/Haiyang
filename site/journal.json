@@ -2716,4 +2716,57 @@
     "height": 1016
   }
 }
+,
+{
+  "date": "2026-11-29",
+  "slug": "2026-11-29-ai-briefing",
+  "title": "Weekend review: measuring local inference, document parsing and agent teamwork",
+  "scope": "29 November 2026 · Asia/Shanghai (UTC+8). A weekly retrospective: all three selected reports were published on November 26, within the past seven days.",
+  "summary": "An AMD inference dashboard, new Nemotron Parse training resources, and a small-agent communication experiment offer practical ways to examine AI performance.",
+  "intro": "This Sunday edition looks back at three useful engineering updates from November 26. The sources checked did not provide enough verified, substantial developments from the past 24 hours for a fresh-news selection, so these are explicitly dated retrospectives rather than new launches today. Each offers something more useful than a headline score: a way to examine a workload, adapt a pipeline, or test a hypothesis. This is an AI-assisted news digest. Reported results belong to the source authors; the suggested checks below are editorial analysis, not claims that I reproduced the experiments. The reading map is editorial synthesis, not publisher artwork.",
+  "items": [
+    {
+      "date": "2026-11-26",
+      "title": "A public dashboard separates prompt processing from generation on AMD",
+      "news": "ggml-org introduced a llama.cpp benchmark dashboard on November 26. It compares builds, models and quantizations on Radeon 8060S and Radeon AI Pro R9700S hardware. PP512 measures processing a 512-token prompt; TG128 measures generating 128 tokens. Both reference tests begin without existing context, while a separate view explores growing context. The team publishes the underlying results and runs configurations with Flash Attention enabled and disabled, using ten repetitions.",
+      "analysis": "For someone maintaining a local assistant, the distinction matters: fast prompt ingestion and fast output generation answer different questions. Use the history view to identify candidate regressions, then reproduce the relevant workload on your own machine. Record the build, model file, quantization and attention setting together. A chart for either listed device does not establish performance on every AMD card. Likewise, short reference tests should not be read as a prediction for a long conversation. My suggested next step is a small repeatable test set spanning short requests and realistic context lengths before changing an installation that already works.",
+      "source": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "sourceLabel": "ggml-org · November 26 dashboard announcement"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Nemotron Parse adds adaptation resources and an inference option",
+      "news": "NVIDIA’s November 26 follow-up to Nemotron 3.5 Parse shares synthetic chart, table and multilingual OCR datasets, a fine-tuning recipe, and a DFlash2 speculator. The document model produces structured content with locations and reading order. The recipe combines supervised fine-tuning with verifiable rewards. NVIDIA reports that speculative decoding improves throughput, but the gain varies substantially with concurrency; its published measurements use one H200 in BF16. These are resources building on an existing model release.",
+      "analysis": "This is relevant to document pipelines where a misplaced table cell can change the meaning of an otherwise readable extraction. Treat the recipe as an adaptation starting point: collect representative pages and define checks for both content and structure. A synthetic training example may be much cleaner than a scanned document from daily use. Keep realistic held-out pages, including poor scans, unusual layouts and ambiguous charts. Measure extraction errors alongside throughput, and account for any extra passes over difficult regions. Faster decoding alone does not establish that a downstream answer cites the correct cell or interprets its units correctly.",
+      "source": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+      "sourceLabel": "NVIDIA · November 26 Parse resources and measurements"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Four small agents learn to exchange private information",
+      "news": "Hugging Face’s November 26 swarm-training tutorial uses four agents sharing a Qwen3-0.6B policy. Each receives a private number; the team must communicate to return the complete sorted list. At checkpoint 75, the authors report success on 26 of 32 held-out problems. Training-window token use fell by 37.4%, but held-out token-efficiency measurements were not retained. The post includes a TRL walkthrough and distinguishes that shorter run from the original experiment.",
+      "analysis": "The key boundary is that no individual agent has all the inputs. This demonstrates learning to communicate on a deliberately constrained task, not that a team beats one fully informed agent at equal cost. For an application where one agent can already solve the task, compare against that baseline and independent retries using the same budget. Preserve failed episodes as well as successful transcripts. Measure the cost of messages and tool calls, not just the number of agents. A useful coordination design should have a clear reason for distributing information or work, and an evaluation capable of detecting when coordination merely adds expense.",
+      "source": "https://huggingface.co/blog/training-swarms",
+      "sourceLabel": "Hugging Face · November 26 swarm-training tutorial"
+    }
+  ],
+  "takeaway": "Today’s observation: choose the comparison before choosing the optimization. For a local assistant, decide whether prompt processing or output generation causes the delay. For a document workflow, define which structural mistakes make an extraction unusable. For an agent team, decide whether success requires information sharing or simply more attempts. Then keep the baseline, inputs and measurement procedure stable enough to interpret the result. These are evaluation suggestions, not a claim that any one tool is the best choice for every deployment.",
+  "visual": {
+    "focus": "What should you measure before adopting an AI optimization?",
+    "branches": [
+      {
+        "label": "Local inference",
+        "detail": "Separate prompt processing, generation and context growth."
+      },
+      {
+        "label": "Document pipelines",
+        "detail": "Check structural accuracy alongside throughput."
+      },
+      {
+        "label": "Agent teamwork",
+        "detail": "Test communication against an appropriate budgeted baseline."
+      }
+    ]
+  }
+}
 ]
