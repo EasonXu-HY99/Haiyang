@@ -2769,4 +2769,57 @@
     ]
   }
 }
+,
+{
+  "date": "2026-11-30",
+  "slug": "2026-11-30-ai-briefing",
+  "title": "Month-end AI operations: retirement dates, API pricing and video inference",
+  "scope": "30 November 2026 · Asia/Shanghai (UTC+8). Checked at the local evening briefing: a retirement scheduled for today, pricing scheduled for December 1, and a November 27 engineering retrospective.",
+  "summary": "Check Sonnet 4.5 dependencies, update Gemini 4 cost assumptions, and examine what a Trainium3 video experiment actually measures.",
+  "intro": "The most actionable AI developments tonight concern keeping existing systems understandable as the month changes. Two official service schedules matter now, even though their announcements predate this briefing. A recent video-inference report supplies a complementary engineering lesson: end-to-end performance depends on much more than the accelerator. This AI-assisted news digest distinguishes scheduled changes from observed service behavior. It does not claim to have sent production requests or independently reproduced benchmarks. Dates below follow the providers’ published calendars; an exact cutover hour is not established by the cited passages. The reading map is editorial synthesis linking these three checks to their source-backed stories.",
+  "items": [
+    {
+      "date": "2026-11-30",
+      "title": "Sonnet 4.5 reaches its documented retirement date",
+      "news": "Anthropic’s deprecation documentation schedules claude-sonnet-4-5-20250929 for retirement on November 30, including its undated claude-sonnet-4-5 identifier. The September 30 notice recommends claude-sonnet-5-5. At this check, the status table still labels Sonnet 4.5 deprecated while listing today’s retirement date. The documentation says retired-model requests fail, with a 404 not_found_error on the Claude Messages API. Partner-operated services can use different retirement schedules.",
+      "analysis": "Treat this as an operational deadline, not evidence that every endpoint has already stopped responding. Search configuration and scheduled jobs for both identifiers, then check the schedule for the platform actually serving the request. My suggested migration review includes representative prompts, structured outputs, tool calls and failure handling. A replacement model name alone does not verify application compatibility. Preserve a small baseline of expected behavior and make failures visible rather than endlessly retrying an unavailable model. Teams using more than one provider should record the provider alongside the model identifier so that a direct-API deadline is not incorrectly applied to a different hosting service.",
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "sourceLabel": "Anthropic · retirement schedule and September 30 notice"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Gemini 4 Carbon and Argon introductory prices end today",
+      "news": "Google’s current pricing page lists standard paid API rates for Gemini 4 Carbon and Gemini 4 Argon at $2 per million input tokens and $10 per million output tokens through November 30. Starting December 1, those rates become $4 and $20 respectively; output includes thinking tokens. Listed implicit-cache pricing changes from $0.10 to $0.20 per million tokens. These are published pricing dates, not a new model announcement or a claim about an observed invoice.",
+      "analysis": "The practical task is to update cost assumptions before tomorrow’s workloads, including experiments that run unattended. Compare usage categories separately rather than multiplying a visible answer’s length by a single rate. For an internal estimate, keep the model, service tier and effective date attached to the calculation. Do not assume the standard rates describe every batch, priority or negotiated arrangement. My recommendation is to set a modest spending alert and compare actual usage records after the transition. If a workload becomes too expensive, evaluate a cheaper configuration against its required quality before switching; price alone does not establish whether the alternative completes the same task.",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "sourceLabel": "Google · Gemini Developer API pricing, checked November 30"
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Recent practice: LTX-2.5 video generation on Trainium3",
+      "news": "In a November 27 report, Hugging Face engineers describe adapting LTX-2.5 to Trainium3. Their optimized setup generates a ten-second video with sound at 2048×1024 in 22–23 seconds once models are loaded, using 32 NeuronCores. The initial working attempt used four cores and a lower resolution. Improvements combine parallel execution with host-side changes. The authors document unresolved issues and workarounds, so the account should not be read as an out-of-the-box performance guarantee.",
+      "analysis": "The comparison changes hardware allocation and resolution as well as software, which limits any simple speedup headline. For developers evaluating a similar pipeline, separate model loading, first-request latency and steady operation. Profile CPU stages and data movement alongside accelerator activity. My suggested experiment is to hold output settings and hardware allocation fixed while changing one optimization at a time, recording visual quality as well as elapsed time. The broader use is a debugging method: identify where the full request waits before assuming that more accelerator capacity will solve the problem. This remains a recent engineering retrospective, not a release that happened today.",
+      "source": "https://huggingface.co/blog/video-trainium3",
+      "sourceLabel": "Hugging Face · November 27 Trainium3 engineering report"
+    }
+  ],
+  "takeaway": "Today’s observation is about keeping three records distinct: availability, cost and performance. A model can remain callable near a retirement deadline, a successful request can cross into a new pricing period, and a faster benchmark can use a different resource budget. A useful change log records what changed, the effective date, the evidence checked and the remaining uncertainty. That makes a later regression or unexpected bill easier to investigate without mistaking a provider’s schedule for a measurement made in your own environment.",
+  "visual": {
+    "focus": "Three checks before the month changes",
+    "branches": [
+      {
+        "label": "Availability",
+        "detail": "Find Sonnet 4.5 references and verify the hosting platform’s retirement schedule."
+      },
+      {
+        "label": "Cost",
+        "detail": "Refresh Gemini 4 Carbon and Argon estimates for December 1."
+      },
+      {
+        "label": "Performance",
+        "detail": "Separate warm video inference from startup costs and changed hardware allocation."
+      }
+    ]
+  }
+}
 ]
