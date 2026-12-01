@@ -2821,5 +2821,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-01",
+  "slug": "2026-12-01-ai-briefing",
+  "title": "AI engineering at re:Invent: code confidence, shared crews and controlled tool access",
+  "scope": "1 December 2026 · Asia/Shanghai (UTC+8). Two November 30 announcements and a November 29 preview from the past week. Source pages provide dates, not exact publication times.",
+  "summary": "AWS pairs models with automated reasoning, Kiro shares context across teams, and AgentCore previews simpler external-tool connections.",
+  "intro": "December opens with practical questions about the systems surrounding AI agents: how to check their code, how teams share working knowledge, and how external actions receive permission. This edition follows original AWS announcements rather than treating conference headlines as proof of production readiness. Two reports were published on November 30; the third is a November 29 preview included as recent context. This is an AI-assisted news digest. Vendor results are attributed, and evaluation suggestions are editorial analysis, not personal testing. The reading map summarizes the linked stories and is not publisher artwork.",
+  "items": [
+    {
+      "date": "2026-11-30",
+      "title": "Project C2 combines language models with automated reasoning",
+      "news": "AWS introduced Project Code Confidence, or Project C2, on November 30. It reports finding over 800 bugs across 22 open-source projects, including concurrency and thread-safety problems. The workflow compares implementation with inferred intent and creates a reproducing test for an identified mismatch. Developing and testing fixes are also part of the described process. Access is opening to selected customers, with expansion planned; this is not general availability.",
+      "analysis": "The useful distinction is connecting a finding to an executable reproduction instead of relying only on a convincing explanation. For an evaluation, ask whether the inferred requirement is correct, whether the test fails for the claimed reason, and whether the patch preserves other behavior. Keep regression tests and human review in place. An aggregate bug count does not establish coverage for a particular codebase, and a reliability defect is not automatically an exploitable security vulnerability. My suggested first trial would focus on a bounded error-handling or concurrent component with requirements the team can actually review.",
+      "source": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss",
+      "sourceLabel": "AWS · Project C2, November 30"
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Shared Kiro Crew makes agent context a team resource",
+      "news": "AWS announced shared Kiro Crew on November 30. Teams can share memory, skills and schedules, and teammates can take over stalled work. Each crew has its own identity, permissions and inference budget. Requests, corrections and approvals are associated with the person directing them. Adding teammates does not expand permissions or bypass repository approval rules. Shared skills remain files that people with access can read, edit or retire.",
+      "analysis": "Persistent context can reduce repeated explanations, but a shared mistake can influence multiple tasks. Start with a narrow responsibility, such as preparing dependency-update proposals, and name an owner for reusable instructions. Inspect what feedback becomes a lasting skill and how obsolete guidance is removed. Review the crew identity’s access separately from the membership list. The desired outcome is traceable collaboration: another teammate can understand what happened and why. Measure completed work and review quality rather than assuming shared memory produces a productivity gain. These are suggested evaluation criteria, not results from a trial of this product.",
+      "source": "https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise",
+      "sourceLabel": "AWS · Shared Kiro Crew, November 30"
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Recent preview: AgentCore simplifies external-tool connections",
+      "news": "AWS’s November 29 notice introduces a public-preview console experience for connecting AgentCore harness agents to external tools. An administrator configures a tool and approves its actions; developers attach it without directly managing credentials or Gateway resources. The catalog includes GitHub and PagerDuty, and compatible public MCP endpoints can be added. AWS says approved tools are enforced on every call. Private VPC targets and direct gateway control remain use cases for AgentCore gateway.",
+      "analysis": "Simpler integration does not decide which actions an application should receive. Start with the smallest useful set, then test both permitted and denied operations. Record the acting identity and result so unexpected actions can be investigated. Test expired authorization and unavailable external services before relying on unattended execution. Preview status and regional availability matter: check the supported region and current documentation for the intended deployment. My recommendation is a small trial with clear acceptance criteria, rather than treating a successful connection as evidence of operational readiness. This is a recent preview, not a December 1 launch.",
+      "source": "https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-connections-preview/",
+      "sourceLabel": "AWS · AgentCore connections preview, November 29"
+    }
+  ],
+  "takeaway": "Today’s observation: confidence in an agent needs evidence at each boundary. For code, ask for the failing test and reviewed fix. For shared context, ask who can change durable instructions and who owns their accuracy. For connected tools, ask which action was approved and which identity performed it. These are complementary checks, not a promise that one product eliminates mistakes. A modest trial can reveal more than a broad rollout justified by a launch announcement, especially when its results include failures as well as successful demonstrations.",
+  "visual": {
+    "focus": "Three boundaries for dependable AI engineering",
+    "branches": [
+      {
+        "label": "Code evidence",
+        "detail": "Connect defects to intent, reproducing tests and reviewed fixes."
+      },
+      {
+        "label": "Team context",
+        "detail": "Keep shared memory and skills inspectable and owned."
+      },
+      {
+        "label": "Tool permissions",
+        "detail": "Approve narrow actions and verify enforcement."
+      }
+    ]
+  }
 }
 ]
