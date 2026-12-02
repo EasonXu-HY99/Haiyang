@@ -2873,5 +2873,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-02",
+  "slug": "2026-12-02-ai-briefing",
+  "title": "Open weights, enforced rules and agent security: three AWS AI releases",
+  "scope": "2 December 2026 · Asia/Shanghai (UTC+8). Three official announcements dated December 1; their pages provide calendar dates rather than exact publication times.",
+  "summary": "Amazon introduces Ergo, while Greenlight and new Continuum previews address the rules and security surrounding autonomous agents.",
+  "intro": "Today's briefing connects model capability with the controls needed around it. Amazon's December 1 announcements introduce an open-weights reasoning model, a service for enforcing agent rules, and security capabilities spanning dependencies, threats and agent discovery. They belong to the same conference news cycle, but their release status and evidence should be considered separately. This AI-assisted news digest uses the original announcements. Performance and protection claims are attributed to AWS; suggested evaluation steps are editorial analysis, not independent testing or experience from an employer environment. The accompanying reading map is editorial synthesis linking each topic to its source-backed story.",
+  "items": [
+    {
+      "date": "2026-12-01",
+      "title": "Amazon Ergo targets software engineering with open weights",
+      "news": "Amazon announced Ergo on December 1 as an open-weights agentic reasoning model. Its mixture-of-experts architecture has 1.1 trillion total parameters and 55 billion active per token, with a one-million-token context window. Amazon lists Bedrock pricing at $1 per million input tokens and $3 per million output tokens. It reports over 400 output tokens per second on Trainium3. A faster Turbo mode using Trainium3SR is a limited preview whose pricing will be announced later.",
+      "analysis": "Open weights create deployment options, but active parameter count alone does not describe the memory needed to host the full model. Before considering self-hosting, inspect the released artifacts, applicable terms and serving requirements. For a managed trial, compare completed tasks, latency and total cost using the same tools and evaluation set. Amazon's benchmark tables distinguish its own runs from selected external leaderboard results; they should not be collapsed into one independently verified ranking. My suggested starting point is a small coding workload with hidden acceptance tests, including cases where the correct response is to request clarification instead of editing files.",
+      "source": "https://www.aboutamazon.com/amazon-ergo",
+      "sourceLabel": "Amazon Frontier Model Research · Ergo announcement, December 1"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Greenlight previews enforcement outside the agent's reasoning loop",
+      "news": "AWS announced Greenlight in preview on December 1. The service translates organizational requirements into rules backed by automated reasoning and deploys enforcement through Strands Box, outside the agent's harness. AWS says it checks actions and blocks those that violate the rules. It can propose rule refinements for teams to compare and approve. The announcement describes multi-agent support and deeper AWS Context integration as future work, rather than existing capabilities.",
+      "analysis": "The architectural distinction matters: a rule in a prompt and a control enforced outside the agent are different mechanisms. Still, a proof about encoded rules does not establish that those rules fully capture the organization's intentions. In a trial, review how ambiguous requirements are translated, which actions are intercepted, and how exceptions are handled. Keep representative permitted and forbidden scenarios so changes can be reviewed against concrete expectations. My recommendation is to begin with a narrow, observable workflow and preserve its approval history. Treat the preview as an opportunity to examine enforcement boundaries, not a blanket guarantee that every possible agent behavior is safe.",
+      "source": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+      "sourceLabel": "AWS · Greenlight preview announcement, December 1"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Continuum adds previews for supply chains, threats and agents",
+      "news": "AWS announced three new Continuum capabilities in preview: software supply-chain checks, threat investigation and response, and agent discovery. AWS describes blocking malicious packages, skills and MCP servers before installation. The agent inventory covers environments across AWS, Azure and Google Cloud, examining implementation and permissions; automatic registry integration is described for AWS agents. Threat-response capabilities can isolate resources or quarantine credentials, with human approval retained where needed and autonomy increased by customer choice.",
+      "analysis": "For security operations, the practical value depends on visibility and response quality rather than the number of capabilities listed. Compare discovered agents with a known inventory and investigate both omissions and false identifications. For a response trial, document who may authorize containment, what business service could be affected, and how access is restored after an incorrect action. Those are suggested acceptance checks, not evidence of a defect in this service. Preview availability also deserves a separate deployment decision. A useful pilot should measure coverage, useful findings and operational disruption together before granting broader unattended authority over production resources.",
+      "source": "https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents",
+      "sourceLabel": "AWS · Continuum security previews, December 1"
+    }
+  ],
+  "takeaway": "Today's observation: model selection, policy enforcement and security monitoring answer different questions. A capable model does not define its own acceptable authority. A precise rule does not guarantee that every important requirement was included. An inventory does not automatically make a response decision correct. Evaluate each layer with evidence appropriate to its role, then examine how the layers interact. A limited trial with clear success criteria and recoverable actions provides a more useful foundation than treating any launch claim as a substitute for validation in the intended environment.",
+  "visual": {
+    "focus": "Evaluate three layers of an agent deployment",
+    "branches": [
+      {
+        "label": "Model capability",
+        "detail": "Compare Ergo on completed tasks, hosting requirements and total cost."
+      },
+      {
+        "label": "Policy enforcement",
+        "detail": "Review Greenlight's encoded rules and the actions they cover."
+      },
+      {
+        "label": "Security operations",
+        "detail": "Validate Continuum inventory coverage and response authority."
+      }
+    ]
+  }
 }
 ]
