@@ -2925,5 +2925,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-03",
+  "slug": "2026-12-03-ai-briefing",
+  "title": "Where AI runs and what ships: Claude deployment, Devin modernization and note search",
+  "scope": "3 December 2026 · Asia/Shanghai (UTC+8). Three original announcements dated December 2; the sources provide publication dates rather than exact times.",
+  "summary": "Claude gains an on-premises AWS deployment route, Devin joins AWS Transform, and Kindle Scribe adds voice-driven access to notes with regional limits.",
+  "intro": "Today's selection moves from enterprise infrastructure to an everyday note-taking device. The common question is where the promised capability actually runs, and which parts are available now. These December 2 announcements describe different products and delivery models, so their access conditions should not be treated as interchangeable. This is an AI-assisted news digest based on original announcements. Product descriptions are attributed to their publishers; practical checks are editorial analysis, not claims of independent testing. The reading map is an editorial guide to the three sourced stories. No internal employer information or personal deployment results are used in this report.",
+  "items": [
+    {
+      "date": "2026-12-02",
+      "title": "Claude comes to AWS AI Factories; managed agents enter preview",
+      "news": "AWS and Anthropic announced Claude inference through Amazon Bedrock inside customers' data centers using AWS AI Factories. Customers supply space and power while AWS deploys and operates the infrastructure. Separately, Claude Managed Agents for Amazon Bedrock is in preview. AWS says Bedrock runs the agent and stores memory and session history, while tools and executed code remain in the customer's AWS account, with access governed through IAM. The two offerings should not be conflated.",
+      "analysis": "The distinction matters for architecture reviews: local inference is one boundary, while agent state, tools and administrative access introduce others. Ask for the actual data-flow diagram, supported models, service responsibilities and operating requirements before judging fit. A data-center location alone does not establish that every connected component meets an organization's requirements. For a managed-agent trial, use a limited account and explicitly inspect memory, session retention and tool permissions. My recommendation is to validate a small representative workflow first. The announcement offers a deployment route, not a promise that an existing application can move unchanged or without infrastructure planning.",
+      "source": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+      "sourceLabel": "AWS and Anthropic announcement · December 2"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Devin joins AWS Transform to carry modernization into reviewable changes",
+      "news": "Cognition announced Devin in AWS Transform as available on December 2. Transform modernizes legacy code, while Devin works on building, testing and preparing the application for production. An orchestrator in the customer's Bedrock AgentCore runtime links a transformation job to a Devin session and passes available artifacts and context. The release describes pull requests presented as Transform review tasks with tests and supporting evidence. Engineers retain control over approval, merging and deployment.",
+      "analysis": "A successful code transformation is only part of a migration. Configuration, integration behavior and operational assumptions can still prevent the application from working correctly. The useful evaluation target is therefore a reviewable application change, not merely the volume of converted code. Choose a service with documented business behavior, preserve a baseline, and review generated infrastructure and access policies alongside source changes. Ask whether tests exercise real dependencies and failure paths rather than only newly generated functions. These are suggested acceptance criteria; the launch announcement does not establish the time savings or production reliability a particular organization will achieve.",
+      "source": "https://press.aboutamazon.com/aws/2026/12/cognition-launches-devin-in-aws-transform-to-help-enterprises-modernize-more-software-at-scale",
+      "sourceLabel": "Cognition launch release · December 2"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Kindle Scribe adds voice search and AI answers based on notes",
+      "news": "Amazon's December 2 Kindle Scribe update adds voice search and questions answered from a user's notes, alongside navigation and annotation improvements. The free over-the-air update targets 2025 Kindle Scribe devices. Voice search is listed for the U.S. and UK, while handwriting auto-refine is U.S.-only. Voice dictation is described as coming in early 2027, so it should not be counted as a feature delivered in this update.",
+      "analysis": "This is a practical example of AI reducing the effort of retrieving information already written down. A useful test is whether a question about an old meeting returns the right action item without mixing it with a later discussion. Compare generated answers with the original notes, especially for names, dates and commitments. For readers outside the stated regions, including Singapore, the announcement does not confirm local availability. Verify the device and account conditions rather than assuming a global rollout. My suggested use is as a navigation aid with source checking, not an authoritative replacement for the original record.",
+      "source": "https://www.aboutamazon.com/news/devices/kindle-scribe-update-new-features",
+      "sourceLabel": "Amazon Kindle Scribe update · December 2"
+    }
+  ],
+  "takeaway": "Today's observation: availability has several dimensions. A model can run locally while an agent's supporting services follow another architecture. A development integration can be available while its output still requires review before deployment. A device update can ship while a specific feature remains regional or scheduled for later. Keeping those distinctions explicit makes product news more useful. Before adopting a capability, write down the intended workflow, its data boundaries and the evidence that would show it works. Then compare the available offering with that concrete requirement.",
+  "visual": {
+    "focus": "Check the delivery boundary before adopting AI",
+    "branches": [
+      {
+        "label": "Deployment boundary",
+        "detail": "Separate local Claude inference from managed-agent state and tools."
+      },
+      {
+        "label": "Release boundary",
+        "detail": "Review Devin's code, tests and infrastructure before deployment."
+      },
+      {
+        "label": "Availability boundary",
+        "detail": "Check Scribe device, region and feature release timing."
+      }
+    ]
+  }
 }
 ]
