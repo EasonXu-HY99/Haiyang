@@ -2977,5 +2977,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-04",
+  "slug": "2026-12-04-ai-briefing",
+  "title": "Open models, spatial understanding and the limits of AI detection",
+  "scope": "4 December 2026 · Asia/Shanghai (UTC+8). Qwen 4 is dated December 4 and Molmo 3 December 3; exact publication times are not established. The Mistral item is a clearly labeled December 2 retrospective.",
+  "summary": "Qwen 4 expands local multimodal options, Molmo 3 makes spatial perception inspectable, and Mistral adds output marking with explicit detection limits.",
+  "intro": "Today's releases offer three different ways to make AI easier to examine: run a model with your own infrastructure, study how it locates objects, and inspect signals about where generated content came from. These capabilities answer different questions, and none removes the need to check results. This AI-assisted news digest draws on original announcements, with a December 2 retrospective included for its practical relevance. Release descriptions are attributed to their publishers; suggested evaluations are editorial analysis, not personal testing. The reading map connects each topic to its source and to a concrete question worth asking before adoption.",
+  "items": [
+    {
+      "date": "2026-12-04",
+      "title": "Qwen 4 arrives with multimodal inputs and broad inference support",
+      "news": "Hugging Face announced Qwen4-35B-A3B on December 4. The Apache-2.0 model accepts text, images and video, with a stated one-million-token context window. Its mixture-of-experts design has about 35 billion main parameters, roughly 3.8 billion active per token, and another 20.5 billion embedding parameters. The launch includes Transformers, llama.cpp, vLLM and SGLang support, plus quantized checkpoints. These details distinguish active computation from the total model resources that a deployment must accommodate.",
+      "analysis": "For developers, the immediate value is a choice of runtimes and formats for evaluating a multimodal assistant on infrastructure they control. Start with a small representative task: reading a screenshot, comparing two images, or answering questions about a bounded document. Measure memory use, response time and factual accuracy on the actual machine. A large advertised context window is not evidence that every device can process that length economically or retrieve every detail reliably. Likewise, a low active-parameter count should not be treated as the download size. Compare quantization options against the same examples before selecting a configuration for regular use.",
+      "source": "https://huggingface.co/blog/qwen4",
+      "sourceLabel": "Hugging Face launch guide · December 4"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Molmo 3 adds geometry and grounding to open visual models",
+      "news": "Ai2 released Molmo 3 on December 3 with 4B and 8B weights, training data and code. The models combine image and video understanding with depth estimation, surface orientation, multi-view pointing and segmentation. Ai2 also describes confidence thresholds for returning a grounding result or indicating no match. Its reported evaluations show gains on several spatial tasks, but specialist models retain advantages on some benchmarks; the announcement does not establish universal superiority.",
+      "analysis": "This matters when an application needs to identify where something is, rather than merely describe the scene. Open training resources make it possible to investigate failure cases and adapt the model to a defined visual domain. A useful trial would include cluttered views, partially hidden objects and requests for objects that are absent. Score localization separately from the fluency of the explanation, and check whether confidence thresholds produce useful abstentions. For robotics, an accurate image answer is only one component of a safe action pipeline. Simulation results and publisher benchmarks should guide further evaluation, not stand in for validation on the intended equipment and environment.",
+      "source": "https://allenai.org/blog/molmo3",
+      "sourceLabel": "Ai2 original release · December 3"
+    },
+    {
+      "date": "2026-12-02",
+      "title": "December 2 retrospective: Mistral marks outputs, with detection caveats",
+      "news": "Mistral introduced output marking and detection using statistical watermarks and C2PA metadata. Marking is built into Vibe, with exceptions including OCR and speech transcription, while API and Studio marking is off by default and can be enabled. Detection is available through an API and verification interface. Mistral explicitly acknowledges false positives and false negatives, and says a document containing a marked passage may be flagged as a whole. This is a December 2 release, not today's launch.",
+      "analysis": "The practical opportunity is to preserve provenance when producing or exchanging AI-assisted material. Teams should check whether their export formats retain the relevant metadata and whether their application actually requests marking. A detector result should be considered alongside the original file and its history. It should not become the sole basis for accusing an author of undisclosed AI use, and an unflagged result should not be taken as proof of human authorship. For an internal trial, include short passages, edited outputs and mixed documents. Record uncertainty explicitly instead of turning a statistical signal into an absolute label about every sentence.",
+      "source": "https://mistral.ai/news/content-authenticity/",
+      "sourceLabel": "Mistral original announcement · December 2 retrospective"
+    }
+  ],
+  "takeaway": "Today's observation: inspectability becomes useful when it is tied to a specific decision. Runtime choice helps decide whether a model fits available hardware. Spatial evaluation helps decide whether a visual answer can support the intended task. Provenance signals help investigate an output's origin, while leaving uncertainty intact. The common evaluation habit is to define a failure case before celebrating a capability. Keep representative examples, record the configuration, and compare outputs with known evidence. That produces a more useful adoption decision than treating a release headline, a benchmark rank or a detector flag as a complete answer.",
+  "visual": {
+    "focus": "Three checks for more inspectable AI",
+    "branches": [
+      {
+        "label": "Can it run here?",
+        "detail": "Qwen 4: measure full memory needs, latency and multimodal accuracy."
+      },
+      {
+        "label": "Can it locate reliably?",
+        "detail": "Molmo 3: test geometry, occlusion and absent-object responses."
+      },
+      {
+        "label": "What does the signal prove?",
+        "detail": "Mistral: preserve provenance and account for detection errors."
+      }
+    ]
+  }
 }
 ]
