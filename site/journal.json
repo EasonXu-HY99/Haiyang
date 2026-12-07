@@ -3133,5 +3133,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-07",
+  "slug": "2026-12-07-ai-briefing",
+  "title": "Testing agent boundaries: tool guards, recurrent reasoning and Android automation",
+  "scope": "7 December 2026 · Asia/Shanghai (UTC+8). Two author announcements dated December 7, plus a December 4 Microsoft model release explicitly included as a retrospective.",
+  "summary": "New community experiments examine tool-call defenses and recurrent computation, while Microsoft's Sico-GUI offers an open Android agent to evaluate.",
+  "intro": "Today's selection combines two small research announcements with an open model release worth revisiting. The common theme is how an agent changes its behavior: by checking proposed actions, spending computation inside a model, or learning from interaction data. These are different mechanisms with different evidence behind them. This AI-assisted news digest uses original author announcements and Microsoft's model card. Experimental numbers are attributed to their publishers and have not been independently reproduced here. The editorial reading map connects each story to its source and to the most important question to ask before treating a result as broadly applicable.",
+  "items": [
+    {
+      "date": "2026-12-07",
+      "title": "Tool-call guards stop one synthetic attack but struggle with an unseen family",
+      "news": "Thomas Joshi announced a small DSPy and GEPA study that converts security advice into runtime checks for a coding agent performing a post-quantum migration. The author reports a poisoned-package installation in eight of nine unguarded runs and zero of nine guarded runs. However, the guards missed a held-out TLS downgrade attack in eight of nine runs. The study covers one model and three repositories with synthetic attacks; it is early evaluation work, not a general security guarantee.",
+      "analysis": "The useful result is the contrast between success against a known pattern and failure to transfer to another. For teams evaluating similar controls, reserve entire attack families for testing rather than merely changing the wording of familiar examples. Record proposed calls, decisions and completed actions so a successful outcome can be distinguished from a guard actually blocking an attempt. Also measure legitimate work that the control prevents. Deterministic permissions and dependency controls can complement learned checks, but they need their own validation. A small zero-failure result should motivate broader testing, especially when the same study reports a clear blind spot.",
+      "source": "https://discuss.huggingface.co/t/tool-call-guards-for-coding-agents-on-a-post-quantum-migration-task-including-where-they-failed/193243",
+      "sourceLabel": "Thomas Joshi original research announcement · December 7"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Gemma E2B Reflex explores extra computation inside a frozen model",
+      "news": "Developer luvette introduced Gemma E2B Reflex as a research preview. A learned state-transition network lets the model reuse four decoder layers while leaving its original weights frozen. The author reports GSM8K accuracy rising from 68.8% to 75.2% on 359 held-out questions, alongside fewer reasoning tokens and lower measured time per problem. Development and testing used one RTX 3070. The announcement says gains vary across splits and points readers to implementation, evaluation scripts and negative experimental results.",
+      "analysis": "This is an interesting direction for small-model research because additional internal computation need not mean a longer visible explanation. The reported speed and accuracy combination deserves reproduction, but it does not establish a universal improvement across tasks, devices or prompting styles. Compare the exact baseline and modified model under the same decoding settings, including failures and unusually long inputs. Measure elapsed time as well as token count: fewer generated tokens alone do not prove less total computation. For developers considering adoption, the next useful evidence would be independent runs and a broader task suite rather than extrapolating from one compact evaluation.",
+      "source": "https://discuss.huggingface.co/t/gemma-e2b-reflex-improving-reasoning-through-recurrent-depth-with-only-296k-additional-parameters/193260",
+      "sourceLabel": "luvette original research-preview announcement · December 7"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "December 4 retrospective: Microsoft Sico-GUI learns from Android interactions",
+      "news": "Microsoft's Sico-GUI-4B model card dates its release to December 4 and lists an MIT license. The Android agent takes screenshots and task context, then emits structured actions such as tapping, typing and scrolling. Fine-tuned from Qwen3.5-4B over seven rounds of data–model co-evolution, it belongs to a family ranging from 0.8B to 9B. Microsoft reports 54.3% task success for the 4B model on 116 AndroidWorld tasks, averaged over three evaluation runs, compared with 37.4% for its base model.",
+      "analysis": "An open GUI agent offers a concrete starting point for studying how screen observations become actions. It is also a reminder that benchmark improvement is not the same as reliable completion of arbitrary phone tasks. Evaluate in an isolated emulator with test accounts, record each action and check the final application state. Include unfamiliar layouts, interruptions and recovery attempts, rather than only the benchmark's happy paths. The supplied harness and system prompt are part of the setup worth preserving. Sensitive actions need explicit boundaries outside the model; a screenshot-based policy does not by itself establish authorization to change an account or send information.",
+      "source": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "sourceLabel": "Microsoft model card · December 4 retrospective"
+    }
+  ],
+  "takeaway": "Today's observation: evaluate the mechanism that changed, not just the headline score. A guard needs evidence about blocked actions and unseen attacks. Recurrent computation needs comparable timing and accuracy measurements. A GUI policy needs verified application outcomes, not merely plausible steps. These distinctions make modest experiments more informative and help prevent an improvement on one setup from becoming an unsupported claim about all deployments. Keep the model version, harness, input distribution and failure cases together when recording results. That creates a useful foundation for deciding what to reproduce next.",
+  "visual": {
+    "focus": "Three mechanisms, three evaluation questions",
+    "branches": [
+      {
+        "label": "Action checks",
+        "detail": "Do tool guards generalize to unseen attacks without blocking legitimate work?"
+      },
+      {
+        "label": "Internal computation",
+        "detail": "Does recurrent reasoning improve accuracy and elapsed time on new tasks?"
+      },
+      {
+        "label": "Screen interaction",
+        "detail": "Does the GUI agent reach the correct application state within its permissions?"
+      }
+    ]
+  }
 }
 ]
