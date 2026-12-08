@@ -3185,5 +3185,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-08",
+  "slug": "2026-12-08-ai-briefing",
+  "title": "AI infrastructure and evidence: Hub SSH changes, local weather and reproducible research",
+  "scope": "8 December 2026 · Asia/Shanghai (UTC+8). Two publications dated December 8 and an Ai2 release dated December 7; exact publication times are not established. The announced SSH rotation is scheduled for December 9.",
+  "summary": "Hugging Face announces an SSH host-key rotation, Ai2 releases Vernier for detailed weather downscaling, and a community audit separates three kinds of research reproduction.",
+  "intro": "Today's briefing combines a near-term maintenance notice with two developments in applied machine learning and research evaluation. The SSH announcement matters to developers whose automated workflows use the Hub. Vernier explores how satellite representations can improve local weather detail. A community reproduction report asks what it really means to confirm a paper's result. This is an AI-assisted news digest based on original publications. Product schedules and experimental findings are attributed to their publishers; practical suggestions are editorial analysis. The reading map summarizes the decision each story raises and links readers to the corresponding source.",
+  "items": [
+    {
+      "date": "2026-12-08",
+      "title": "Hugging Face schedules SSH host-key rotation for December 9",
+      "news": "Hugging Face says it will rotate host keys for hf.co, ssh.hf.space and ssh.hf.jobs on December 9 at 09:00 UTC, or 17:00 in Beijing and Singapore. The new sets include a post-quantum host key. Git-over-SSH, Spaces SSH and Jobs SSH users are affected; HTTPS access and tokens are not. The announcement also distinguishes refusal of SHA-1 RSA signatures from refusal of RSA keys: compatible clients can continue using RSA with SHA-2 signatures.",
+      "analysis": "For developers, the immediate task is identifying where host keys are pinned: local SSH configuration, CI images and deployment scripts can each carry their own copy. Follow the publisher's authenticated fingerprint list and migration instructions, preserving strict host verification. The notice explains how to retain both key sets during the cutover and retire old entries afterward. Do not turn a host-identity warning into an excuse to disable verification. Also distinguish the announced future rotation from post-quantum key exchange already available on the service. This is operational maintenance guidance for affected Hub connections, not a requirement to replace every credential in an AI project.",
+      "source": "https://huggingface.co/blog/ssh-post-quantum",
+      "sourceLabel": "Hugging Face maintenance announcement · December 8"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Ai2 releases Vernier to downscale forecasts to 100-meter grids",
+      "news": "Ai2's December 7 Vernier release takes NOAA HRRR forecasts from three-kilometer spacing to a 100-meter grid for wind, temperature and dew point. It combines OlmoEarth satellite embeddings, terrain information and weather-station observations, with a physics-based first estimate that the learned model corrects. Code and weights are available. The stated coverage is the continental United States and nearby parts of Canada and Mexico. Ai2 labels it an early research release and provides multiple possible outcomes to represent uncertainty.",
+      "analysis": "The interesting application is studying weather variation that a coarse forecast can hide, such as differences between a ridge and an adjacent valley. However, finer grid spacing is not a guarantee of equally fine observational evidence. Weather stations are sparse, and performance between them deserves careful evaluation. Researchers should inspect held-out locations, seasons and extreme events, alongside uncertainty estimates and the underlying forecast inputs. The published geographic coverage does not establish applicability in Singapore or elsewhere. This is a tool to investigate and adapt within its evidence base; emergency decisions should continue to follow authoritative local warnings and established forecasting services.",
+      "source": "https://allenai.org/blog/weather-downscaling",
+      "sourceLabel": "Ai2 original research release · December 7"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "A community replication report separates matching scores from confirming mechanisms",
+      "news": "A December 8 community report by Papa Jams describes reproducing three NeurIPS 2026 papers with different outcomes. The author reports a strong behavioral reproduction for TFTV alongside degraded coherence, a reduced-scope VRPO reproduction covering one of three games, and a partial CoRP reproduction whose method ranking held while the improvement magnitude differed. The CoRP run substituted a dataset, and the author has not isolated whether that explains the gap. The report links public code, logs and agent traces.",
+      "analysis": "This is useful as an audit trail rather than a blanket verdict on the papers. Matching a headline score, preserving a ranking and establishing a causal explanation are separate achievements. Before relying on a replication, compare its datasets, seeds, baselines and evaluation protocol with the original. Treat a changed dataset as a possible explanation to test, not a proven reason for disagreement. Public failure logs can make follow-up work more productive by showing where a claim stopped holding. These are the author's reported experiments, not results independently rerun for this digest, and the reduced scopes should remain attached to any quoted conclusions.",
+      "source": "https://huggingface.co/blog/Neurips-2026-MLIntern-Repro/reproducing-three-neurips-papers",
+      "sourceLabel": "Papa Jams community reproduction report · December 8"
+    }
+  ],
+  "takeaway": "Today's observation: useful detail helps readers act at the right level. An exact maintenance time supports a planned configuration update. A geographic boundary prevents a research model from being applied where it has not been evaluated. A replication's protocol explains which conclusion it can support. Keep those conditions next to the headline rather than burying them in a footnote. For your next evaluation or operational change, record the relevant date, configuration and evidence boundary first. Then decide what needs verification before the result becomes part of a regular workflow.",
+  "visual": {
+    "focus": "Turn announcements into bounded, verifiable actions",
+    "branches": [
+      {
+        "label": "Prepare the connection",
+        "detail": "Hub SSH: check pinned keys and the December 9 cutover with verification enabled."
+      },
+      {
+        "label": "Check the geography",
+        "detail": "Vernier: distinguish finer grids from validated local forecast accuracy."
+      },
+      {
+        "label": "Inspect the protocol",
+        "detail": "Reproduction: separate matching a score, ranking and mechanism."
+      }
+    ]
+  }
 }
 ]
