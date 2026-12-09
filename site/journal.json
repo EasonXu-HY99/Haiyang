@@ -3237,5 +3237,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-09",
+  "slug": "2026-12-09-ai-briefing",
+  "title": "More control, lower costs: image editing, coding agents and open speech models",
+  "scope": "9 December 2026 · Asia/Shanghai (UTC+8). Google and Meta announcements are dated December 8; exact publication times are not established. Cohere's December 7 release notes are included as a labeled retrospective.",
+  "summary": "Nano Banana 3 emphasizes precise edits, Muse Ember 1.1 reduces token pricing, and Cohere's new transcription models offer timestamps and deployment choices.",
+  "intro": "Today's three stories concern everyday production work: revising an image, completing coding tasks and converting recordings into usable text. Each announcement offers more control or lower resource costs, but the useful comparison is the finished result rather than a single headline metric. This AI-assisted news digest draws on original publisher announcements and release notes. Capability descriptions and benchmark claims remain attributed to those publishers; the evaluation suggestions are editorial analysis, not personal tests. The reading map links each story to a practical question about quality, cost or fidelity, and the older speech release is explicitly dated.",
+  "items": [
+    {
+      "date": "2026-12-08",
+      "title": "Nano Banana 3 shifts attention toward targeted image editing",
+      "news": "Google announced Nano Banana 3 on December 8 with object-level selection, layer separation, transparent backgrounds and improved consistency across repeated edits. Its examples include changing text, recoloring objects with hex codes and moving elements while adjusting lighting. Google says available features vary by product, with rollout across Gemini, Flow and developer tools. The announcement also says generated or edited images carry SynthID watermarks and C2PA Content Credentials to help identify their origin and editing history.",
+      "analysis": "For designers, the useful question is whether a small requested change leaves unrelated details intact. Evaluate a sequence of edits on the same asset, checking text, edges, identity and layout after every step. Layer separation can make revisions easier, but reconstructed areas behind extracted objects still need review. Verify the exact feature and export support in the product you use rather than assuming the API and every application expose identical controls. Provenance markers describe origin; they do not establish factual accuracy or clear third-party rights. This article uses an editorial reading map rather than generated artwork to illustrate the news.",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "sourceLabel": "Google original announcement · December 8"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Muse Ember 1.1 targets cheaper coding and agent workloads",
+      "news": "Meta released Muse Ember 1.1 on December 8 through Muse Code and Meta Model API, reporting improvements in coding, agent and multimodal evaluations. It announced a 30% reduction in new-input and output token prices, a 50% reduction for cached-input reads and removal of the long-context premium relative to Ember 1.0. Meta lists a free introductory period through December 15. These are launch terms and publisher-reported comparisons, not a guarantee of equivalent savings on every workflow.",
+      "analysis": "Lower unit prices are useful only when the model completes the required work with acceptable review effort. Compare cost per successfully completed task, including retries, tool calls and corrections, alongside latency. A cheaper model may fit repetitive subtasks while a stronger model handles planning, but that division needs testing on representative work. Preserve the evaluation harness and reasoning settings when comparing results; otherwise a benchmark difference may reflect more than the model. For budgeting, separate the temporary free period from the ongoing price and verify the provider's current terms. Long-context affordability also does not establish perfect retrieval from every part of a long input.",
+      "source": "https://research.meta.ai/blog/muse-ember-1-1",
+      "sourceLabel": "Meta AI Research announcement · December 8"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "December 7 retrospective: Cohere adds two open speech-recognition models",
+      "news": "Cohere's December 7 release notes introduce Transcribe 2 and Transcribe 2 Nano under Apache 2.0, with 2B and 450M parameters respectively. Both support 14 languages, optional word-level timestamps, automatic language detection and a choice between verbatim and cleaned transcripts. Cohere reports fewer English errors than its original Transcribe model. The models are available through its Audio Transcriptions API as well as open weights. This item is a retrospective on those release notes, not a December 9 launch.",
+      "analysis": "Word timestamps can make recordings easier to search and review, while a smaller model offers another deployment option for constrained hardware. Test with the microphones, accents, background noise and language switching that matter to your users. Average word-error rate can hide consequential mistakes in names, numbers and technical vocabulary, so inspect those separately. Choose transcript mode deliberately: removing fillers can improve readability but changes the record of what was said. Keep the original audio available for checking important passages. Open weights enable local evaluation, but actual speed and memory requirements still depend on the runtime, hardware and batching configuration.",
+      "source": "https://docs.cohere.com/changelog/transcribe-2",
+      "sourceLabel": "Cohere release notes · December 7 retrospective"
+    }
+  ],
+  "takeaway": "Today's observation: the most useful product improvement is often the one that reduces correction work. An image editor should preserve details you did not ask to change. A coding model should finish tasks without expensive retries. A transcription model should make important words easier to verify. Evaluate that whole workflow before translating a capability claim into a purchasing or deployment decision. Record the settings, representative inputs and acceptance criteria, then compare the final artifacts. That makes a trial informative even when the headline feature performs differently across products, languages or devices.",
+  "visual": {
+    "focus": "Evaluate the finished work, not just the headline",
+    "branches": [
+      {
+        "label": "Edit precision",
+        "detail": "Nano Banana 3: check untouched details and exported assets across revisions."
+      },
+      {
+        "label": "Task economics",
+        "detail": "Muse Ember 1.1: count successful tasks, retries and review effort."
+      },
+      {
+        "label": "Transcript fidelity",
+        "detail": "Cohere: verify names, numbers, timestamps and transcript mode."
+      }
+    ]
+  }
 }
 ]
