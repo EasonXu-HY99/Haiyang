@@ -3289,5 +3289,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-10",
+  "slug": "2026-12-10-ai-briefing",
+  "title": "AI that listens, wakes up and remembers: three practical releases",
+  "scope": "10 December 2026 · Asia/Shanghai (UTC+8). Original announcements dated December 9–10; exact publication times are not established, so the December 9 items may extend beyond the strict 24-hour window.",
+  "summary": "TranscribePsy2 brings speech recognition to local devices, CUGA adds event-driven automation, and recall-eval tests whether agent memory can recover evidence.",
+  "intro": "Today's selection follows three parts of a useful assistant: understanding recorded speech, starting work when something changes, and recovering evidence from earlier sessions. The original announcements describe concrete tools rather than speculative release dates. Their practical value still depends on the surrounding workflow: supported languages, event delivery, permissions and the quality of retrieved context. This AI-assisted news digest separates publisher descriptions from editorial evaluation suggestions. It does not report personal testing or employer deployments. The reading map connects each story to a question that can guide a small, measurable trial before broader adoption.",
+  "items": [
+    {
+      "date": "2026-12-10",
+      "title": "TranscribePsy2 offers local speech recognition in two sizes",
+      "news": "Tether AI Research announced TranscribePsy2 on December 10. The larger model covers 25 European languages; the 254M-parameter variant covers eight. The release includes GGUF builds for local devices and GPU deployment options. The authors report accuracy improvements, but their leaderboard comparison uses a December 2 snapshot and submission is still in progress. The current models transcribe complete utterances rather than providing streaming recognition. The announcement describes research and educational use and lists Apache 2.0 licensing for the released artifacts.",
+      "analysis": "For a local voice application, first check language coverage and response timing. A model that processes a complete recording may suit uploaded meeting audio while being a poor fit for an interactive conversation. Compare the actual device configuration, including quantization and runtime, instead of transferring GPU throughput claims to a phone. A useful trial should record end-to-end delay, memory use and corrections required on representative recordings. Include difficult names, quiet speakers and realistic background noise. Keeping inference local can reduce one data-transfer dependency, but storage, logs and downstream services still need their own privacy review. Check the artifact's terms before deployment.",
+      "source": "https://huggingface.co/blog/qvac/transcribepsy2",
+      "sourceLabel": "Tether AI Research original announcement · December 10"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "CUGA shows how agents can start from events",
+      "news": "IBM Research's December 9 post describes CUGA events and channels: schedules, webhooks and polling can start an agent, with results delivered to chat applications. Its GitHub Watcher example reads repositories without modifying them and suppresses unchanged polling results. The events service handles scheduling, validation and delivery outside the model. The authors distinguish the current single-trigger, single-turn automation from longer workflows still under development, and acknowledge slow answers and failed tool calls.",
+      "analysis": "This architecture is relevant to repository monitoring and recurring operational summaries because much of the work is determining whether anything changed. A deterministic pre-check can spare both model calls and readers' attention. Before expanding a watcher, test duplicate events, retries, expired credentials and delayed delivery. Define which event identifier prevents a second notification and where a failed run becomes visible. Keep source permissions as narrow as the job allows, and treat incoming issue descriptions or webhook text as data rather than operational instructions. A convincing demo should show quiet periods and recoverable failures as well as successful alerts. Those cases determine whether people will trust the automation over time.",
+      "source": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+      "sourceLabel": "IBM Research original post · December 9"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "recall-eval measures whether agent memory retrieves the evidence",
+      "news": "Hugging Face introduced recall-eval on December 9 with 676 questions across six transcript sets in English, Chinese and Portuguese. It provides message-level evidence labels, a scorer and baseline retrieval tools. The evaluation reports recall alongside response size to discourage returning entire transcripts. The authors find that keyword retrieval can miss answer-bearing messages before reranking begins. They also disclose that their funes memory tool was tuned on this dataset, an important qualification when reading its reported results.",
+      "analysis": "The practical lesson is to evaluate memory retrieval separately from fluent answer generation. A plausible recollection is not enough if the assistant cannot show the earlier decision or test outcome. For your own evaluation, use held-out sessions and questions written after the work is complete. Track whether the retrieved passage supports the answer, how much irrelevant context it brings, and whether later corrections supersede an earlier statement. Include a case where the evidence does not exist and the correct behavior is to admit uncertainty. Dataset performance can help compare retrieval approaches, but it does not establish reliability on every repository or guarantee that a downstream model uses the evidence correctly.",
+      "source": "https://huggingface.co/blog/recall-eval",
+      "sourceLabel": "Hugging Face original announcement · December 9"
+    }
+  ],
+  "takeaway": "Today's observation: useful assistants need dependable boundaries between sensing, triggering and remembering. A speech model should match the recording task; an event service should decide when work is warranted; a memory system should return evidence that can be checked. Start with one narrow workflow and record both successful and unsuccessful cases. That produces a more informative trial than combining every new component at once. The key question is whether the whole system makes its actions and mistakes easier for a person to understand.",
+  "visual": {
+    "focus": "Three capabilities, three checks before deployment",
+    "branches": [
+      {
+        "label": "Listen locally",
+        "detail": "TranscribePsy2: match language coverage and batch processing to the device and task."
+      },
+      {
+        "label": "Wake when needed",
+        "detail": "CUGA: verify event handling, duplicate prevention and visible failures."
+      },
+      {
+        "label": "Remember with evidence",
+        "detail": "recall-eval: measure supported retrieval, context size and unseen-session performance."
+      }
+    ]
+  }
 }
 ]
