@@ -3393,5 +3393,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-12",
+  "slug": "2026-12-12-ai-briefing",
+  "title": "Weekend research watch: molecular reconstruction, open data and the next Olmo",
+  "scope": "12 December 2026 · Asia/Shanghai (UTC+8). A clearly dated weekly retrospective: all three original posts were published December 10, outside the preferred 24-hour window but within the past seven days. They have not appeared in earlier editions.",
+  "summary": "CryoAnalysisBench tests scientific analysis, NVIDIA documents released Nemotron training data, and Ai2 previews a TPU-trained mixture-of-experts model still in development.",
+  "intro": "Today's search did not produce enough additional, independently checked breaking announcements to justify another launch roundup. Instead, this edition revisits three original technical posts from December 10 that were not covered in previous briefings. They offer useful evidence about scientific workflows, training-data access and model-development infrastructure. None is presented as a new December 12 release. This AI-assisted news digest distinguishes the authors' reported findings from editorial suggestions for evaluating them. The accompanying reading map is an editorial synthesis linking each story to its source, not a publisher-supplied illustration or a claim of personal testing.",
+  "items": [
+    {
+      "date": "2026-12-10",
+      "title": "December 10 retrospective: CryoAnalysisBench tests molecular reconstruction",
+      "news": "OpenAI and Ligo Biosciences introduced CryoAnalysisBench, a set of 100 tasks spanning cryo-electron microscopy map reconstruction, atomic model building and related analysis. OpenAI reports that GPT-6.2 Astra approached expert results on some specimens, including runs without specialized cryo-EM packages. The agents worked in isolated containers without internet access and were assessed against expert-produced structures. The authors qualify the results: expert-level performance was mainly demonstrated on easier complexes, and early analytical mistakes sometimes degraded later stages.",
+      "analysis": "This is interesting because it evaluates a sequence of scientific decisions rather than a short factual answer. A useful replication would preserve the input data, computing environment, intermediate outputs and evaluation procedure, then examine unsuccessful trajectories alongside successful ones. Researchers should distinguish matching a resolution metric from establishing that every structural detail is correct. A practical pilot could target a bounded analysis stage with expert review before its output influences subsequent work. The broader opportunity is assistance with repetitive computation and method exploration; the evidence does not establish that an autonomous system can replace scientific judgment across arbitrary samples or experimental conditions.",
+      "source": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "sourceLabel": "OpenAI and Ligo Biosciences research announcement · December 10 retrospective"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "December 10 retrospective: NVIDIA maps the open data behind Nemotron",
+      "news": "NVIDIA's technical overview identifies 72 publicly available training datasets across seven Nemotron 3 and 3.5 models. It describes pretraining corpora, supervised examples and reinforcement-learning prompts and environments, with dataset cards connecting material to models. The post explicitly says the releases are a subset of the training data. For images, it provides annotations and source pointers rather than all original image files. It also describes synthetic-data generation and filtering, so this is a guide to released resources rather than an announcement that the entire training pipeline is reproducible.",
+      "analysis": "For developers, the most immediately useful step is to inspect one relevant dataset before adopting a large collection. Check its license, source description, format, intended use and overlap with your evaluation material. Keep the version pinned so that later experiments can be compared fairly. Synthetic examples can make targeted training more accessible, but their usefulness still needs measurement on held-out tasks. Track whether improvements come with regressions elsewhere, and review samples rather than relying entirely on aggregate scores. Access to data makes scrutiny possible; it does not, by itself, establish quality, complete provenance or suitability for every downstream application.",
+      "source": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
+      "sourceLabel": "NVIDIA original technical overview · December 10 retrospective"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "December 10 retrospective: Ai2 previews the next Olmo on TPUs",
+      "news": "Ai2 describes a new Olmo mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active per token. Working with Google Cloud, it reports pretraining on 14 trillion tokens in 17.8 days using 3,072 TPU v4 chips. Preliminary evaluations are described as comparable to or better than Olmo 3 32B with roughly 70% less training compute. Post-training remains underway, with an early-2027 release target. These are development results, not a completed public model launch or confirmed inference-cost figures.",
+      "analysis": "The engineering significance is the attempt to carry a training recipe across hardware and software environments while checking consistency. For a smaller migration, compare loss curves and evaluation outputs before scaling the job, and include recovery, checkpointing and data loading in the operational budget. Active parameter count alone is not a deployment memory requirement: storage, routing and the serving implementation also matter. Treat the preliminary capability comparison as a reason to follow the eventual release, not as a substitute for testing a finished checkpoint. When resources become available, reproducibility will depend on the recipe, data and configuration as well as the weights.",
+      "source": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+      "sourceLabel": "Ai2 development update · December 10 retrospective"
+    }
+  ],
+  "takeaway": "Today's observation: transparency is most useful when it identifies exactly what can be checked. A scientific benchmark should expose the task and its failure cases. A dataset release should explain what is included and what remains unavailable. A training update should separate preliminary results from an available product. These distinctions make technical announcements more actionable without turning promising research into a deployment guarantee. For a weekend reading session, choose one source, inspect its supporting materials and write down the unanswered question that would matter most in your own use case.",
+  "visual": {
+    "focus": "Read the evidence and its boundary",
+    "branches": [
+      {
+        "label": "Scientific analysis",
+        "detail": "CryoAnalysisBench: inspect task difficulty, intermediate decisions and expert validation."
+      },
+      {
+        "label": "Training data",
+        "detail": "Nemotron: check released subsets, dataset cards and held-out evaluation."
+      },
+      {
+        "label": "Model development",
+        "detail": "Next Olmo: distinguish preliminary training results from a finished model release."
+      }
+    ]
+  }
 }
 ]
