@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ledgerly | Haiyang Xu</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="ledger.js"></script>
+  </head>
+  <body class="ledger">
+    <aside>
+      <a href="/#work">← Haiyang Xu · Portfolio</a><span>Concept demo</span
+      ><a
+        href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20ledger"
+        >Discuss a project ↗</a
+      >
+    </aside>
+    <main>
+      <div class="timebar">
+        <b class="logo">◩ Ledgerly</b
+        ><span>Orchid Supply Co.　 /　 Sample workspace</span>
+      </div>
+      <div class="timebar heading">
+        <h1>Cash overview</h1>
+        <div>
+          <select id="range" aria-label="Reporting period">
+            <option value="0">All of 2026</option>
+            <option value="1">Q1 · Jan – Mar</option>
+            <option value="2">Q2 · Apr – Jun</option>
+            <option value="3">Q3 · Jul – Sep</option>
+            <option value="4">Q4 · Oct – Dec</option></select
+          ><button id="add">＋ Add transaction</button>
+        </div>
+      </div>
+      <section id="kpis" aria-live="polite"></section>
+      <div class="plots">
+        <section>
+          <div class="timebar">
+            <h2>Cash flow</h2>
+            <small>SGD</small>
+          </div>
+          <p class="legend">● Income　<span>● Expenses</span></p>
+          <div id="graph"></div>
+        </section>
+        <section>
+          <h2>Expense mix</h2>
+          <div id="mix"></div>
+        </section>
+      </div>
+      <section>
+        <div class="timebar">
+          <h2>Transactions</h2>
+          <button id="export">Export CSV ↓</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount (S$)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="timebar">
+          <p>Sample data only. Your edits last until you reload.</p>
+          <button id="reset">Reset demo</button>
+        </div>
+      </section>
+      <footer>
+        <a href="/#work">← More projects</a
+        ><a href="mailto:haiyangeasoon@gmail.com?subject=Dashboard%20enquiry"
+          >Request a dashboard ↗</a
+        >
+      </footer>
+    </main>
+    <dialog>
+      <button class="close" aria-label="Close">×</button>
+      <h2>Add transaction</h2>
+      <form>
+        <label
+          >Date<input
+            name="date"
+            type="date"
+            min="2026-01-01"
+            max="2026-12-31"
+            required /></label
+        ><label
+          >Category<select name="category">
+            <option>Sales</option>
+            <option>Payroll</option>
+            <option>Supplies</option>
+            <option>Rent</option>
+            <option>Marketing</option>
+          </select></label
+        ><label
+          >Amount (S$)<input
+            type="number"
+            min="0.01"
+            max="9999999"
+            step=".01"
+            required
+            name="amount"
+        /></label>
+        <p>Sales count as income. All other categories count as expenses.</p>
+        <button>Save transaction</button>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rosso Osteria | Haiyang Xu</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="booking.js"></script>
+  </head>
+  <body class="osteria">
+    <aside>
+      <a href="/#work">← Haiyang Xu · Portfolio</a><span>Concept demo</span
+      ><a
+        href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20osteria"
+        >Discuss a project ↗</a
+      >
+    </aside>
+    <header>
+      <a class="brand" href="#">Rosso<span> OSTERIA</span></a>
+      <nav><a href="#list">Menu</a><a href="#visit">Visit</a></nav>
+      <button data-book>Reserve a table</button>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>ITALIAN KITCHEN / TANJONG PAGAR</small>
+          <h1>Slow food.<br />Long <em>nights.</em></h1>
+          <p>
+            Wood-fired pizza, fresh pasta and a table for your favourite people
+            in Singapore.
+          </p>
+          <a class="action" href="#list">Explore the menu　↓</a>
+        </div>
+        <img
+          src="pizza.jpg"
+          alt="Wood-fired margherita pizza with fresh basil"
+        />
+      </section>
+      <section id="list">
+        <small>FROM THE KITCHEN</small>
+        <h2>Our menu</h2>
+        <div class="filters">
+          <button aria-pressed="true">All</button
+          ><button aria-pressed="false">Small plates</button
+          ><button aria-pressed="false">Mains</button
+          ><button aria-pressed="false">Desserts</button>
+        </div>
+        <div class="catalog">
+          <article data-type="Small plates">
+            <div>
+              <h3>Burrata</h3>
+              <p>Heirloom tomatoes, basil oil, toasted sourdough</p>
+            </div>
+            <div><strong>S$19</strong></div>
+          </article>
+          <article data-type="Small plates">
+            <div>
+              <h3>Crispy polenta</h3>
+              <p>Parmesan, lemon, roasted garlic aioli</p>
+            </div>
+            <div><strong>S$14</strong></div>
+          </article>
+          <article data-type="Mains">
+            <div>
+              <h3>Margherita</h3>
+              <p>San Marzano tomato, fior di latte, basil</p>
+            </div>
+            <div><strong>S$24</strong></div>
+          </article>
+          <article data-type="Mains">
+            <div>
+              <h3>Farfalle al pesto</h3>
+              <p>Fresh basil, pine nuts, cherry tomatoes</p>
+            </div>
+            <div><strong>S$26</strong></div>
+          </article>
+          <article data-type="Desserts">
+            <div>
+              <h3>Tiramisu</h3>
+              <p>Espresso, mascarpone, dark cocoa</p>
+            </div>
+            <div><strong>S$13</strong></div>
+          </article>
+          <article data-type="Desserts">
+            <div>
+              <h3>Lemon sorbet</h3>
+              <p>Amalfi lemon, mint, extra virgin olive oil</p>
+            </div>
+            <div><strong>S$9</strong></div>
+          </article>
+        </div>
+      </section>
+      <section id="visit">
+        <img loading="lazy" src="dining.jpg" alt="The dining room" />
+        <div>
+          <small>VISIT US</small>
+          <h2>Tanjong Pagar</h2>
+          <p>Tue – Sun · 5 pm – 11 pm<br />Closed on Mondays</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Tanjong+Pagar+Singapore"
+            target="_blank"
+            rel="noopener"
+            >View neighbourhood map ↗</a
+          ><button data-book>Reserve a table</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Rosso Osteria · Fictional business · Singapore
+      <a href="/#work">More work ↗</a>
+    </footer>
+    <dialog aria-labelledby="booking-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="booking-title">Reserve a table</h2>
+      <p>Demo only. No booking will be sent.</p>
+      <form>
+        <label
+          >Guests<select name="choice">
+            <option>1 guest</option>
+            <option>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+            <option>5 guests</option>
+            <option>6 guests</option>
+          </select></label
+        >
+        <label
+          >Date · Tuesday to Sunday<input
+            type="date"
+            name="day"
+            required /></label
+        ><label
+          >Available time · Singapore<select name="slot">
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:30</option>
+            <option>20:30</option>
+            <option>21:00</option>
+          </select></label
+        >
+        <button>Preview booking</button>
+      </form>
+      <section hidden aria-live="polite">
+        <h3>Booking preview</h3>
+        <p></p>
+        <a id="share" target="_blank" rel="noopener noreferrer">Share preview on WhatsApp ↗</a>
+        <button class="edit">Change selection</button>
+      </section>
+    </dialog>
+  </body>
+</html>

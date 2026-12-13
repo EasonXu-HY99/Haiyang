@@ -17,6 +17,8 @@ await mkdir(path.join(out, 'assets'), { recursive: true });
 await cp(path.join(root, 'site/assets'), path.join(out, 'assets'), { recursive: true });
 await cp(path.join(root, 'site/resume.pdf'), path.join(out, 'resume.pdf'));
 
+const demos = ['osteria', 'studio', 'ledger'];
+await cp(path.join(root, 'site/work'), path.join(out, 'work'), { recursive: true });
 const journal = await buildJournal(root, out);
 const replacements = {
   latestArticle: journal.latest,
@@ -46,6 +48,6 @@ for (const [file, anchor] of [['projects.html','experience'],['contact.html','co
   await writeFile(path.join(out, file), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/#${anchor}"><link rel="canonical" href="https://haiyangxu.netlify.app/#${anchor}"><title>Haiyang Xu</title></head><body><a href="/#${anchor}">Continue to Haiyang Xu’s ${anchor}</a></body></html>`);
 }
 await writeFile(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://haiyangxu.netlify.app/sitemap.xml\n');
-await writeFile(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['https://haiyangxu.netlify.app/','https://haiyangxu.netlify.app/ai.html',...journal.urls].map(url=>'<url><loc>'+escape(url)+'</loc></url>').join('')+'</urlset>');
+await writeFile(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['https://haiyangxu.netlify.app/','https://haiyangxu.netlify.app/ai.html',...demos.map(name => 'https://haiyangxu.netlify.app/work/' + name + '.html'),...journal.urls].map(url=>'<url><loc>'+escape(url)+'</loc></url>').join('')+'</urlset>');
 await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Haiyang Xu</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><main class="wrap section"><p class="eyebrow">404 / PAGE NOT FOUND</p><h1>This page has moved.</h1><p>Find my experience and technical notes on the homepage.</p><a class="button primary" href="/">Back to Haiyang’s résumé ↗</a></main></body></html>');
 console.log(`Built résumé website and AI / ML journal in ${out}`);

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lune Studio | Haiyang Xu</title>
+    <link rel="stylesheet" href="demo.css" />
+    <script defer src="booking.js"></script>
+  </head>
+  <body class="studio">
+    <aside>
+      <a href="/#work">← Haiyang Xu · Portfolio</a><span>Concept demo</span
+      ><a
+        href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20studio"
+        >Discuss a project ↗</a
+      >
+    </aside>
+    <header>
+      <a class="brand" href="#">lune<span> STUDIO</span></a>
+      <nav><a href="#list">Treatments</a><a href="#visit">Visit</a></nav>
+      <button data-book>Book a treatment</button>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>SKIN & BODY / TIONG BAHRU</small>
+          <h1>A little time<br />for <em>you.</em></h1>
+          <p>
+            Private facials and body treatments in a quiet corner of Singapore.
+            One guest at a time.
+          </p>
+          <a class="action" href="#list">Find your ritual　↓</a>
+        </div>
+        <img src="facial.jpg" alt="Facial mask applied with a brush" />
+      </section>
+      <section id="list">
+        <small>THE TREATMENT LIST</small>
+        <h2>Choose your ritual</h2>
+
+        <div class="catalog">
+          <article data-type="45 min">
+            <div>
+              <h3>Dew Facial</h3>
+              <p>A gentle cleanse, hydrating mask and cooling finish.</p>
+            </div>
+            <div>
+              <strong>S$88</strong
+              ><button data-book="0" aria-label="Book Dew Facial">
+                45 min ↗
+              </button>
+            </div>
+          </article>
+          <article data-type="75 min">
+            <div>
+              <h3>Quiet Ritual</h3>
+              <p>Our signature facial with a hand and shoulder massage.</p>
+            </div>
+            <div>
+              <strong>S$148</strong
+              ><button data-book="1" aria-label="Book Quiet Ritual">
+                75 min ↗
+              </button>
+            </div>
+          </article>
+          <article data-type="60 min">
+            <div>
+              <h3>Evening Reset</h3>
+              <p>A slow aromatherapy massage with your choice of oil.</p>
+            </div>
+            <div>
+              <strong>S$118</strong
+              ><button data-book="2" aria-label="Book Evening Reset">
+                60 min ↗
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="visit">
+        <img loading="lazy" src="spa.jpg" alt="Studio towels and skincare" />
+        <div>
+          <small>VISIT US</small>
+          <h2>Tiong Bahru</h2>
+          <p>Tue – Sun · 10 am – 7 pm<br />Closed on Mondays</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Tiong+Bahru+Singapore"
+            target="_blank"
+            rel="noopener"
+            >View neighbourhood map ↗</a
+          ><button data-book>Book a treatment</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Lune Studio · Fictional business · Singapore
+      <a href="/#work">More work ↗</a>
+    </footer>
+    <dialog aria-labelledby="booking-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="booking-title">Book a treatment</h2>
+      <p>Demo only. No booking will be sent.</p>
+      <form>
+        <label
+          >Treatment<select name="choice">
+            <option>Dew Facial · 45 min · S$88</option>
+            <option>Quiet Ritual · 75 min · S$148</option>
+            <option>Evening Reset · 60 min · S$118</option>
+          </select></label
+        >
+        <label
+          >Date · Tuesday to Sunday<input
+            type="date"
+            name="day"
+            required /></label
+        ><label
+          >Available time · Singapore<select name="slot">
+            <option>10:00</option>
+            <option>11:30</option>
+            <option>14:00</option>
+            <option>16:00</option>
+            <option>17:30</option>
+          </select></label
+        >
+        <button>Preview booking</button>
+      </form>
+      <section hidden aria-live="polite">
+        <h3>Booking preview</h3>
+        <p></p>
+        <button class="edit">Change selection</button>
+      </section>
+    </dialog>
+  </body>
+</html>
