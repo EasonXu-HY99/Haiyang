@@ -3445,5 +3445,109 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-13",
+  "slug": "2026-12-13-ai-briefing",
+  "title": "When an agent switches models, how will you know?",
+  "scope": "13 December 2026 edition · Asia/Shanghai (UTC+8). Published on December 14. Hermes published its preview at 15:29 local time. NVIDIA dates SoloSpec to December 12. The December 11 grid study is a weekend retrospective.",
+  "summary": "Hermes makes fallback visible, NVIDIA uses one model to draft and check text, and Google DeepMind tests how quickly AI can screen options for a congested grid.",
+  "intro": "Imagine asking a coding agent to compare two models. The first one fails to load, the application quietly switches to the second, and both runs come back with nearly identical results. How would you catch the mistake? A small change in the December 13 Hermes preview makes that question easier to answer. Two other projects this week show why it also matters to know which model checked a prediction and where a reported speedup was measured. This AI-assisted news digest draws on the teams’ release notes and research reports.",
+  "items": [
+    {
+      "date": "2026-12-13",
+      "title": "Hermes makes a change of model easier to spot",
+      "news": "Nous Research published a Hermes Agent canary build on December 13 at 07:29 UTC. Its release notes say the agent now announces a switch when it falls back to another option during startup. If a fallback cannot initialize, the agent can continue to the next one. The build also corrects Windows sign-in instructions for paths that need PowerShell quoting and preserves a user’s decision to disable automatic plugin updates when configuration parsing fails.",
+      "analysis": "A fallback can keep a conversation moving while quietly changing the conditions of an experiment. For a model comparison, save the requested model and the model that actually answered alongside each result. If they differ, set that run aside before averaging quality scores or response times. The notice gives a person watching the session a chance to intervene. An unattended job still needs a record of the switch that its evaluator can read. This build is a preview, so anyone relying on the behavior should check which version their desktop client or scheduled job actually runs.",
+      "source": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3",
+      "sourceLabel": "Nous Research · December 13 canary release notes"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "SoloSpec lets the same model propose and verify text",
+      "news": "NVIDIA’s December 12 model card describes a SoloSpec adapter for the NVFP4 version of Nemotron 3.5 Lightning. A drafting pass uses the adapter to propose several tokens in parallel. A component called LiteTree ranks possible continuations. The model then turns the adapter off and checks the selected candidates using its original weights. NVIDIA says the acceptance rule preserves the target model’s sampling distribution when decoding settings match. Developers need the compatible base model and tokenizer separately.",
+      "analysis": "The appeal for a small service is that the same underlying model can do both jobs. Whether the extra drafting work pays off depends on how much text survives verification. Consider a service that generates repetitive code and also answers short questions. Measure the two workloads separately. A long stretch of predictable code might give the verifier several useful tokens at once, while a short reply leaves little time to recover the cost of drafting. Compare time to first token, time to finish and memory use at the same batch size. Preserving a probability distribution also leaves room for two sampled replies to differ word for word.",
+      "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "sourceLabel": "NVIDIA · December 12 SoloSpec model card and architecture figure"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Weekend retrospective · DeepMind tests faster grid planning",
+      "news": "On December 11, Google DeepMind described two models for studying congestion on electricity networks. CANOS-PST examines transformer settings, while CANOS-Switch considers changes to network connections. Both combine a graph neural network with a solver that accounts for the physics of power flow. DeepMind reports that CANOS-PST reduced total line overloads by 31% on a synthetic network, matching a conventional optimizer while running roughly 100 to 1,000 times faster. The separate switch experiment reported a 21% reduction on a similar network.",
+      "analysis": "One practical use is screening proposed wind or solar projects. A planner could examine more demand and generation scenarios before committing scarce engineering time to a detailed review. The two percentages come from separate experiments, so adding them would give a misleading estimate of what a combined system could achieve. The research team also points out that real operators coordinate several kinds of equipment at once. The outstanding question is how often the faster method would recommend a configuration that experts would accept after checking those interactions. DeepMind calls for offline validation and comparisons with live operations before control-room deployment.",
+      "source": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "sourceLabel": "Google DeepMind · December 11 research retrospective"
+    }
+  ],
+  "takeaway": "A useful question to ask of any performance report is what a second reader would need to verify it. For Hermes, that could be a line recording which model responded. For SoloSpec, it could be a timing breakdown by workload. For the grid study, it starts with knowing which network the researchers simulated. Each detail changes the decision someone can reasonably make from the result.",
+  "visual": {
+    "focus": "What evidence would change your decision?",
+    "branches": [
+      {
+        "label": "Model identity",
+        "detail": "Check which model actually answered before scoring a comparison."
+      },
+      {
+        "label": "Generation speed",
+        "detail": "Time drafting and verification together for short replies and long code samples."
+      },
+      {
+        "label": "Grid planning",
+        "detail": "Read the 31% and 21% reductions as separate simulation results."
+      }
+    ]
+  }
+},
+{
+  "date": "2026-12-14",
+  "slug": "2026-12-14-ai-briefing",
+  "title": "When a faster GPU gives the wrong answer",
+  "scope": "14 December 2026 · Asia/Shanghai (UTC+8). Today’s llama.cpp fix and two release reviews from December 12 and 11. Dates follow the projects’ UTC release timestamps.",
+  "summary": "A Vulkan fix for Adreno phones, a Mac benchmark that changes with concurrency and a training bug that appears only after the first pass through a stream.",
+  "intro": "A phone can load a language model, show a busy GPU and produce nonsense. In one case documented today by llama.cpp contributors, the first useful clue was a number that the software could no longer calculate. Two other updates this week offer equally specific clues for anyone debugging a model on a Mac or training one on streamed data. This AI-assisted news digest draws on release notes and the developers’ own tests. The suggested checks are editorial guidance.",
+  "items": [
+    {
+      "date": "2026-12-14",
+      "title": "llama.cpp works around incorrect results on some Adreno phones",
+      "news": "The llama.cpp project published build b13263 at 11:55 UTC on December 14. It disables an integer calculation in the Vulkan backend on Adreno 6xx GPUs using Mesa’s Turnip driver. The contributor traced incorrect output during prompt processing to a dot product involving signed and unsigned numbers. The device advertised support for the operation, but the results were wrong. In the reported case, perplexity, a measure of how well a model predicts text, came back as an invalid number. The workaround uses floating-point calculations on the affected combination.",
+      "analysis": "Before replacing a model that suddenly produces garbled answers, try the same short input with the same weights on a known working backend. Keep the tokenizer and prompt template fixed. If you have access to token probabilities, check where the two runs start to disagree. Small differences in rounding are normal. Invalid values at the start of a prompt deserve investigation. Record the driver alongside the GPU name in any bug report. Someone using the same phone with a different driver could miss the problem entirely.",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13263",
+      "sourceLabel": "llama.cpp · December 14 build b13263 and change #33922"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "December 12 review · Four requests change the picture on a Mac",
+      "news": "The vLLM Metal team released version 0.35.0 for Apple Silicon with MLX 0.32.5 and a change to how it keeps previously computed attention data available on the GPU. On an M2 Pro serving a four-bit Qwen3-4B model, the team measured an increase from 59.0 to 80.2 output tokens per second with four concurrent requests. The accompanying engineering report says throughput for that comparison stayed flat with a single request. The plugin now requires the matching vLLM 0.35.0 core.",
+      "analysis": "A developer waiting for one chat reply and a team sharing a small inference server have different reasons to upgrade. A server can finish more work in a minute while an individual reader sees the first word at much the same time. Try a single conversation first, then repeat with several conversations running together. Keep prompt lengths comparable and record both the wait for the first token and the time each reply finishes. On a shared laptop, repeat the test with the graphics applications normally left open. That gives the cache change a chance to matter under everyday memory pressure.",
+      "source": "https://github.com/vllm-project/vllm-metal/releases/tag/v0.35.0",
+      "sourceLabel": "vLLM Metal · December 12 release and performance measurements in #1518"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "December 11 review · A training error hides at the end of a stream",
+      "news": "Hugging Face included a Trainer fix in Transformers 5.27.1 for cases where training continues across multiple passes through an iterable dataset of unknown length. Gradient accumulation lets several small batches contribute to one model update. If a stream ended partway through a group, gradients from the unfinished group could carry into the next pass. The contributor’s small reproduction showed unexpected spikes at particular update steps. With the patch, the streamed example matched the comparison dataset whose length was known.",
+      "analysis": "Consider ten batches grouped in fours. The first eight fit neatly into two updates. The last two expose how the trainer handles an incomplete group. A test that stops after eight batches never exercises that decision, and a test that ends with the stream can miss what happens when it restarts. For a regression check, run into the second pass and inspect the gradients around the boundary. A tiny dataset with predictable contributions makes an extra batch much easier to spot than a noisy training curve collected over several hours.",
+      "source": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+      "sourceLabel": "Hugging Face Transformers · December 11 patch and regression test in #51449"
+    }
+  ],
+  "takeaway": "The most useful detail in each report is a condition that another engineer can change. Switch the driver path, vary the number of simultaneous requests or let the stream start again. A good bug report gives the next reader a way to make the symptom appear and disappear while keeping everything else steady.",
+  "visual": {
+    "focus": "Which change would reveal the problem?",
+    "branches": [
+      {
+        "label": "GPU accuracy",
+        "detail": "Keep the prompt fixed and compare the first token probabilities across backends."
+      },
+      {
+        "label": "Mac throughput",
+        "detail": "Compare one request with four and record how long each reader waits."
+      },
+      {
+        "label": "Training stability",
+        "detail": "Follow the two leftover batches into the next pass through the stream."
+      }
+    ]
+  }
 }
 ]
