@@ -3549,5 +3549,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-15",
+  "slug": "2026-12-15-ai-briefing",
+  "title": "What a successful AI reply can hide",
+  "scope": "15 December 2026 · Asia/Shanghai (UTC+8). All three releases landed today in local time. GitHub dates the first two December 14 in UTC.",
+  "summary": "Claude Code replays old reviews, LangChain closes failed steps and LiteLLM expands which requests can reach a second model.",
+  "intro": "The answer is on screen, but the progress wheel is still spinning. A second model was supposed to answer the same question in the background, but its log is empty. Both can happen during a successful request. Today’s AI-assisted news digest follows three developer releases that help explain what happened behind the reply. The examples below are suggested checks based on the projects’ release notes and engineering reports.",
+  "items": [
+    {
+      "date": "2026-12-15",
+      "title": "Claude Code takes a second look at old pull requests",
+      "news": "Anthropic released Claude Code 2.1.347 at 03:55 in Singapore. Its new /eval-builder beta lets developers run /code-review against earlier pull requests to evaluate changes to REVIEW.md, the file that tells the reviewer what to look for. The beta is available on paid Claude plans. A team that has spent weeks debating how to word a review rule can now bring specific examples from its own history to that discussion.",
+      "analysis": "Suppose a team once shipped a report that left out the final day of the month. Find the original change and a similar one that handled the date range correctly. Ask the reviewer to check whether the last day appears in the output. Compare the comments before and after the edit. Did it point to the faulty line? Did it also demand a change to the correct version? Keep a few other examples aside for a final round. A rule tuned to one memorable incident might simply teach the reviewer to complain whenever it sees a date.",
+      "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+      "sourceLabel": "Anthropic · Claude Code 2.1.347 release notes"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "LangChain explains why the spinner kept spinning",
+      "news": "LangChain Core 1.9.5 followed at 05:09 local time. The fix in pull request #41820 addresses a gap in version two of astream_events, the interface that tells an application what each step is doing. A retriever could announce that it had started, fail and leave the interface waiting for a finish event. A backup could then find the documents and the assistant could answer. The first search would still look busy. Failed retrieval, model and chain runs now emit error events. Exceptions continue to propagate as before.",
+      "analysis": "A useful test is to make the first search fail on purpose and let a backup succeed. The screen should show one failed attempt, one completed attempt and a usable answer. Repeat with a workflow that pauses for human approval. The maintainers point out that an intentional interruption can also generate an error event. Check the exception type before turning that event into a red warning. A reader who needs to approve the next step should see the decision waiting for them.",
+      "source": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.5",
+      "sourceLabel": "LangChain · Core 1.9.5 release notes and linked fix #41820"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "LiteLLM expands model comparisons, with gaps worth counting",
+      "news": "At 12:05 local time, LiteLLM released 1.113.5. Its silent_model option can now send a second model a copy of eligible Messages and Responses requests alongside the existing chat completions support. The caller gets the primary answer. Another fix carries the primary deployment’s store setting through when it sends store: false. The engineering notes describe several exclusions. For instance, requests involving MCP tools are skipped because repeating a tool action could have real consequences.",
+      "analysis": "Imagine a support assistant that answers general questions and also looks up orders through a tool. If order lookups use MCP, the comparison could cover the easy questions while missing the work that drives most complaints. Count eligible, copied and skipped requests by task before comparing answer quality. The developers used mock providers to demonstrate the expanded routing. They also report that mirrored calls run without streaming. That makes a comparison of time to first visible word misleading. Use synthetic examples to verify the settings on both outgoing requests before sending any customer material to another provider.",
+      "source": "https://github.com/BerriAI/litellm/releases/tag/v1.113.5",
+      "sourceLabel": "LiteLLM · 1.113.5 release notes and changes #57357 and #58119"
+    }
+  ],
+  "takeaway": "Start with a case where the right outcome is silence. A correct patch should pass without a complaint. A paused workflow should wait quietly for approval. A request with a tool that changes something should stay out of a replay. Those quiet cases are easy to overlook when the only thing being scored is the answer.",
+  "visual": {
+    "focus": "What should you check beyond the reply?",
+    "branches": [
+      {
+        "label": "Review quality",
+        "detail": "Pair a known bug with a correct patch and count false alarms."
+      },
+      {
+        "label": "Workflow progress",
+        "detail": "Follow the failed search and the successful backup separately."
+      },
+      {
+        "label": "Model comparison",
+        "detail": "Count which requests never reached the second model and why."
+      }
+    ]
+  }
 }
 ]
