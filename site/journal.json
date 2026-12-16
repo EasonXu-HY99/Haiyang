@@ -3601,5 +3601,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-16",
+  "slug": "2026-12-16-ai-briefing",
+  "title": "What can a model learn from two rows and a pen?",
+  "scope": "16 December 2026 · Asia/Shanghai (UTC+8). All three reports carry a December 15 date on Hugging Face. Its feed places them between 23:13 on December 15 and 02:00 on December 16 in Singapore.",
+  "summary": "NVIDIA adds context to sparse tables, IBM looks for mistakes worth practising and a small robot arm learns how to recover a missed grasp.",
+  "intro": "Imagine a spreadsheet with just two completed orders and a column marked 0 or 1. Does 1 mean the parcel arrived, or that it arrived late? A few words from the person who built the sheet could save a lot of guessing. This AI-assisted news digest looks at three teams working with scarce examples. Each found a different way to decide what information a model needs next.",
+  "items": [
+    {
+      "date": "2026-12-16",
+      "title": "NVIDIA gives a table a set of instructions",
+      "news": "NVIDIA’s Kumo-Labs Tabular Language Prediction model takes a table alongside a written account of what its columns mean and what to predict. A dedicated encoder handles the rows. The language model brings in knowledge about the task. In the team’s binary classification tests, the combined model with two labelled rows reached a level that the table model alone needed 64 to 256 rows to match. The comparison used AUROC, a measure of how well a model ranks positive cases above negative ones. The advantage narrowed as more examples became available.",
+      "analysis": "Try the order sheet with three descriptions. Start with the column names, add the units and then explain the delivery policy. Keep the same unseen orders for scoring each time. If most of the improvement comes from saying that transit time excludes weekends, the team has learned something useful about its documentation. The reported row counts come from particular benchmarks and carefully selected prompts. A business deciding how many examples to collect still needs its own comparison.",
+      "source": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "sourceLabel": "NVIDIA · Kumo-Labs Tabular Language Prediction"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "IBM asks which hard problems are worth repeating",
+      "news": "In a December 15 research post, IBM described how RAD-TFM chooses synthetic tables for training. A model can score badly on a table simply because the answer has no relationship to the available columns. IBM compares its learner with other methods, including algorithms such as XGBoost, on the same generated tasks. When a competitor does much better, there is evidence that the learner missed a pattern. The training process gives those tasks more weight while keeping the mix close to the kinds of data the team wants to model.",
+      "analysis": "Take a delivery forecast that repeatedly misses late orders. If a simple tree model does better with the same fields, examine the cases where the predictions diverge. Perhaps the tree picked up a cut-off time for Friday dispatch. If every method struggles, check whether the sheet even records when the warehouse received the order. Agreement among weak models cannot prove the problem is impossible. It does give the team a reason to investigate the data before spending another week generating similar examples.",
+      "source": "https://huggingface.co/blog/ibm-research/rad-tfm",
+      "sourceLabel": "IBM Research · Building robust and domain-adapted tabular foundation models"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "A robot practises what happens after it misses the pen",
+      "news": "Multiverse Computing’s December 15 demonstration shows an SO-101 arm putting a pen into a mug and passing a bar to a person. An 8 GB Jetson Orin Nano Super ran Ash-Droid locally using two camera views and a written instruction. The team had already adapted the model to the arm using community data. For the two desk tasks it built a simulation that included missed grasps and retries, then varied the appearance of the scenes. Each task contributed 160 simulated episodes and another 240 rendered with NVIDIA Cosmos.",
+      "analysis": "Watch the moment after a failed grasp. A pen can roll away, leaving the camera looking at a scene that never appears in a collection of perfect demonstrations. A useful follow-up would separate first-attempt successes from successful recoveries and count how often a person has to reset the desk. The authors showed two runs at one desk. They said repeated trials were still under way and the specific checkpoints used in the clips were unavailable at publication.",
+      "source": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "sourceLabel": "Multiverse Computing · Ash on a real robot arm, with both demonstration videos"
+    }
+  ],
+  "takeaway": "Before collecting another thousand examples, write down one question the current examples leave unanswered. What does the label mean? Can another model spot a pattern in the same rows? Where does the pen land when the gripper slips? Each question suggests a small experiment with an outcome someone can check.",
+  "visual": {
+    "focus": "Which example would teach the model something new?",
+    "branches": [
+      {
+        "label": "Define the label",
+        "detail": "Keep two orders fixed. Add the rule that decides when an order is late."
+      },
+      {
+        "label": "Find a missed pattern",
+        "detail": "Give two models the same table and inspect the rows where only one succeeds."
+      },
+      {
+        "label": "Practise recovery",
+        "detail": "Let the pen roll away. Count how often the arm can finish without a reset."
+      }
+    ]
+  }
 }
 ]
