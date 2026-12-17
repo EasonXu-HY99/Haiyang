@@ -3653,5 +3653,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-17",
+  "slug": "2026-12-17-ai-briefing",
+  "title": "The agent finished. Did it pass?",
+  "scope": "17 December 2026 · Asia/Shanghai (UTC+8). All three releases arrived today in Singapore. GitHub records the OpenAI and LiteLLM releases on December 16 in UTC.",
+  "summary": "OpenAI separates a completed evaluation from a passing verdict, Hugging Face helps downloads recover and LiteLLM checks spending against provider bills.",
+  "intro": "An agent rewrites a report, submits it for review and gets a green tick. What does that tick mean? With the latest OpenAI Python client, the review can finish successfully and still send the report back for another draft. Today’s AI-assisted news digest looks at three places where a single status indicator leaves out something a developer needs to know. The examples are suggested checks based on the projects’ release notes and code.",
+  "items": [
+    {
+      "date": "2026-12-17",
+      "title": "A completed evaluation can ask for another draft",
+      "news": "OpenAI published version 3.72.0 of its Python client at 06:29 Singapore time. The beta agent sessions interface now lets a developer inspect a configured outcome and follow its evaluations across turns. The client can list evaluations, including pending ones, or retrieve an individual record. Each record has a status for the evaluation process and a separate, optional verdict. An evaluation marked completed can return either pass or needs_revision. It can also carry feedback and a count of the tokens the evaluation itself used.",
+      "analysis": "Consider an agent asked to prepare a weekly report with a link for every figure. The reviewer finishes and flags a missing source. A dashboard that counts completed reviews as accepted reports will overstate how often the first draft was usable. Show the verdict next to the draft it refers to, and keep the feedback visible until the next review comes in. If a verdict is missing, leave the result undecided. Even a pass tells you only what the configured review checked. A link can exist and still point to the wrong week.",
+      "source": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
+      "sourceLabel": "OpenAI · Python 3.72.0 release and linked API changes"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Hugging Face gives interrupted downloads a second chance",
+      "news": "At 19:27 local time, Hugging Face published version 2.8.0 of huggingface_hub. When a transfer outside its Xet system breaks partway through, the client can request the remaining bytes from the point where it stopped. The release also restores a separate recovery option for dropped connections. The file and snapshot download helpers can use a copy already in the local cache. If the requested file is absent, the client reports that it could not find a local entry and preserves the underlying network error.",
+      "analysis": "Imagine a workshop where twenty laptops need the same model. A machine used for rehearsal might start immediately during a network outage while a new laptop fails. Pin the workshop to a specific revision, then test one machine with the files already present and another with an empty cache. Check which revision actually loaded. A successful start on the instructor’s laptop says little about whether a participant can fetch the model for the first time.",
+      "source": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.8.0",
+      "sourceLabel": "Hugging Face · Hub client 2.8.0 release notes"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "LiteLLM compares its running total with the bill",
+      "news": "LiteLLM’s 1.114.0 release at 03:32 local time includes a daily comparison between the spend its proxy records and the amount a provider bills. The release covers OpenAI, Amazon Bedrock, Azure and Vertex AI. The check divides recorded spending by billed spending for each provider and day. The implementation linked from the release sets default alert thresholds below 90 percent and above 110 percent. It leaves three days for billing records to settle before the scheduled comparison reaches them.",
+      "analysis": "Suppose the proxy records $80 and the provider reports $100. The resulting 80 percent tells an operator where to investigate. It cannot identify who made the extra calls. First check whether both totals include the same accounts and dates. A separate application might use the same billing account without going through the proxy. Even a perfect match can hide two errors that cancel each other out, so keep a few individual request records available for comparison.",
+      "source": "https://github.com/BerriAI/litellm/releases/tag/v1.114.0",
+      "sourceLabel": "LiteLLM · 1.114.0 release notes and reconciliation change #55259"
+    }
+  ],
+  "takeaway": "A useful dashboard lets a reader answer a second question without opening a log. Which draft passed? Which revision loaded? Which day did the bill cover? Put those details beside the green tick and the next person can decide whether it is safe to move on.",
+  "visual": {
+    "focus": "What would you check before calling the job done?",
+    "branches": [
+      {
+        "label": "Review verdict",
+        "detail": "Match the verdict to the draft. A finished review may still ask for revisions."
+      },
+      {
+        "label": "Model revision",
+        "detail": "Compare a cached start with a first download on an empty machine."
+      },
+      {
+        "label": "Billing scope",
+        "detail": "Compare the same provider, accounts and settled day before investigating a gap."
+      }
+    ]
+  }
 }
 ]
