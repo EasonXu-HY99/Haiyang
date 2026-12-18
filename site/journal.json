@@ -3705,5 +3705,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-18",
+  "slug": "2026-12-18-ai-briefing",
+  "title": "Same audio, different transcript",
+  "scope": "18 December 2026 · Asia/Shanghai (UTC+8). The three reports appeared between 01:52 and 13:00 Singapore time. IBM and Ai2 date their posts December 17 in UTC.",
+  "summary": "NVIDIA tests the language of an Arabic transcription prompt, Ai2 traces a point back to a pixel and IBM measures how often two routers agree.",
+  "intro": "A recording in Arabic came back in Tamil script. When the researcher changed the instruction to Arabic and ran the same recording again, the transcript matched the reference after normalisation. That striking example opens a quieter question for anyone evaluating AI. What exactly stayed the same between runs? This AI-assisted news digest follows three teams through the details of a speech test, a vision model and an experiment in routing requests.",
+  "items": [
+    {
+      "date": "2026-12-18",
+      "title": "NVIDIA changes the instruction and keeps the audio",
+      "news": "NVIDIA’s December 18 report compares English and Arabic instructions for Nemotron 3.5 Transcribe. On the same 6,189 clips from the SADA test set, the Arabic instruction produced a relative reduction of 19.9% in word error rate. Follow-up tests found that both the language and the wording of the instruction mattered. A wider comparison favoured the Arabic prompt on all six test sets, though the researchers used different hardware for the English and Arabic runs.",
+      "analysis": "A team choosing a transcription service could easily attribute a difference of this size to the model alone. Save the exact instruction alongside the model version and the audio sample. Then try two phrasings in each language on the same hardware. Before scoring, agree on how to write numbers and whether to keep hesitations. A transcript that turns a spoken number into digits can be perfectly readable and still lose points against a reference that spells it out. Keep a separate count of wrong-script outputs so that an occasional unusable transcript stays visible in the average.",
+      "source": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "sourceLabel": "NVIDIA · Prompt language and Arabic speech recognition"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "How Ai2 gets a point back onto the right pixel",
+      "news": "Ai2 published an engineering account of bringing Molmo 3 to vLLM. Ask a vision model to point to an object and it might spell out coordinates one character at a time. Molmo 3 uses specialised components that select regions of the image directly. The team had to carry the selected locations, their mapping and the image dimensions through the serving software. The final step converts those locations to pixels and turns a grid of scores into a mask outlining the object.",
+      "analysis": "Consider a photograph of two identical switches, one above the other. Ask for the lower switch, then add a wide border to one side of the photograph and repeat. Overlay both answers on the originals. If the point drifts sideways, check how the software handles resizing and padding before collecting more training images. There is also a practical limit for teams estimating capacity. The port described by Ai2 lacks several common optimisations, including prefix caching and speculative decoding. Measure throughput with the features the port actually supports.",
+      "source": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "sourceLabel": "Ai2 · Pointing and segmentation in the Molmo 3 vLLM plugin"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "IBM puts a faster router beside its existing one",
+      "news": "IBM’s Granite Switch 4.1.2 announcement describes an AskIBM experiment with an 8B model. The team combined three adapters on one GPU to identify quick actions, route questions and screen messages. Two adapters used custom training based on an earlier Decision adapter. IBM reports a median of 3.65 seconds for the three together in the lab, compared with 8.5 seconds for its existing Claude routing call alone. On 1,000 previously unseen turns, the two routers agreed 85% of the time about whether to answer directly or hand off.",
+      "analysis": "The most useful review queue may be the roughly 150 disagreements. Give reviewers the original question and the search results available at that moment. Ask which cases really needed a specialist before revealing either model’s choice. That separates unnecessary handoffs from direct answers that lacked evidence. The agreement figure alone cannot say which system served users better, and the custom training makes the lab timing a poor forecast for a team starting with the public adapter.",
+      "source": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "sourceLabel": "IBM · Granite Switch 4.1.2 and the AskIBM routing experiment"
+    }
+  ],
+  "takeaway": "An evaluation becomes easier to audit when it saves the evidence a reader would need to challenge the score. Keep the exact words that preceded the audio, the image with the predicted point overlaid and the questions that split the two routers. Each can explain a failure that the headline number leaves open.",
+  "visual": {
+    "focus": "What would you save alongside the score?",
+    "branches": [
+      {
+        "label": "Speech",
+        "detail": "Pair each recording with the exact instruction and flag changes of script."
+      },
+      {
+        "label": "Vision",
+        "detail": "Overlay the point on the original photo and on a padded copy."
+      },
+      {
+        "label": "Routing",
+        "detail": "Review the disputed handoffs without showing which model chose each route."
+      }
+    ]
+  }
 }
 ]
