@@ -3757,5 +3757,57 @@
       }
     ]
   }
+},
+{
+  "date": "2026-12-19",
+  "slug": "2026-12-19-ai-briefing",
+  "title": "Why the billing alerts went quiet",
+  "scope": "19 December 2026 · Asia/Shanghai (UTC+8). All three releases appeared today in Singapore. GitHub dates the OpenAI and Anthropic releases December 18 in UTC.",
+  "summary": "LiteLLM changes two monitoring defaults, OpenAI gives agents separate approval rules and Claude Code preserves earlier replies when background work continues.",
+  "intro": "On Thursday this journal covered a way to compare the cost of AI requests with a provider’s bill. By Saturday, a team trying it could get a missing page. The feature is still there. A patch changed how to turn it on. Today’s AI-assisted news digest follows that change and two others that matter when software runs with little supervision. Each section includes a check you can try before relying on the new behaviour.",
+  "items": [
+    {
+      "date": "2026-12-19",
+      "title": "LiteLLM makes two monitoring features opt-in",
+      "news": "At 10:37 Singapore time, LiteLLM published version 1.114.2. The patch puts spend reconciliation and prompt cache alerts behind separate experimental settings. Both default to off. The maintainers say an existing installation can keep its saved settings yet lose the scheduled comparison with provider bills. A request to the capture rate endpoint then returns HTTP 404. The earlier configuration for cache alerts also needs its corresponding switch enabled when the proxy starts.",
+      "analysis": "If you adopted reconciliation after the December 17 release, check the two environment variables listed in the patch notes before upgrading. Decide which features you use and enable each one separately. In a test deployment, query a day for which the provider has already supplied a bill. Compare the response with the last result from the previous version, then check that the scheduled job runs again. A quiet alert channel could mean the numbers agree. It could also mean nobody compared them. Showing the time of the last completed comparison beside the result would make that distinction visible.",
+      "source": "https://github.com/BerriAI/litellm/releases/tag/v1.114.2",
+      "sourceLabel": "LiteLLM · 1.114.2 release notes and migration instructions in #59822"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Two agents can share a tool and ask permission differently",
+      "news": "OpenAI’s Python Agents SDK 0.28.0 arrived at 01:02 local time. Developers can now set approval rules for individual agents that use the same local Model Context Protocol server. A rule can cover every call or use information about the current run, server and tool to decide when to ask. Any approval requirement set by the server still applies. The implementation notes also specify that a grant covers one live call and that the SDK checks the tool definition again when work resumes.",
+      "analysis": "Imagine a support assistant and an inventory assistant with access to the same tool for reserving stock. The first might need a human decision on every reservation. The second might need one only above a quantity limit. Try the same order with both agents, reject one request and resume the session. Check that the rejection survives. Teams with several workers have an extra migration step. The new policy uses a newer format for saved runs, so the maintainers advise upgrading all workers before enabling it.",
+      "source": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+      "sourceLabel": "OpenAI · Agents SDK for Python 0.28.0 and approval rules in #6660"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Claude Code keeps the answer that came before the last one",
+      "news": "Anthropic released Claude Code 2.1.353 at 04:34 local time. When background work starts another turn, the command line’s JSON output now includes earlier answers in a field called earlier_results. This gives scripts a way to recover what Claude said before the background work continued. The same release makes skills from MCP servers generally available.",
+      "analysis": "Consider a code review that reports a missing test while a longer build is running. The last reply might simply say the build passed. A script that publishes only that reply can leave a reviewer unaware of the missing test. Run a small example with a delayed build and inspect both answers. Keep the original order in the review record. If a later reply explicitly corrects an earlier one, show the correction beside the finding so the reviewer can see which conclusion still stands.",
+      "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "sourceLabel": "Anthropic · Claude Code 2.1.353 command-line changes"
+    }
+  ],
+  "takeaway": "A useful upgrade test starts with a record from yesterday. Pick a bill the system checked, a reservation someone declined or a review that took two turns. Replay the case and look for the same evidence in the new version. That gives a team something concrete to investigate even when the upgrade itself reports success.",
+  "visual": {
+    "focus": "What should still be visible after an upgrade?",
+    "branches": [
+      {
+        "label": "Billing",
+        "detail": "Find the last scheduled comparison and the provider bill it checked."
+      },
+      {
+        "label": "Approval",
+        "detail": "Resume a declined reservation and check that the decision still holds."
+      },
+      {
+        "label": "Code review",
+        "detail": "Read the initial finding alongside the final build result."
+      }
+    ]
+  }
 }
 ]
