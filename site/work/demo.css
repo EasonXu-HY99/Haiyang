@@ -585,8 +585,11 @@ body > aside .switch-demo {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+  main {
+    animation: enter-demo 0.32s ease-out;
+  }
+  @keyframes enter-demo {
+    from { opacity: 0.6; }
   }
   .action,
   header a,

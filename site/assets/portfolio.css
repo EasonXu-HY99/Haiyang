@@ -1421,12 +1421,8 @@ summary {
       opacity: 0;
     }
   }
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.24s;
+  .mast > .wrap {
+    animation: arrive 0.38s ease-out both;
   }
 }
 .routes {
