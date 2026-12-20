@@ -41,12 +41,22 @@
           <div class="space">
             <canvas class="routes" aria-hidden="true"></canvas><canvas id="earth" width="800" height="800" aria-label="Rotate the Earth with the arrow keys or by dragging" tabindex="0"></canvas>
             <div class="ring one"><i></i><i></i></div><div class="ring two"><i></i></div>
-            <div class="pin" hidden><span></span><div><b>Singapore</b><time></time></div></div>
+            <div class="city-layer" role="group" aria-label="Visible cities"></div>
+            <div class="pin" hidden><button type="button" tabindex="-1" aria-controls="city-card"><b></b><time></time></button></div>
+            <div class="city-card" id="city-card" role="region" aria-label="Local time and city details" hidden>
+              <div class="city-heading">
+                <label><select aria-label="Choose a city"></select></label>
+                <button type="button" aria-label="Close city details" title="Close city details">{{icon_close}}</button>
+              </div>
+              <p class="city-place"></p>
+              <div class="city-clock"><time></time><span></span></div>
+              <div class="city-difference"></div>
+            </div>
           </div>
           <figcaption class="controls" hidden>
-            <span class="hint">{{icon_drag}} Drag to rotate</span>
-            <button type="button" id="mode" aria-label="Network view" title="Toggle network and city tour" aria-pressed="false">{{icon_network}}</button>
-            <button type="button" id="city" hidden title="Fly to next city" aria-label="Fly to next city">{{icon_right}}</button>
+            <span class="hint">{{icon_drag}}<span>Drag<span class="hint-full"> to rotate</span> · Select city</span><span class="coordinates" hidden></span></span>
+            <button type="button" id="mode" aria-label="Network view" title="Toggle network view" aria-pressed="false">{{icon_network}}</button>
+            <button type="button" id="city" title="Fly to next city" aria-label="Fly to next city" aria-controls="city-card">{{icon_right}}</button>
             <button type="button" id="reset" aria-label="Recenter on Singapore" title="Recenter on Singapore">{{icon_reset}}</button>
             <button type="button" class="motion-toggle" aria-label="Pause motion" title="Pause motion">{{icon_pause}}{{icon_play}}</button>
           </figcaption>
@@ -57,7 +67,7 @@
     <section class="section wrap about-layout" id="about" aria-labelledby="about-title">
       <div class="profile"><img src="assets/portrait.jpg" alt="Portrait of Haiyang Xu" width="400" height="400" loading="lazy"></div>
       <div><div class="section-heading"><p class="eyebrow">About me</p><h2 id="about-title">From signal to response.</h2></div>
-      <div class="about-copy"><p class="lead">I’m Haiyang — also known as Eason. I work where investigation meets response.</p><p>At Seatrium, I handle L2 investigations for cases escalated by BlueVoyant’s L1 team. I use Microsoft Defender and Microsoft Sentinel to examine alerts and take account remediation actions when needed.</p><p>My foundation is a Computer Science degree from Singapore Management University, focused on Cybersecurity and Cyber-Physical Systems. Earlier work in application security, machine learning, and IoT helps me understand the systems behind the signals.</p><a class="text-link" href="#contact">Start a conversation {{icon_upRight}}</a></div></div>
+      <div class="about-copy"><p class="lead">I’m Haiyang. I work where investigation meets response.</p><p>At Seatrium, I handle L2 investigations for cases escalated by BlueVoyant’s L1 team. I use Microsoft Defender and Microsoft Sentinel to examine alerts and take account remediation actions when needed.</p><p>My foundation is a Computer Science degree from Singapore Management University, focused on Cybersecurity and Cyber-Physical Systems. Earlier work in application security, machine learning, and IoT helps me understand the systems behind the signals.</p><a class="text-link" href="#contact">Start a conversation {{icon_upRight}}</a></div></div>
     </section>
     <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="wrap section">
       <div class="section-top"><div><p class="eyebrow">Experience</p><h2 id="experience-title">Security in practice.</h2></div><p>From connected systems and application security to day-to-day SOC investigation and response.</p></div>
