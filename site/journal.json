@@ -173,7 +173,8 @@
         "news": "Perplexity published pplx-decider-v1-27b on Hugging Face under Apache 2.0. The model card describes a Qwen3.8-27B fine-tune and provides examples for choosing among categories, returning a yes-or-no probability, and accepting images. Its supplied inference setup requires Python 3.12 or later and a CUDA GPU with roughly 49 GiB for weights plus additional working memory. The card reports an overall 85.71% across eleven benchmarks, measured through the Perplexity API, while its table shows that other models lead on several individual tasks.",
         "analysis": "Compared with yesterday’s hosted decision-model discussion, downloadable weights create a distinct option for inspecting deployment code and controlling where inference runs. That does not make deployment lightweight: memory, dependencies and operational ownership still need planning. Before adopting a classifier, assemble examples from the actual intended task, including ambiguous inputs and unfamiliar categories. Compare error rates by class and define a review path when confidence is misleading. API benchmark numbers should not be assumed to describe every local configuration. Test the exact weights, precision and inference implementation that would be used, and keep that configuration with the results.",
         "source": "https://huggingface.co/perplexity-ai/pplx-decider-v1-27b",
-        "sourceLabel": "Perplexity: pplx-decider-v1-27b model card"
+        "sourceLabel": "Perplexity: pplx-decider-v1-27b model card",
+        "example": "Give the model three labels for a shop enquiry, “delivery”, “return” and “needs review”. Send “My order arrived broken and I need a replacement.” Have two people agree on the correct route first. If they disagree, add a rule for damaged deliveries before scoring the model."
       },
       {
         "title": "Griffin: natural video interaction remains a research preview",
@@ -217,7 +218,8 @@
         "news": "Microsoft’s announcement of its 2026 Digital Defense Report describes AI use across reconnaissance, social engineering and technical attack stages, while noting that familiar access paths still matter. It also addresses agents as enterprise components: their identities, permissions, tool access, action attribution and access revocation all affect security. The report argues for connecting signals across systems rather than interpreting every alert in isolation. These are findings and recommendations from Microsoft’s visibility, not a census of all attacks.",
         "analysis": "For a learning lab, a useful exercise would be to map one assistant’s identity to every tool it can invoke. Record which actions only read data and which can change state. Then verify that an operator can disable the identity and reconstruct an attempted action from logs. This makes an abstract discussion about agent security concrete. A successful demonstration should include a denied request, not just an allowed one. The report does not establish that adding an AI analyst automatically improves incident response; any such claim needs task-specific evidence and a comparison with the existing process.",
         "source": "https://news.microsoft.com/source/emea/2026/10/les-enseignements-du-microsoft-digital-defense-report-2026/?lang=fr",
-        "sourceLabel": "Microsoft Source: Digital Defense Report 2026 announcement"
+        "sourceLabel": "Microsoft Source: Digital Defense Report 2026 announcement",
+        "example": "In a demo calendar, give a meeting assistant permission to read events and propose times. Ask it to move a meeting. A useful result is a draft suggestion with the original event unchanged. Check the audit record to see which identity actually made the request."
       },
       {
         "title": "Meta shares six papers from mathematician–model collaborations",
@@ -309,7 +311,8 @@
         "news": "World Action Modeling with Progressive Visual Planning introduces ProWAM, which predicts actions alongside ordered visual sub-goals. Instead of repeatedly generating a dense future video, it caches sub-goal features to guide action generation. The authors report 70% success in their zero-shot real-world experiments, compared with 55% for the strongest baseline in that comparison. These are results under the paper’s experimental conditions, not a general probability that a robot will succeed in an arbitrary home or workplace.",
         "analysis": "The useful design idea is to inspect intermediate progress rather than judge only a final outcome. In an evaluation, change object positions or interrupt a sequence and examine whether the controller updates its plan. Record recoveries and failed attempts alongside successes. A fifteen-percentage-point improvement in one experiment should not be confused with a universal performance guarantee, and simulation scores cannot replace real hardware validation. Readers looking for this paper should use its exact title and arXiv identifier: similarly named projects can refer to different research. Its relevance is strongest for people studying visual planning and embodied control.",
         "source": "https://arxiv.org/abs/2610.02508v1",
-        "sourceLabel": "Zhang et al.: World Action Modeling with Progressive Visual Planning"
+        "sourceLabel": "Zhang et al.: World Action Modeling with Progressive Visual Planning",
+        "example": "Film a simulated hand putting a lid on a jar. Save three frames showing the lid lifted, centred above the jar and seated on the rim. If the final frame shows a tilted lid, the middle frame can reveal whether the hand missed the centre or slipped during placement."
       },
       {
         "title": "Meta extends containment requirements to training and evaluation",
@@ -357,7 +360,8 @@
         "news": "NOEMA is a research toolkit for preparing and checking learning-based wireless experiments from a shared scenario. Its paper describes checks on model interfaces, information access, random conditions and failure accounting. The authors report expected outcomes in 43 workflow regression tests, including rejection of 31 intentionally inconsistent cases. An included language-model supervisor selects bounded allocation policies and power budgets. The paper explicitly assumes a trusted execution environment; its boundary checks are not a general security guarantee.",
         "analysis": "This is useful because an apparent model improvement can come from a changed comparison rather than better learning. A practical experiment should record which observations each method receives, how failures are counted and whether both methods encounter matching random conditions. Start by deliberately introducing a known mismatch and checking that the workflow catches it. Passing those checks would establish consistency within their scope, not scientific validity for every modelling choice. The toolkit is aimed at wireless research, but the broader lesson is transferable: keep the conditions behind a result inspectable before comparing the headline numbers.",
         "source": "https://arxiv.org/html/2610.05658v1",
-        "sourceLabel": "Naseri et al.: NOEMA, paper and linked source code"
+        "sourceLabel": "Naseri et al.: NOEMA, paper and linked source code",
+        "example": "Compare two wireless schedulers on a saved set of 100 simulated arrivals. Keep the channel conditions, power budget and random seed identical. If one run serves only 90 arrivals, report the ten it skipped alongside average latency. Otherwise a shorter queue could look like a better scheduler."
       },
       {
         "title": "Recent announcement: Claude Frontier Academy targets deployment skills",
@@ -401,7 +405,19 @@
         "news": "Google introduced EmbeddingGemma 2, a 740-million-parameter model that maps text, code, images, audio and video into a shared embedding space. The announcement describes an Apache 2.0 release and a modular design, including a smaller text-only configuration. Developers can shorten its output vectors to trade representation size against storage requirements. Google positions it for on-device search and retrieval, with weights available through Hugging Face and Kaggle. Its benchmark and memory figures are publisher measurements under specified configurations, not guarantees for every device.",
         "analysis": "A useful first project would index a small, non-sensitive collection containing screenshots, notes and recordings, then test whether a text query finds the right item across formats. Measure incorrect matches as well as successful ones. Compare vector sizes using the same queries before choosing a smaller representation. Running an embedding model locally does not by itself make an entire application private: storage, telemetry and any answer-generation service still need examination. An embedding locates similar material; it does not establish that the retrieved material is true or that a generated answer faithfully uses it.",
         "source": "https://blog.google/innovation-and-ai/technology/developers-tools/embeddinggemma-2/",
-        "sourceLabel": "Google: EmbeddingGemma 2 announcement"
+        "sourceLabel": "Google: EmbeddingGemma 2 announcement",
+        "example": "Index a guitar photograph, a short guitar recording and a drum loop. Search for “acoustic guitar” without filenames or tags. Both guitar items should rank above the drum loop. Swap the filenames and repeat to check whether metadata explains the result.",
+        "image": {
+          "src": "https://arxiv.org/html/2610.37364v1/diagram.png",
+          "alt": "A diagram routes text, code, images, video and audio through modular encoders into one embedding space.",
+          "caption": "The October 27 technical paper shows how a guitar recording and a picture can reach the same search space. This diagram was published after the launch.",
+          "credit": "Henrique Schechter Vera et al. · Figure 1",
+          "source": "https://arxiv.org/html/2610.37364v1",
+          "width": 1280,
+          "height": 1070,
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       {
         "title": "Anthropic separates defensive, red-team and specialized cyber access",
@@ -424,9 +440,18 @@
     "visual": {
       "focus": "Bring AI into the workflow—and test the boundary",
       "branches": [
-        {"label":"Find across media","detail":"EmbeddingGemma 2: local retrieval needs relevant matches and a clear data path."},
-        {"label":"Defend within scope","detail":"Cyber Verification Program: match access, authorization and data controls."},
-        {"label":"Create inside the session","detail":"Flow Music: exported plugins need compatibility and playback checks."}
+        {
+          "label": "Find across media",
+          "detail": "EmbeddingGemma 2: local retrieval needs relevant matches and a clear data path."
+        },
+        {
+          "label": "Defend within scope",
+          "detail": "Cyber Verification Program: match access, authorization and data controls."
+        },
+        {
+          "label": "Create inside the session",
+          "detail": "Flow Music: exported plugins need compatibility and playback checks."
+        }
       ]
     }
   }
@@ -452,7 +477,8 @@
         "news": "Google announced global English-language access to SynthID Detector, expanding beyond its earlier audience of media professionals. The tool checks images, video and audio for supported AI provenance signals. Google names its own tools and partners including OpenAI, NVIDIA and Kakao, with Apple support described as forthcoming. The announcement concerns identification through the supported ecosystem; it does not establish a universal detector for every AI-generated file circulating online.",
         "analysis": "For a newsroom or security-awareness exercise, a detector result should be one entry in an evidence record. Preserve the original file, note which service was used and distinguish a supported watermark finding from a judgment about the story depicted. A missing signal should not be treated as proof of human authorship. Likewise, identifying AI involvement does not tell a reader whether the accompanying claim is accurate. Compare the media with its original publication and relevant contextual evidence. These are proposed verification practices, not independent measurements of the detector’s error rates or resilience to editing.",
         "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/",
-        "sourceLabel": "Google DeepMind: Expanding SynthID Detector"
+        "sourceLabel": "Google DeepMind: Expanding SynthID Detector",
+        "example": "Give a newsroom two files with documented origins, one from a camera and one known to contain a supported watermark. Record the detector’s result for each file and its compressed copy. If a mark disappears after compression, keep the original provenance record and label the edited copy inconclusive."
       },
       {
         "title": "Android AISeal separates protected context storage from future in-vault inference",
@@ -467,9 +493,18 @@
     "visual": {
       "focus": "Three different tests of trust",
       "branches": [
-        {"label":"Match the model to the task","detail":"Haiku 5.5: assess accepted-result cost, retries and difficult exceptions."},
-        {"label":"Interpret the evidence","detail":"SynthID: supported provenance signals are not universal authenticity verdicts."},
-        {"label":"Locate the data boundary","detail":"Android AISeal: distinguish protected storage from planned inference capabilities."}
+        {
+          "label": "Match the model to the task",
+          "detail": "Haiku 5.5: assess accepted-result cost, retries and difficult exceptions."
+        },
+        {
+          "label": "Interpret the evidence",
+          "detail": "SynthID: supported provenance signals are not universal authenticity verdicts."
+        },
+        {
+          "label": "Locate the data boundary",
+          "detail": "Android AISeal: distinguish protected storage from planned inference capabilities."
+        }
       ]
     }
   }
@@ -503,16 +538,26 @@
         "news": "Astrophysicist Brice Ménard described using Claude Science to combine ultraviolet surveys and estimate missing regions of the sky. The accompanying technical project page explains that gap filling uses statistical regression rather than an image generator. It publishes provenance and uncertainty information alongside the map. The page also states that the work has not yet undergone human peer review. A complete-looking visualization therefore includes both observational evidence and explicitly labelled inference.",
         "analysis": "This is an engaging teaching resource for comparing how the sky appears at different wavelengths. For research use, inspect the provenance layer before interpreting a feature: a prediction cannot establish a newly observed object in an unobserved region. The project’s own caveats also matter when comparing its map with the data used to construct it. More generally, scientific AI outputs should keep measurements, transformations and estimates distinguishable. A smooth visual presentation is valuable for exploration, but should never remove the information needed to judge what each region can support.",
         "source": "https://menard.pha.jhu.edu/uvmap/",
-        "sourceLabel": "Brice Ménard: UV sky map, method, provenance and limitations"
+        "sourceLabel": "Brice Ménard: UV sky map, method, provenance and limitations",
+        "example": "Pick a patch near the boundary of a survey and compare the observation mask with the completed sky map. Mark each bright feature as observed or estimated. Count only features with measurements when reporting the observed sample size, and keep estimated candidates on a separate follow-up list."
       }
     ],
     "takeaway": "The common lesson is to preserve the path from an output back to its evidence. Ask what can be reproduced, what was permitted and what was actually measured. Those questions produce different checks in different settings, but all make a result easier to challenge constructively. A useful evaluation record includes the input, the expected boundary, the observed output and the unresolved question. Keep that record small enough to repeat after a product update. The evaluation ideas in this edition are editorial suggestions, not experiments performed for this journal.",
     "visual": {
       "focus": "Inspect what stands behind the finished result",
       "branches": [
-        {"label":"Validate the finding","detail":"OSS Scanner: reproduce reports and review patches before accepting them."},
-        {"label":"Constrain the agent","detail":"Gemini at Work: trace identity, permissions, actions and spending."},
-        {"label":"Inspect the provenance","detail":"UV sky map: distinguish observed pixels from statistical estimates."}
+        {
+          "label": "Validate the finding",
+          "detail": "OSS Scanner: reproduce reports and review patches before accepting them."
+        },
+        {
+          "label": "Constrain the agent",
+          "detail": "Gemini at Work: trace identity, permissions, actions and spending."
+        },
+        {
+          "label": "Inspect the provenance",
+          "detail": "UV sky map: distinguish observed pixels from statistical estimates."
+        }
       ]
     }
   }
@@ -538,7 +583,19 @@
         "news": "Microsoft’s ONNX Runtime 1.31.0 release promotes model-package and EPContext data APIs to stable interfaces. It also describes faster eligible CPU weight prepacking and improvements to quantized mixture-of-experts inference. The notes warn that the runtime and execution-provider plugins must use compatible contributed-operator schemas: mismatches can cause incorrect execution or crashes. Experimental API consumers have migration work to review. The release retains ONNX 1.22.0 after reverting an attempted dependency update, so the proposed newer integration should not be assumed to have shipped.",
         "analysis": "For a deployment owner, this is a reason to review the complete runtime configuration rather than upgrade one package in isolation. Record the model artifact, runtime version, plugin version and target device together. Compare representative outputs before measuring startup time or throughput; a faster result is useful only if it remains correct. Include low-memory and invalid-input cases when they matter to the application. The release notes describe specific optimization paths, so they do not establish a universal speedup across models or hardware. Keep a known-working deployment available while assessing migration requirements.",
         "source": "https://github.com/microsoft/onnxruntime/releases/tag/v1.31.0",
-        "sourceLabel": "Microsoft: ONNX Runtime v1.31.0 release notes"
+        "sourceLabel": "Microsoft: ONNX Runtime v1.31.0 release notes",
+        "example": "Run the same small image classifier with a fixed input before and after upgrading. Log the active execution provider, model loading time and median latency over 20 warm requests. If the provider changes between runs, repeat with the original provider before crediting the runtime upgrade.",
+        "image": {
+          "src": "https://raw.githubusercontent.com/microsoft/onnxruntime/71f18a1d7e9d8f1bd1a785e83f8bc5b7c2730f27/docs/images/layered-architecture.png",
+          "alt": "ONNX Runtime’s Windows stack with CPU and DirectML execution providers.",
+          "caption": "This Windows architecture diagram shows where execution providers fit. Record which provider handled a benchmark before comparing versions.",
+          "credit": "Microsoft Corporation · ONNX Runtime",
+          "source": "https://github.com/microsoft/onnxruntime/blob/71f18a1d7e9d8f1bd1a785e83f8bc5b7c2730f27/docs/images/layered-architecture.png",
+          "width": 426,
+          "height": 388,
+          "license": "MIT",
+          "licenseUrl": "https://github.com/microsoft/onnxruntime/blob/71f18a1d7e9d8f1bd1a785e83f8bc5b7c2730f27/LICENSE"
+        }
       },
       {
         "title": "ttok 1.0 changes the default used for token estimates",
@@ -553,9 +610,18 @@
     "visual": {
       "focus": "Make hidden assumptions visible",
       "branches": [
-        {"label":"When the task is blocked","detail":"Agent safety: verify stopping behavior and permitted actions."},
-        {"label":"When the runtime changes","detail":"ONNX Runtime: validate outputs and matched plugin configurations."},
-        {"label":"When the default changes","detail":"ttok: record the tokenizer behind each estimate."}
+        {
+          "label": "When the task is blocked",
+          "detail": "Agent safety: verify stopping behavior and permitted actions."
+        },
+        {
+          "label": "When the runtime changes",
+          "detail": "ONNX Runtime: validate outputs and matched plugin configurations."
+        },
+        {
+          "label": "When the default changes",
+          "detail": "ttok: record the tokenizer behind each estimate."
+        }
       ]
     }
   }
@@ -573,7 +639,8 @@
         "news": "Microsoft introduced Microsoft-Decision-1, based on post-training Qwen3.5-9B for single-pass decision scoring. It supports binary questions, multiple-choice options and ratings, returning probability scores rather than requiring a prose answer. The announcement positions it for routing, classification and evaluating proposed agent actions, with access through Microsoft Foundry. Its reported quality, latency and calibration results are Microsoft’s own evaluations. Those results establish what the publisher tested, not how accurately the model will classify an organization’s particular queue.",
         "analysis": "A bounded pilot could route sanitized support tickets among a few clearly defined categories. Include an uncertain category and compare the model’s confidence with actual correctness on held-out examples. Record which mistakes are expensive: a misrouted routine request and a missed urgent issue do not have equal consequences. Keep routing separate from remediation, so a classification result cannot independently trigger an account change. Scores are useful inputs to a workflow, but they are not explanations of the underlying evidence. Review both the chosen labels and cases that the system sends for human attention.",
         "source": "https://commandline.microsoft.com/microsoft-decision-1-model-foundry/",
-        "sourceLabel": "Microsoft: Introducing Microsoft-Decision-1"
+        "sourceLabel": "Microsoft: Introducing Microsoft-Decision-1",
+        "example": "A fictional help desk gets 40 password questions and 60 other enquiries. Its router sends 42 tickets to the password queue, including six unrelated ones. That leaves 36 correct referrals and four missed password requests. Review the four misses before choosing the next score threshold."
       },
       {
         "title": "Clef-omni combines media inputs in a decision request",
@@ -596,9 +663,18 @@
     "visual": {
       "focus": "Choose the output, then define its acceptance test",
       "branches": [
-        {"label":"Score a bounded choice","detail":"Microsoft-Decision-1: check calibration and allow uncertain cases."},
-        {"label":"Combine media evidence","detail":"Clef-omni: test missing or conflicting signals and context limits."},
-        {"label":"Review a code change","detail":"Mellum2.1: inspect diffs and measure the intended hardware."}
+        {
+          "label": "Score a bounded choice",
+          "detail": "Microsoft-Decision-1: check calibration and allow uncertain cases."
+        },
+        {
+          "label": "Combine media evidence",
+          "detail": "Clef-omni: test missing or conflicting signals and context limits."
+        },
+        {
+          "label": "Review a code change",
+          "detail": "Mellum2.1: inspect diffs and measure the intended hardware."
+        }
       ]
     }
   }
@@ -624,7 +700,8 @@
         "news": "Perplexity released pplx-embed-v2-late in 0.6B and 9B sizes. These late-interaction models retain multiple vectors per input and can search text, images and rendered document pages. A shared representation space allows the smaller model to encode queries against documents indexed by the larger one. The approach preserves finer matching detail, but Perplexity explicitly notes higher storage and candidate-scoring costs than single-vector retrieval. This is distinct from its contextual embedding release covered earlier in the journal.",
         "analysis": "A useful trial could compare retrieval over the same small collection of manuals containing tables, diagrams and ordinary paragraphs. Ask questions whose answers depend on layout, then inspect whether the retrieved page actually contains the required evidence. Measure index size and query time as well as ranking quality. A mixed-size configuration may shift expensive work to indexing, but its value depends on how often documents change and queries arrive. Retrieving the correct page is also only one step: any answer-generation component still needs to interpret the evidence faithfully and link back to it.",
         "source": "https://www.perplexity.ai/en-GB/hub/blog/multimodal-embeddings-beyond-a-single-vector",
-        "sourceLabel": "Perplexity: Multimodal embeddings beyond a single vector"
+        "sourceLabel": "Perplexity: Multimodal embeddings beyond a single vector",
+        "example": "Create two instruction sheets that differ only in the connector drawing. Ask which sheet shows a locking tab on the left. Record the page ranked first and the space taken by each search index. A larger index earns its keep only if it retrieves the distinguishing detail more often."
       },
       {
         "title": "Microsoft separates local inference from restrictions on agent tools",
@@ -639,9 +716,18 @@
     "visual": {
       "focus": "Check availability, evidence and execution boundaries",
       "branches": [
-        {"label":"Preview versus deployment","detail":"Mistral Large 4: distinguish API access from planned downloadable weights."},
-        {"label":"Detail versus retrieval cost","detail":"Perplexity: compare relevant pages, index size and query latency."},
-        {"label":"Inference versus tool access","detail":"GitHub Copilot: identify which boundary enforces each permission."}
+        {
+          "label": "Preview versus deployment",
+          "detail": "Mistral Large 4: distinguish API access from planned downloadable weights."
+        },
+        {
+          "label": "Detail versus retrieval cost",
+          "detail": "Perplexity: compare relevant pages, index size and query latency."
+        },
+        {
+          "label": "Inference versus tool access",
+          "detail": "GitHub Copilot: identify which boundary enforces each permission."
+        }
       ]
     }
   }
@@ -668,7 +754,8 @@
       "news": "H2O.ai reported that H2O-Lightning-4B ranked first among 104 open-weight systems on the JevBench Composite Score leaderboard as of 7 October. It is a Qwen3.5-4B fine-tune released under Apache 2.0. Instead of a free-form answer, it returns probabilities for named choices, yes/no questions or ordinal scores. H2O reports a composite score of 72.5; the benchmark combines intelligence, calibration, speed and cost. This is a dated, vendor-reported benchmark result, not a guarantee of leadership on every classification task.",
       "analysis": "Ticket routing is a plausible bounded use case: the possible destinations can be enumerated and uncertain cases can go to a person. Evaluate the model on held-out examples with realistic class frequencies, including ambiguous tickets and categories it has not seen. Accuracy alone is insufficient when the cost of a wrong route varies. Examine calibration and choose review thresholds using observed errors rather than the confidence value in isolation. A smaller model may simplify serving, but preprocessing, monitoring and escalation remain part of the system. Compare the complete workflow cost rather than extrapolating a leaderboard estimate directly into a production budget.",
       "source": "https://h2o.ai/company/press-media/2026/h2o-lightning-4b-ranks-first-on-jevbench",
-      "sourceLabel": "H2O.ai: H2O-Lightning-4B JevBench announcement"
+      "sourceLabel": "H2O.ai: H2O-Lightning-4B JevBench announcement",
+      "example": "Compare two routing models on 90 routine requests and ten urgent cancellations. If one gets all 90 routine requests right but misses every cancellation, it still posts 90% overall accuracy. Give cancellation recall its own row in the results before deciding which model to use."
     },
     {
       "title": "GitHub separates Copilot identity attribution from captured content",
@@ -729,7 +816,8 @@
       "news": "GitHub introduced AI Scan metrics in security overview for organization and enterprise administrators. They include generated and resolved findings, remediation rate, repository distribution, reporting-period trends and autofix adoption. The renamed Code scanning on pull requests page separates CodeQL and AI Scan into tabs. This public preview is offered on github.com, including Enterprise Cloud, for GitHub Code Security or Advanced Security customers. Enterprise Server is not supported in this release.",
       "analysis": "A dashboard can show whether findings are being acted on, but a larger count is not automatically better detection. Review a sample of findings to distinguish actionable defects from noise, and inspect whether an accepted fix addresses the underlying issue without breaking behavior. Compare equivalent reporting periods and repository populations; otherwise a rollout to additional repositories can look like a quality change. Track unresolved findings alongside developer response so an attractive remediation percentage does not hide a growing backlog. The new metrics are a starting point for evaluating an AI-assisted security workflow, not a replacement for investigating individual cases.",
       "source": "https://github.blog/changelog/2026-10-13-code-scanning-ai-scan-metrics-in-security-overview/",
-      "sourceLabel": "GitHub: AI Scan metrics in security overview"
+      "sourceLabel": "GitHub: AI Scan metrics in security overview",
+      "example": "Suppose a dashboard starts with 40 open findings. It records 12 new ones and nine resolutions. With no other status changes, the closing count should be 43. If the dashboard shows 41, check for dismissals and changes in repository coverage before reporting the trend."
     }
   ],
   "takeaway": "Treat the rollout as a sequence of observable checks. First confirm the chosen model is available under the intended account and policy. Then verify that the client loads the required settings, including its behavior when confirmation fails. Finally, compare the resulting work with explicit acceptance criteria. Keep the evidence small enough to review: a representative change, a policy-refresh result and a sample of remediated findings. These records help explain whether a change improved the workflow or merely increased activity.",
@@ -836,7 +924,8 @@
       "news": "IBM’s Granite Switch 4.1 announcement describes 8B and 30B configurations combining a base model, Decision and Guardian adapters, and speech transcription in one endpoint. The linked 8B model card dates the release to 14 October and lists Apache 2.0 licensing. Its speech path is English-only and inserts a transcript into the language-model context; the speech encoder and language model are not jointly trained. The card also warns that the packaged Guardian adapter does not include every Guardian Library capability.",
       "analysis": "This could simplify a prototype that transcribes a request, summarizes it and classifies it against a small set of choices. Evaluate each stage separately so a transcription mistake does not get misdiagnosed as a reasoning failure. Include ambiguous wording, an unfamiliar name and a request outside the supported choices. Review the transcript alongside the final classification and retain an explicit abstention or human-review route. Adapter probabilities should not be treated as a certificate that a decision is correct. The operational benefit is a shared serving interface; application teams still need to define acceptable errors, inspect the installed adapters and test their own workflow.",
       "source": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1",
-      "sourceLabel": "IBM Granite: Chat, Decisions, and Speech from One Endpoint (with model cards)"
+      "sourceLabel": "IBM Granite: Chat, Decisions, and Speech from One Endpoint (with model cards)",
+      "example": "Record a sample request saying “Please pause my subscription until March.” Check three outputs separately, the transcript, the action label and the written reply. If the transcript says “pause” but the label says “cancel”, investigate the routing stage before changing the speech model."
     }
   ],
   "takeaway": "Today’s releases make deployment choices more concrete: choose the scale you can operate, then test the full path from input to outcome. Keep a short evaluation record with the model revision, serving configuration, task, expected result and observed failure. Reuse that record when changing hardware, quantization or adapters. This is more informative than comparing unrelated leaderboard positions. The reading map and suggested checks are editorial synthesis, not publisher artwork or completed experiments. The objective is a system whose behavior you can explain and maintain, with enough evidence to know when an upgrade helps.",
@@ -873,7 +962,8 @@
       "news": "Google Cloud published four lessons from evaluating its Developer plugin: inspect execution trajectories, preserve asynchronous call structure, compare live and plan-only runs, and maintain expert-curated baselines. In its initial eleven-prompt suite, a grader examining final replies incorrectly failed three tasks that tool logs showed had passed. The article also describes an early permission failure hiding a problematic plan. These are observations from one engineering effort, not a universal error rate for AI graders.",
       "analysis": "For a small internal assistant, start with a handful of tasks whose outcomes can be inspected directly. Record the requested scope, actual tool arguments and resulting artifact, then compare those records with the closing response. Preserve enough timing information to identify dependent operations dispatched together. A plan-only run can expose intent, but it cannot demonstrate that an API call succeeds. Conversely, an execution failure may prevent a later weakness from becoming visible. Treat disagreements between conditions as investigation leads. The practical lesson is to evaluate the whole application, including its tools and permissions, and to avoid interpreting a polished response as proof of completed work.",
       "source": "https://cloud.google.com/blog/topics/developers-practitioners/four-eval-engineering-lessons",
-      "sourceLabel": "Google Cloud: Four evaluation engineering lessons"
+      "sourceLabel": "Google Cloud: Four evaluation engineering lessons",
+      "example": "Ask an assistant for a train itinerary and a weather forecast. Either lookup can finish first. A useful trace check accepts both orders, but requires the itinerary to use the requested date and the final recommendation to wait for both results."
     },
     {
       "title": "Anthropic details deeper access for independent evaluators",
@@ -934,7 +1024,8 @@
       "news": "GitHub’s agentic autofix can explore relevant files, propose a repair, rerun CodeQL and open a draft pull request for review. It supports alerts on the default branch, including groups of up to 25 alerts in one pull request. Availability covers qualifying Enterprise Cloud customers, with administrator enablement required. The feature consumes Code Security AI Credits and Actions minutes. Alerts found only on pull requests or other branches cannot be assigned through this workflow.",
       "analysis": "A cleared scanner alert is valuable evidence about a particular rule, but it is not a complete application regression test. Before accepting a proposed repair, review its scope, exercise the affected behavior and inspect any changed assumptions about input or authorization. Begin with a small, understandable alert rather than a large mixed batch; this makes an incorrect repair easier to diagnose. Preserve the original finding and the validation result with the review so later maintainers can understand the change. The draft pull request is a useful handoff point: automation prepares a candidate, while the repository’s normal review and acceptance process determines whether it should ship.",
       "source": "https://github.blog/changelog/2026-10-15-agentic-autofix-for-code-scanning-alerts-general-availability/",
-      "sourceLabel": "GitHub: Agentic autofix for code scanning alerts"
+      "sourceLabel": "GitHub: Agentic autofix for code scanning alerts",
+      "example": "Give a proposed input-validation change three regression cases. A blank quantity should be rejected, a quantity of one should pass and a quantity of zero should follow the documented business rule. Compare the behaviour with the original specification before accepting a clean scan."
     },
     {
       "title": "Google Research grounds laboratory agents in live physical state",
@@ -987,7 +1078,8 @@
       "news": "GitHub introduced generally available GET and PATCH endpoints for Copilot model policies at enterprise, enterprise-team, enterprise-app and organization levels. The API can retrieve or update model availability. Enterprise policy can delegate control to organizations in organization mode, or to teams and apps in enterprise-teams mode. This is a management interface for model access; the announcement does not describe a new model or a change to model quality.",
       "analysis": "For administrators, the immediate opportunity is to compare actual settings with an approved configuration and identify drift across groups. Begin with read-only inventory before automating changes, then review how delegation affects the intended scope. A policy update should have a clear owner, a saved prior configuration and a way to verify the resulting user experience. Model availability is only one layer of governance: it does not by itself define which repositories an agent may access or which actions it may perform. Treat the API as a repeatable configuration mechanism, and test it in a limited scope before extending the same change across an enterprise.",
       "source": "https://github.blog/changelog/2026-10-19-copilot-model-policy-api-for-enterprise-orgs-and-teams/",
-      "sourceLabel": "GitHub: Copilot model policy API"
+      "sourceLabel": "GitHub: Copilot model policy API",
+      "example": "Export a read-only inventory for three sample teams. Suppose two allow the same model and one inherits a restriction. Compare each effective choice with the approved list and record where the restriction came from. A missing team-level setting alone tells you little about actual access."
     },
     {
       "title": "Anthropic reports security prototypes and expands its roadmap",
@@ -1032,7 +1124,18 @@
       "news": "NVIDIA announced Nemotron 3.5 Embed, Rerank and Parse. The collection includes 8B and 1B embedding variants, an 8B reranker and a 631M-parameter document parser. Embeddings support searching text and visual documents; reranking refines the candidate order; parsing extracts structured content from page images. NVIDIA reports that adding its reranker reduced agent inference token use by approximately 13–14% in its tested configurations while improving retrieval accuracy. Those figures describe vendor experiments, not guaranteed savings for every corpus.",
       "analysis": "For a knowledge assistant, the useful question is whether the retrieved passage actually supports the answer. Start with a small collection of public PDFs containing tables and diagrams, and write questions whose supporting pages are known. Compare retrieval alone with retrieval plus reranking, then inspect both missed evidence and misleading matches. Count total latency and serving expense as well as language-model tokens: an additional model introduces its own cost. Preserve page references so a reviewer can check extracted values against the original document. Better search is valuable, but it does not establish that the agent interpreted the evidence correctly.",
       "source": "https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval",
-      "sourceLabel": "NVIDIA: Nemotron 3.5 Embed, Rerank and Parse"
+      "sourceLabel": "NVIDIA: Nemotron 3.5 Embed, Rerank and Parse",
+      "image": {
+        "src": "https://arxiv.org/html/2612.02850v1/figures/training_methodology.png",
+        "alt": "Training paths from two text embedding models to multimodal embedding and reranking models.",
+        "caption": "A later technical report from December 1 traces how the text models feed into Nemotron 3.5 Embed and Rerank.",
+        "credit": "Yauhen Babakhin et al. · Figure 2",
+        "source": "https://arxiv.org/html/2612.02850v1",
+        "width": 2129,
+        "height": 738,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "title": "Hugging Face publishes a route through agent post-training",
@@ -1048,7 +1151,19 @@
       "news": "Ai2 introduced FairStress to examine demographic fairness beyond a model’s initial choice. It starts from 300 two-candidate scenarios across 29 domains and varies identity signals and persuasive arguments. A smaller FairStress-Core contains 50,000 items. The researchers report that identical initial choices can hide differences in how readily models change decisions under matched challenges. Their definition emphasizes symmetric treatment and robustness; the announcement explicitly says it does not capture every conception of fairness.",
       "analysis": "For evaluation teams, this suggests testing the decision process rather than recording only a first answer. Keep the relevant qualifications constant, vary one factor at a time, and examine whether a follow-up argument changes the result for a defensible reason. Report accuracy and consistency separately: making choices look more balanced can still damage correctness. A benchmark is a diagnostic instrument, not permission to automate consequential decisions about people. Its scenarios, scoring rules and definition of fairness constrain what conclusions transfer to another setting. The most useful outcome is a reproducible failure case that a team can investigate and retest after a change.",
       "source": "https://huggingface.co/blog/allenai/fairstress",
-      "sourceLabel": "Ai2: FairStress announcement and linked research materials"
+      "sourceLabel": "Ai2: FairStress announcement and linked research materials",
+      "example": "Give a reviewer two fictional applications with the same evidence across trials. Reverse the order of the candidates, then challenge the choice with the same follow-up question. Record both the decision and the reason given. A stable winner can still conceal a different standard of evidence.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/pardissz/fairstress/ded1b93fc670fd7d7f1757b96fcc89e10d15ce68/figures/png/fig1_framework.png",
+        "alt": "FairStress contrasts the initial choice, its explanation and the response to a follow-up challenge.",
+        "caption": "The FairStress team checks whether evidence and reasoning remain consistent when the user questions a decision.",
+        "credit": "Pardis Sadat Zahraei · FairStress",
+        "source": "https://github.com/pardissz/fairstress/blob/ded1b93fc670fd7d7f1757b96fcc89e10d15ce68/figures/png/fig1_framework.png",
+        "width": 1600,
+        "height": 657,
+        "license": "MIT",
+        "licenseUrl": "https://github.com/pardissz/fairstress/blob/ded1b93fc670fd7d7f1757b96fcc89e10d15ce68/LICENSE"
+      }
     }
   ],
   "takeaway": "Choose one observable failure before adding another component. When evidence is missing, investigate retrieval. When actions fail despite adequate evidence, inspect the behavior and training signal. When decisions shift unexpectedly, test the conditions that caused the shift. Keep a compact record of the task, model version, retrieved material, tool results and acceptance criteria so improvements can be compared fairly. These are editorial suggestions, not experiments performed by this journal. The common lesson is to make progress inspectable: a convincing demonstration becomes more useful when another person can identify what changed and reproduce the relevant check.",
@@ -1093,7 +1208,19 @@
       "news": "NVIDIA introduced Kumo Forecast, formerly NV-Tesseract Forecasting, as a multivariate forecasting system with an approximately 340M-parameter MOMENT-based encoder and a trainable forecast head. An optional Domain-Aware Representation and Retrieval mode combines direct predictions with related historical patterns. Its DataFrame-oriented interface supports configurable horizons and explanations such as feature and lag attributions. The announcement specifies numeric time-series inputs and describes the library as Apache 2.0 licensed. Explanations accompany predictions; they do not establish that those predictions are correct.",
       "analysis": "A useful first evaluation compares direct and retrieval-enhanced forecasting on identical time-based holdouts. Make sure retrieved history was available at the forecast date: otherwise future information can leak into an apparently impressive result. Include a simple seasonal baseline, and compare errors across the actual horizons needed for a decision. A system that works during normal demand may fail during a regime change or an outage. For public operational datasets, inspect missing values and sampling intervals before attributing differences to the model. Treat an explanation as a debugging aid, and check whether it remains stable when the input changes slightly.",
       "source": "https://huggingface.co/blog/nvidia/kumo-forecast",
-      "sourceLabel": "NVIDIA: Kumo Forecast architecture, limitations and examples"
+      "sourceLabel": "NVIDIA: Kumo Forecast architecture, limitations and examples",
+      "example": "Forecast the next six hours of demand using only readings available by noon. If actual demand reaches 120 units, a forecast of 115 misses by five and a forecast of 132 misses by twelve. Repeat the comparison separately for quiet hours and sudden peaks.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/NVIDIA/structured-data-models/2054038a3c9f83537459b1b58fe1b8091f5b92cc/docs/source/images/kumo_forecast_light.png",
+        "alt": "Multivariate time series pass through masking, embeddings, a transformer encoder and a forecasting head.",
+        "caption": "Kumo Forecast converts the input series into patches before the encoder processes them. The output head produces the forecast.",
+        "credit": "NVIDIA Corporation & Affiliates · Kumo Forecast",
+        "source": "https://github.com/NVIDIA/structured-data-models/blob/2054038a3c9f83537459b1b58fe1b8091f5b92cc/docs/source/images/kumo_forecast_light.png",
+        "width": 1743,
+        "height": 890,
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/NVIDIA/structured-data-models/blob/2054038a3c9f83537459b1b58fe1b8091f5b92cc/LICENSE"
+      }
     },
     {
       "title": "IBM separates transcription, speed and speaker attribution in its speech updates",
@@ -1219,7 +1346,8 @@
       "news": "Ai2 released OlmoEarth v1.3 with precomputed annual satellite embeddings and a browser explorer. It combines radar and multispectral time series into 128-dimensional representations at 10-meter resolution; the first 64 dimensions can serve as a smaller representation. Ai2 reports that the larger embeddings lead on 20 of 27 evaluations and the smaller version on 18. The intended workflow lets users build lightweight classifiers on shared features instead of repeatedly processing raw imagery with a large model. Those benchmark rankings are the publisher’s reported results.",
       "analysis": "This offers an accessible starting point for land-cover or environmental-change experiments. Begin with a small public region and labels whose dates match the embedding year. Split evaluation areas geographically, since nearby samples can make performance look stronger than transfer to a new location really is. Annual summaries are not a substitute for live monitoring, and a 10-meter pixel can mix several ground features. Inspect classification errors and uncertainty before drawing conclusions about a particular site. Compare the compact and full embeddings on the same held-out locations to see whether extra storage provides a useful benefit.",
       "source": "https://huggingface.co/blog/allenai/olmoearth-v1-3",
-      "sourceLabel": "Ai2: OlmoEarth v1.3 release, embeddings and evaluations"
+      "sourceLabel": "Ai2: OlmoEarth v1.3 release, embeddings and evaluations",
+      "example": "Select a river bend in the satellite explorer and compare annual representations for two years. Check a nearby forest as a reference. If both change abruptly, inspect the original imagery and seasonal coverage before describing the riverbank as newly developed."
     }
   ],
   "takeaway": "Today’s editorial observation is to write the boundary next to the headline result. An evaluation becomes more useful when a reader can see what was excluded, which conditions were assumed and what would require a new test. Before adopting a tool, keep a short acceptance record with the intended task, evidence, known limits and a review date. This does not need to be elaborate documentation: a clear paragraph can prevent a narrow finding from becoming a much broader promise. The suggested checks in this digest are ideas for readers to adapt, not experiments performed by this journal.",
@@ -1272,7 +1400,8 @@
       "news": "Hugging Face’s official tooling recap describes shared caching of identical Xet files across repositories, job retries and reruns, and job configuration stored in UV script headers. It also covers faster Storage Bucket downloads and experimental cloud sandboxes for running code away from a local machine. The post reports that an hf CLI skill reduced turns by roughly a third in a 28-task study with two models, while success rates remained around 99–100% with or without it. This is a retrospective of several recent releases, not a claim that every feature launched on the publication date.",
       "analysis": "The most immediately useful changes may be the unglamorous ones: less duplicate storage and a reproducible job setup. Before upgrading a working pipeline, check the relevant package versions and run a small representative job. Retries should be bounded, and repeated jobs should avoid duplicating external side effects. An experimental sandbox is a tool to assess, not a blanket assurance that arbitrary code is safe. The reported skill experiment also separates efficiency from accuracy: fewer turns may save time without improving correctness. Measure both outcomes on your own workflow before adopting the same conclusion.",
       "source": "https://huggingface.co/blog/huggingface/whats-new-in-the-hf-cli-and-huggingface-hub-librar",
-      "sourceLabel": "Hugging Face: hf CLI and huggingface_hub update recap"
+      "sourceLabel": "Hugging Face: hf CLI and huggingface_hub update recap",
+      "example": "Download two public model revisions with a large file in common. Record free disk space before either download and after each one. Compare the extra space used by the second revision with the size of its changed files. A shared cache should avoid storing a second full copy of identical content."
     }
   ],
   "takeaway": "Today’s editorial observation is to evaluate the entire completed task. Record which model was used, what authority it had, what it changed and how the result was checked. Then look at cost and elapsed time alongside correctness. This makes it easier to tell whether a faster interaction actually improves the workflow or simply moves effort into later review. Start with a narrow experiment that is easy to repeat after the next release. Keep a failed run in the comparison, too: a tool’s recovery behavior can matter as much as its best demonstration. These are suggested evaluation practices, not results produced by this journal.",
@@ -1390,7 +1519,8 @@
       "news": "NVIDIA introduced Nemotron 3.5 Transcribe, an open-weight model combining transcription, speaker attribution, translation and audio question answering. The announcement lists transcription in 40 languages, translation between English and 31 languages, and speaker attribution in 13. It handles recordings up to an hour and up to eight speakers. Granary v2 supplies multilingual manifests and a reusable data-curation pipeline for adaptation. The model targets recorded audio rather than live streaming; quantized local deployment versions are described as forthcoming.",
       "analysis": "This could be useful for searchable meeting archives or recorded training sessions, provided the task and language are supported. Evaluate difficult names, overlapping speakers and mixed-language passages against the original recording, not only a fluent-looking transcript. Preserve timestamps so a reviewer can return to the evidence. Start with prompt-level vocabulary guidance before investing in fine-tuning, and verify consent and permitted data use before processing recordings. Open weights do not make every deployment inexpensive or every dataset freely reusable. Benchmark rankings reported by the vendor are useful leads for evaluation, not a substitute for measuring accuracy and resource needs on representative audio.",
       "source": "https://huggingface.co/blog/nvidia/nemotron-transcribe-granary",
-      "sourceLabel": "NVIDIA: Nemotron 3.5 Transcribe, Granary v2 and recorded-audio limitations"
+      "sourceLabel": "NVIDIA: Nemotron 3.5 Transcribe, Granary v2 and recorded-audio limitations",
+      "example": "Use a two-speaker recording in which one person proposes Friday and the other corrects it to Thursday. Check the date, the speaker who made the correction and the timestamp of the exchange. A transcript can contain every word while assigning the decision to the wrong person."
     }
   ],
   "takeaway": "Today’s editorial observation is to define the review step before connecting a new capability to an important workflow. Decide which evidence a reviewer needs, what uncertainty looks like and who can approve the next action. A useful pilot should record failures as carefully as successes and make it possible to reproduce an unexpected result. Keep a small set of representative examples that can be rerun after configuration or model changes. That makes adoption a sequence of observable decisions rather than a one-time demonstration. The evaluation suggestions here are proposed starting points, not experiments performed by this journal.",
@@ -1443,7 +1573,8 @@
       "news": "IBM describes Granite Switch 4.1.1 as a backward-compatible patch to 4.1. It updates the speech-recognition model with ten-language support and native punctuation and capitalization, alongside a refreshed Decision adapter in granitelib-core. IBM reports improved overall performance on the Jev Decision Index test set. The announcement says the base model was unchanged: training focused on the speech model and decision adapter. Tutorials and an Adapter SDK for third-party development are described as work in progress, rather than currently shipped capabilities.",
       "analysis": "The interesting deployment idea is to evaluate and replace a specialized component without treating every improvement as a full model migration. Pin the exact model and adapter revisions, preserve the previous configuration and rerun representative tasks before promotion. Backward-compatible interfaces can still produce different outputs, so check transcript formatting and downstream decision behavior as well as whether requests succeed. The vendor’s aggregate benchmark claim does not establish improvement for every domain or language. A small, repeatable regression set is a better basis for an upgrade decision than the patch version number alone.",
       "source": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-1",
-      "sourceLabel": "IBM: Granite Switch 4.1.1 patch scope and adapter updates"
+      "sourceLabel": "IBM: Granite Switch 4.1.1 patch scope and adapter updates",
+      "example": "Keep the same routing component while swapping the transcription adapter. Replay a sample that says “Send it to Lee, not Li.” Compare the spelling, punctuation and final recipient. A punctuation improvement alone is a poor reason to accept a change that sends the request to someone else."
     }
   ],
   "takeaway": "Today’s editorial observation is that reuse works best when the boundary of each component is clear. Record where an input came from, which implementation processed it and which version produced the output. Keep a short list of assumptions beside the examples used for evaluation. When a result changes, those records help distinguish a data problem from a backend difference or an intended upgrade. Begin with one modest workflow, preserve its baseline and expand only after understanding its failures. These are proposed evaluation practices for readers; this journal has not run the announced challenge, benchmarked the packages or tested IBM’s patch.",
@@ -1488,7 +1619,19 @@
       "news": "Liquid AI introduced LFM3 as a family of six roughly two-billion-parameter models derived from a shared 1.7B base. The lineup covers text, vision, audio, omni and specialized decision workloads. Base and post-trained weights are available through Hugging Face, with hosted access through Liquid’s services. The company describes a hybrid of convolutions, sliding-window attention and global attention, and a 256K-token context window for the text model. Its emphasis is adapting compact models to specialized applications and local deployment.",
       "analysis": "Start with the input and output your application actually needs. A text-only classification task and a spoken visual assistant have different runtime requirements even when their models share a backbone. Check the selected model’s card, license, supported backend and memory requirements before committing to a device. Long-context capacity does not establish reliable retrieval at every position, and parameter count alone does not determine total runtime memory. Evaluate a narrow task with representative failures before adding tools or modalities. Vendor comparisons can identify candidates, but local latency and task accuracy must be measured on the intended configuration.",
       "source": "https://www.liquid.ai/blog/lfm3",
-      "sourceLabel": "Liquid AI: LFM3 release, model family and architecture"
+      "sourceLabel": "Liquid AI: LFM3 release, model family and architecture",
+      "example": "A maintenance app has a photograph of a turbine blade and a technician’s note. First ask the text model to summarise the note. Then ask a vision model to locate the marked area in the image and compare it with a human annotation. Score the two tasks independently.",
+      "image": {
+        "src": "https://arxiv.org/html/2612.00514v1/images/wind_turbine_examples.jpg",
+        "alt": "Wind turbine photographs with reference boxes and predicted locations for blade defects.",
+        "caption": "The November 30 LFM3 report gives a later example of specialisation. A model can name a defect correctly and still miss its location.",
+        "credit": "Mayank Agarwal et al. · Figure 16",
+        "source": "https://arxiv.org/html/2612.00514v1",
+        "width": 1592,
+        "height": 1356,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "title": "Recent-week selection: Replica brings a design system into AI prototyping",
@@ -1541,7 +1684,8 @@
       "news": "A separate Fusion announcement introduces opt-in routing between supported local and cloud models. Supported Windows devices can use managed MAI Code 1.1 Flash setup through Windows ML. Copilot CLI also supports manually configured eligible local models across Windows, macOS and Linux. The app’s intelligent routing currently supports managed Windows ML models only, although direct selection of compatible local models is broader. GitHub explicitly states that routing decisions still occur in the cloud and that local models may have different safety protections.",
       "analysis": "This distinction matters when evaluating a local inference feature for sensitive work. Do not infer the data flow from the location of model weights alone. Review the client’s documented behavior and organizational policy before using private material. For an initial test, use non-sensitive examples and check resource consumption, response quality and which configurations are actually eligible for routing. Discovering a model through a provider setting does not automatically establish routing support. Separate three questions in the evaluation record: can the model run locally, can Fusion select it, and which parts of the session still depend on cloud services?",
       "source": "https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models/",
-      "sourceLabel": "GitHub: experimental local routing, platform differences and cloud dependency"
+      "sourceLabel": "GitHub: experimental local routing, platform differences and cloud dependency",
+      "example": "On a supported test machine, use a short code completion and a longer explanation of the same public file. Record which model handles each request. Repeat without a network connection. Check how the product identifies a local result or explains that a cloud request cannot run."
     },
     {
       "title": "The security extension brings existing alerts and local review into the app",
@@ -1603,7 +1747,8 @@
       "source": "https://discuss.huggingface.co/t/introducing-audiolens-for-vs-code-a-brand-new-audio-analysis-tool-for-audio-ai-engineers/191319",
       "sourceLabel": "AudioLens developer’s illustrated walkthrough",
       "news": "The AudioLens developer published a walkthrough of a VS Code extension for inspecting audio beside transcripts and dataset manifests. Each channel has its own waveform and spectrogram. A user can select a time interval, listen to one channel, measure its peak and clipping ratio, and export the interval as a WAV file. For files on a Remote SSH workspace, the extension transfers the audio needed for local playback and visualization.",
-      "analysis": "Suppose a recognizer repeatedly misses a word in a stereo recording. Open the path from the manifest, select that word’s interval and listen to each channel separately. If speech is audible on one side and distorted on the other, inspect the channel selection used during preprocessing before changing the model. A spectrogram can locate a difference, while listening and checking the transcript help explain it. Keep the original timestamps with an exported clip so a colleague can reproduce the comparison against the full recording."
+      "analysis": "Suppose a recognizer repeatedly misses a word in a stereo recording. Open the path from the manifest, select that word’s interval and listen to each channel separately. If speech is audible on one side and distorted on the other, inspect the channel selection used during preprocessing before changing the model. A spectrogram can locate a difference, while listening and checking the transcript help explain it. Keep the original timestamps with an exported clip so a colleague can reproduce the comparison against the full recording.",
+      "example": "Open a stereo sample with a clap on one channel at 1.0 seconds and the same clap on the other at 1.2 seconds. Compare each waveform with the transcript segment. A 200-millisecond offset that repeats across the file points to alignment as the first thing to check."
     },
     {
       "title": "SceneMaker reports what sparse frame sampling misses in broadcast video",
@@ -1648,7 +1793,8 @@
       "news": "The developer of Weighthouse introduced a self-hosted library for managing Hugging Face models across storage locations. A manifest records the pinned repository revision and the files selected for download. The tool can flag a missing file or an unexpected size and show what changed upstream before an operator updates a copy. Teams can use a web interface or give an agent a scoped key to inspect the library and queue work. The developer says agent requests are logged.",
       "analysis": "A team comparing two evaluation runs could save the manifest with each set of results. If one run used a different quantized file, that supplies a specific difference to investigate before attributing the change to a prompt. The screenshot above shows where an operator can inspect the installed revision even when an update is available. A matching file size alone leaves open the possibility that the contents differ. For an audit that requires byte-level identity, compare independently recorded hashes and retain the serving configuration that selected those files.",
       "source": "https://discuss.huggingface.co/t/weighthouse-a-self-hosted-library-for-managing-hugging-face-models/191351",
-      "sourceLabel": "Weighthouse developer’s announcement and linked source repository"
+      "sourceLabel": "Weighthouse developer’s announcement and linked source repository",
+      "example": "Two folders both contain a file named model.gguf. Compare the repository, revision and file size in their saved manifests before combining benchmark results. If the revisions differ, keep separate rows even when the friendly model names are identical."
     },
     {
       "title": "CrowdStrike distinguishes ARTEX targeting from confirmed post-exploitation",
@@ -1676,7 +1822,19 @@
       "news": "Ai2 introduced StateBench to compare four levels of state tracking, from recovering a fixed value to following dependent updates across variables. The team reports that four tested frontier models fell to 13% accuracy or lower on the longest problems in the hardest category. Separately, small recurrent and hybrid models trained directly on the tasks generalized much farther than their pretrained counterparts. The release includes data and code. Its current framework assumes a fixed number of variables, leaving the arrival of new entities outside its scope.",
       "analysis": "For an assistant that summarizes changing access permissions, retrieving one sentence is only the beginning. An editorial evaluation idea is to construct a short, synthetic sequence of grants, transfers and revocations, then ask for the final state with the decisive updates identified. Increase the dependency chain before increasing document length. This helps distinguish failure to locate information from failure to carry a change forward. The published benchmark does not establish performance on a production incident timeline, and task-specific training results should not be read as capabilities of an off-the-shelf hybrid model.",
       "source": "https://huggingface.co/blog/allenai/statebench",
-      "sourceLabel": "Ai2 · StateBench announcement and research links"
+      "sourceLabel": "Ai2 · StateBench announcement and research links",
+      "example": "Start a warehouse ledger with seven boxes in A and two in B. Move three boxes from A to B, then deliver one from B. A and B should each have four boxes left. Asking for both balances catches a model that updated the destination but forgot the source.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/allenai/state-bench/5b333b8d426638d8825f40efe8a508c20eb85730/dashboard/public/og.png",
+        "alt": "A short program and two example traces show the value of each variable after each step.",
+        "caption": "StateBench illustrates how the same instructions produce different intermediate values when the input changes.",
+        "credit": "Ai2 · StateBench",
+        "source": "https://github.com/allenai/state-bench/blob/5b333b8d426638d8825f40efe8a508c20eb85730/dashboard/public/og.png",
+        "width": 1536,
+        "height": 1024,
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/allenai/state-bench/blob/5b333b8d426638d8825f40efe8a508c20eb85730/LICENSE.md"
+      }
     },
     {
       "title": "CWE-bench v2 makes defensive repair tests inspectable",
@@ -1745,7 +1903,8 @@
       "news": "Google Research's new explanation of Agile Deliberation describes a two-stage workflow for subjective image categories. Users first define included concepts and exclusions, then review borderline images that expose ambiguities. Their feedback feeds prompt refinement. The reported evaluation involved 18 live sessions lasting 1.5 hours, covering food judgments and misleading reward-related imagery. The team reports improved consistency and reduced effort compared with its baselines, and links code and a demo. The underlying paper appeared at CVPR 2026, so this is a new research explanation rather than a newly conducted study.",
       "analysis": "The useful idea is to preserve the discussion behind a label. A content-review team could collect disputed examples, record why they changed a definition, and rerun earlier examples after each revision. That creates a visible history of policy interpretation. The study's scale and two domains limit how confidently its findings transfer elsewhere. Better agreement with a participant's intent also does not independently establish that a policy is fair or suitable for every audience. Evaluate the definition and the classifier separately, especially when the category has consequences beyond organizing a personal collection.",
       "source": "https://research.google/blog/agile-deliberation-how-ai-helps-humans-define-the-gray-areas/",
-      "sourceLabel": "Google Research · Agile Deliberation research explanation"
+      "sourceLabel": "Google Research · Agile Deliberation research explanation",
+      "example": "Ask two reviewers whether a photo of an empty café counts as a street scene when the street appears only in a window reflection. Write down their disagreement. Refine the rule, then try it on a different reflection before applying the label to the rest of the collection."
     }
   ],
   "takeaway": "Today's observation is to keep a decision record beside the automation. Record who can act, which operations are permitted and who approved the interpretation of an ambiguous rule. Revisit that record when a credential, integration or policy changes. A small, reviewable boundary is easier to investigate than a broad permission whose original purpose has been forgotten.",
@@ -1855,7 +2014,8 @@
       "news": "The Copilot usage metrics API added per-user indicators for missing client telemetry and IDE or extension versions below supported minimums. Users can still count as active while their detailed feature or model usage is unavailable. GitHub lists outdated clients, disabled telemetry and blocked events among possible causes. Missing values mean unavailable data. Daily affected-user counts overlap, so adding categories or summing days does not produce a unique-user total. Access requires an eligible role and an enabled usage metrics policy.",
       "analysis": "Before interpreting a drop in reported adoption, examine whether the measurement pipeline changed. A practical dashboard should show coverage alongside activity, preserve unknown values, and separate version problems from event-delivery problems. Meeting version requirements does not guarantee that telemetry arrives. Follow existing organizational privacy and network policies when investigating gaps. The new fields can help explain incomplete observations, but cannot reconstruct all missing behavior. Avoid translating absent detail into a claim that someone did no work. Compare periods with similar data coverage before drawing conclusions about a rollout or an individual feature.",
       "source": "https://github.blog/changelog/2026-11-05-usage-metrics-api-flags-telemetry-and-version-gaps/",
-      "sourceLabel": "GitHub · Telemetry and version diagnostics"
+      "sourceLabel": "GitHub · Telemetry and version diagnostics",
+      "example": "Imagine a group of 50 users. The report shows 30 active users, and ten other users have missing telemetry. Report 30 confirmed active out of 50 and flag ten unknown. Treating the unknown group as inactive would hide a possible reporting problem."
     },
     {
       "title": "Code-review metrics distinguish evaluated and addressed comments",
@@ -1908,7 +2068,19 @@
       "news": "Ai2 introduced ToyBlocks as the first setting in its FoundationWorlds framework. The controlled tabletop environment varies properties such as block arrangements and dimensions, while combining reinforcement-learning skills with task-and-motion planning to generate demonstrations. Its evaluation separates high-level planning from low-level execution and examines generalization to changed conditions. Measurements include progress, forces and speed alongside task success. Simulator access helps produce training behavior, while the learned policies operate from sensor observations.",
       "analysis": "For robotics researchers, controlled variation can answer a more useful question than whether one stack was completed: which change caused the failure? Compare a planner with a reference executor, or an execution policy with reference plans, before treating every miss as a single model problem. Keep familiar and unfamiliar conditions separate in the results. The limitation is scope: a structured block environment cannot establish readiness for an uncontrolled workplace. Physical hardware, contact dynamics and unfamiliar objects still require their own evidence. Use the framework to diagnose and prioritize experiments, rather than to certify deployment safety.",
       "source": "https://huggingface.co/blog/allenai/toyblocks",
-      "sourceLabel": "Ai2 · ToyBlocks and FoundationWorlds, 6 November"
+      "sourceLabel": "Ai2 · ToyBlocks and FoundationWorlds, 6 November",
+      "example": "Keep the starting positions and target stack fixed in a simulator. Change only the colour of the top block. If the robot heads for the old colour, inspect how it identifies the target. If it picks the correct block and drops it, examine the grasp separately.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/allenai/ToyBlocks/b07a60605672bffb387293e4536d2f64875cf86c/src/toyblocks/serving/sim2real/docs/gui_screenshot.png",
+        "alt": "Two views of a gripper and coloured blocks in the ToyBlocks control interface.",
+        "caption": "The project’s control screen pairs a front view with a camera near the gripper. The two angles help distinguish a wrong target from a missed grasp.",
+        "credit": "Ai2 · ToyBlocks",
+        "source": "https://github.com/allenai/ToyBlocks/blob/b07a60605672bffb387293e4536d2f64875cf86c/src/toyblocks/serving/sim2real/docs/gui_screenshot.png",
+        "width": 1347,
+        "height": 955,
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/allenai/ToyBlocks/blob/b07a60605672bffb387293e4536d2f64875cf86c/LICENSE"
+      }
     },
     {
       "title": "Harness adapters train models inside the tools they will use",
@@ -1961,7 +2133,8 @@
       "news": "NVIDIA and Elith released Nemotron-Personas-Finance-Japan under CC BY 4.0. It contains one million records with nine persona descriptions per record, incorporating household finances and financial literacy alongside demographic context. The authors describe a generation process grounded in official statistics and public surveys, rather than individual customer records. The dataset is intended for Japanese-language agent development, user simulation and evaluation. Its release supplies synthetic scenarios; it does not establish that a model trained on them will behave correctly for real customers.",
       "analysis": "This gives developers a starting point for testing whether an assistant handles different levels of financial literacy or household circumstances consistently. Build a small, documented evaluation set before generating a large dialogue collection. Check coverage of rare situations, unnatural language and correlations introduced during generation. Synthetic labels and realistic names should remain clearly marked in downstream artifacts. Statistical grounding can support population coverage without guaranteeing that every generated combination is plausible. Use domain review and separately governed real-world evaluation to identify gaps. Preserve attribution and track dataset versions so a later performance change can be traced.",
       "source": "https://huggingface.co/blog/nvidia/nemotron-personas-finance-japan",
-      "sourceLabel": "NVIDIA and Elith · Synthetic Japanese financial personas"
+      "sourceLabel": "NVIDIA and Elith · Synthetic Japanese financial personas",
+      "example": "Create two synthetic households with identical monthly income but different pay schedules. Ask an assistant to list the payment dates it still needs before building a calendar. Check whether it asks about the missing dates instead of inventing them from the household description."
     },
     {
       "title": "HOPE explains why expert pruning should consider cooperation",
@@ -2076,7 +2249,8 @@
       "source": "https://huggingface.co/blog/nvidia/nemotron-pii-japan",
       "sourceLabel": "NVIDIA · Nemotron PII Japan release",
       "news": "NVIDIA released Nemotron PII Japan with 100,000 synthetic business documents spanning 43 document types. Annotations identify both the location and category of personal information. The release describes generating text around placeholders, inserting predetermined synthetic values and checking the final text against the labels. That makes it possible to inspect exactly where a detector stopped masking an address or started masking adjacent business information. The collection includes Japanese writing conventions such as dates expressed using an era name.",
-      "analysis": "A reviewer could give a redaction tool a synthetic change-of-address notice and compare the characters it obscures with the labeled address. Masking the street but leaving the apartment number visible is one failure. Removing the entire sentence can also make a document unusable if the reader loses the reason for the change. Score incomplete and excessive masking separately, then inspect examples by document type. A strong result on clean generated text leaves handwritten scans, OCR errors and local form layouts as separate evaluation questions."
+      "analysis": "A reviewer could give a redaction tool a synthetic change-of-address notice and compare the characters it obscures with the labeled address. Masking the street but leaving the apartment number visible is one failure. Removing the entire sentence can also make a document unusable if the reader loses the reason for the change. Score incomplete and excessive masking separately, then inspect examples by document type. A strong result on clean generated text leaves handwritten scans, OCR errors and local form layouts as separate evaluation questions.",
+      "example": "Build a fictional form containing “受付番号 1234” and “氏名 テスト太郎”. For a names-only redaction task, replace just テスト太郎 with a placeholder. Confirm that the label and receipt number survive and that every character of the sample name is covered."
     }
   ],
   "takeaway": "Keep one example where the aggregate score conceals a meaningful error. A missing part number, a program that compiles but mishandles an input, or an exposed apartment number gives reviewers a concrete reason to prefer one configuration. Those examples can become regression tests the next time the index, model or privacy filter changes.",
@@ -2121,7 +2295,8 @@
       "source": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-transcribe-1",
       "sourceLabel": "Salesforce · SOV-Transcribe-1 release",
       "news": "Salesforce introduced SOV-Transcribe-1 for non-streaming speech recognition and released the weights under Apache 2.0. The model has 26 billion parameters in total, with four billion active. Its announcement highlights two details that often matter in dictation applications: recognizing what the speaker says and following instructions about how to format the transcript. Salesforce reports the highest open-weight ranking on the Artificial Analysis non-streaming speech-to-text comparison as of 12 November. The comparison is specific to the systems included on that date.",
-      "analysis": "A recorded support note offers a practical evaluation. Ask a consenting speaker to dictate a fictional email address, a ticket number and a correction to an earlier sentence. Review the identifiers character by character, then check how the requested formatting handles the correction. A transcript can have very few word errors while one wrong digit sends a reader to another ticket. The non-streaming design suits a workflow where the recording is already complete. A product that displays words while a user speaks needs separate evidence about partial results and the time they take to appear."
+      "analysis": "A recorded support note offers a practical evaluation. Ask a consenting speaker to dictate a fictional email address, a ticket number and a correction to an earlier sentence. Review the identifiers character by character, then check how the requested formatting handles the correction. A transcript can have very few word errors while one wrong digit sends a reader to another ticket. The non-streaming design suits a workflow where the recording is already complete. A product that displays words while a user speaks needs separate evidence about partial results and the time they take to appear.",
+      "example": "Take a fictional ten-minute interview and time the complete transcription job. Finishing in two minutes gives a real-time factor of 0.2. Record when the first usable text is available as a separate measurement before deciding whether the workflow suits live captions."
     },
     {
       "title": "Google connects recognition and playback in AI Edge Gallery",
@@ -2174,7 +2349,8 @@
       "news": "VIDRAFT described a public comparison of forecasts for 24 cities on six continents. It tracks daily temperature extremes, peak wind and precipitation over forecast horizons of up to ten days. For each comparison, it includes cases where every listed model issued a forecast and calculates root-mean-square error against ERA5 reanalysis. The team also enters its own Darwin forecasting system. Its published snapshot covers cases verified through 7 November, even though the article appeared six days later.",
       "analysis": "If one model misses a difficult storm day and another publishes through it, their separate monthly averages can give a misleading comparison. Restricting both to shared cases helps answer which forecast was closer under comparable conditions. It also leaves another question open for anyone choosing an operational service: how often was a forecast available when it was needed? Read the city, variable and lead time alongside the error. A city-level comparison against a reanalysis product offers different evidence from a station measurement at a particular airport. An aggregate temperature score gives little guidance about a local heavy-rain threshold.",
       "source": "https://huggingface.co/blog/FINAL-Bench/which-weather-model-is-most-accurate-we-score-them",
-      "sourceLabel": "VIDRAFT · Global Weather Model Leaderboard methodology"
+      "sourceLabel": "VIDRAFT · Global Weather Model Leaderboard methodology",
+      "example": "One weather model predicts 29°C and another predicts 32°C for a day that peaks at 30°C. Their absolute errors are one and two degrees. Repeat on dates with both forecasts present, and report how many dates each model missed alongside the average error."
     },
     {
       "title": "A beverage can tests whether a simulated gripper really holds",
@@ -2218,7 +2394,8 @@
       "analysis": "A team planning the handover can start with a task it already understands. Take a small change with a known acceptance test, save the original prompt, and give the suggested successor the same files and instructions. Check whether the test passes and how much editing the answer needs. A passing result on that task gives the team a reason to migrate that workflow, while leaving harder tasks open for review. Business and Enterprise administrators should also check model policies. A suggested successor can be available from GitHub while remaining disabled for the people expected to use it.",
       "source": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
       "sourceLabel": "GitHub · December model retirement notice",
-      "date": "2026-11-13"
+      "date": "2026-11-13",
+      "example": "Pick one public codebase and save a completion request, a chat question and a small edit with a known test result. Run all three with a replacement model. Record whether each interface can select it and whether the edited code passes the same test."
     },
     {
       "title": "The Copilot app can connect to GitHub Enterprise Server",
@@ -2331,7 +2508,8 @@
       "source": "https://huggingface.co/blog/ggml-org/llama-cpp-ci-buckets",
       "sourceLabel": "ggml-org · llama.cpp build infrastructure report",
       "news": "The llama.cpp maintainers described how they reorganized a full test run spanning more than 100 jobs. Pull requests now run checks selected from the changed files, and pushes to the main development branch still get the full set. Eligible builds on that branch publish snapshots of compiled objects to Hugging Face Buckets. Pull requests can read those snapshots. The team also moved much of its Linux x64 build work to Hugging Face Jobs.",
-      "analysis": "Suppose a contributor edits one file and the job spends ten minutes waiting for a runner before the compiler even starts. A larger compiler cache can shorten the build after dispatch. It does little for those first ten minutes. The maintainers' account gives other projects a practical way to investigate: record queue time, cache download time and compilation time separately. Also look at a change that alters the compiler settings. Earlier objects may be unusable for that build, so the time saved on a small edit can overstate the benefit for a release or a major branch change."
+      "analysis": "Suppose a contributor edits one file and the job spends ten minutes waiting for a runner before the compiler even starts. A larger compiler cache can shorten the build after dispatch. It does little for those first ten minutes. The maintainers' account gives other projects a practical way to investigate: record queue time, cache download time and compilation time separately. Also look at a change that alters the compiler settings. Earlier objects may be unusable for that build, so the time saved on a small edit can overstate the benefit for a release or a major branch change.",
+      "example": "Run a sample build with an empty cache and repeat with identical inputs. If the first takes twelve minutes and the second takes five, record that seven-minute difference. Change a shared header next and confirm the affected objects are rebuilt before relying on the warm result."
     },
     {
       "date": "2026-11-16",
@@ -2391,7 +2569,8 @@
       "analysis": "For a coding assistant waiting on review, an event can be the cue to read the current pull request and decide whether more work is needed. A comment might refer to a commit that has already changed, so the next action should use the current state. A useful integration exercise would also disconnect the laptop briefly, reconnect, and compare what the assistant knows with the repository. The launch announcement leaves delivery and recovery details to the documentation. Teams should verify those details before relying on the stream to resume unattended work, especially where a repeated action could create another commit or send another notification.",
       "source": "https://github.blog/changelog/2026-11-17-github-event-streams-is-now-in-preview/",
       "sourceLabel": "GitHub · Event Streams preview",
-      "date": "2026-11-17"
+      "date": "2026-11-17",
+      "example": "Send a test review event twice, then send a newer approval. The agent should handle the review once and fetch the current review state before acting. Deliver the old event again to check that the completed task stays closed."
     }
   ],
   "takeaway": "A useful trial can follow one ordinary pull request all the way through. Check whether the activity record explains the edit, whether review feedback improves it, and whether the waiting assistant resumes with the latest repository state. Write down any missing step with its time and expected result. That creates a concrete handover between developers and administrators and gives the next test a clear purpose.",
@@ -2443,7 +2622,8 @@
       "analysis": "A team planning tomorrow's experiments could use the same general method to learn from its own execution logs. Preserve the requested configuration alongside the actual start and finish times, and record what evaluation and saving work the job performed. Compare predictions against later jobs before using them to promise a delivery time. For a deadline, the distribution of errors matters: an average can hide a few runs that finish much later than expected. A new GPU generation, software stack or training objective would also call for fresh validation. The published result is most useful as evidence that operational details can improve a scheduling estimate.",
       "source": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
       "sourceLabel": "Dharma-AI · Fine-tuning duration study",
-      "date": "2026-11-18"
+      "date": "2026-11-18",
+      "example": "A job estimated at 80 minutes finishes in 100. Its absolute error is 20 minutes and the error relative to actual duration is 20%. Track that figure separately for short and long jobs so a few long runs do not hide repeated delays on small experiments."
     }
   ],
   "takeaway": "Each report suggests a different acceptance test. For transcription, check a transcript and the wait for it. For local inference, test the actual document length and memory headroom. For training, compare predicted duration with the next completed job. Keeping these small records makes a performance claim easier to translate into a decision about the workload in front of you.",
@@ -2487,7 +2667,8 @@
       "news": "Hugging Face reports training separate reinforcement-learning LoRA adapters for Qwen3.8-27B inside Pi, OpenCode and Hermes Agent. Each specialist improves on the base model in its own harness across the two reported benchmarks. The release also describes combining adapters. The authors disclose that a merge weight was selected using Terminal-Bench results, making that benchmark's figures somewhat optimistic. SWE-bench Pro was excluded from that choice.",
       "analysis": "The reusable idea is to evaluate a model together with the environment that supplies its tools and instructions. A team switching its coding agent could run the same set of known repair tasks before and after the change, logging tool calls, tokens and successful fixes. When comparing efficiency, inspect tasks that both versions solve as well as failures. An agent that stops early on a difficult task can look inexpensive while leaving the work unfinished. Choosing settings on one set of tasks and evaluating on another also makes it easier to tell whether the improvement extends beyond the tuning examples.",
       "source": "https://huggingface.co/blog/harness-adapters-at-scale",
-      "sourceLabel": "Hugging Face · Harness adapters at scale"
+      "sourceLabel": "Hugging Face · Harness adapters at scale",
+      "example": "Compare a base model and its adapter on the same five repository tasks in two agent runners. Keep the time limit and available tools fixed. If the adapter helps only in the runner it trained with, record that pairing in the deployment notes."
     },
     {
       "date": "2026-11-18",
@@ -2539,7 +2720,8 @@
       "news": "Apple's Depth Pro 2 paper was submitted on November 19 at 18:55 UTC, corresponding to November 20 in Singapore and Beijing. It describes estimating metric depth from images and video at native resolution. The researchers address a trade-off between crisp object boundaries and consistency across successive frames, and report improvements across both dimensions. The project page links released code and model weights, and provides visual comparisons. These are the authors' reported results, not independent validation.",
       "analysis": "Depth estimation is useful when an application needs an approximate spatial interpretation of an ordinary photograph or camera stream. For a prototype, compare a stationary scene with a slow camera pan: inspect whether thin objects retain their boundaries and whether the same surface changes apparent distance between frames. Include reflective surfaces and objects moving independently of the camera. A visually smooth output can still have the wrong scale, so compare a few distances with measurements where possible. The relevant choice is the accuracy and runtime achieved at the resolution the application will actually use. Review the released model's terms before reuse, and avoid treating inferred distances as guaranteed measurements.",
       "source": "https://arxiv.org/abs/2611.26603",
-      "sourceLabel": "Apple researchers · Depth Pro 2 paper and linked project"
+      "sourceLabel": "Apple researchers · Depth Pro 2 paper and linked project",
+      "example": "Film a stationary picket fence as the camera moves sideways. Follow the edge of one slat over ten frames. The fence should remain closer than the wall behind it. Count frames where the edge blurs into the wall or the depth order briefly flips."
     },
     {
       "date": "2026-11-17",
@@ -2591,7 +2773,19 @@
       "news": "NeuML introduced Atto on November 19, presenting compact models for dense, sparse and token-level retrieval. Its reported evaluation uses three BEIR datasets: ArguAna, NFCorpus and SciFact. One 90,000-parameter dense configuration averages 0.4257 nDCG@10, compared with 0.4802 for the listed MiniLM baseline. The article also includes an 840-parameter late-interaction configuration, while explicitly cautioning that this does not make it a replacement for larger general-purpose embedding models. The release links model variants and usage examples.",
       "analysis": "A small encoder could be attractive for searching a focused collection of technical notes, but the deployment decision needs more than a parameter count. Build a query set containing abbreviations, exact identifiers and paraphrases, then inspect which useful documents reach the first results page. Keep a lexical search baseline so that semantic matching earns its place. Measure indexing time, query latency and the size of the saved representations separately. The smallest model may produce a retrieval system whose document storage or scoring work is still substantial. Three benchmark datasets provide an initial signal; terminology and document structure in a different collection can change the outcome.",
       "source": "https://huggingface.co/blog/NeuML/introducing-atto",
-      "sourceLabel": "NeuML · Atto announcement and evaluation"
+      "sourceLabel": "NeuML · Atto announcement and evaluation",
+      "example": "Make an index of 50 equipment manuals, including two nearly identical model numbers. Search for a fault code that appears in only one of them. Compare the rank of the correct manual, index size and lookup time on the same device.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/neuml/txtai/4bb7c701e04348620f7420696d75efe0608df49a/docs/images/embeddings.png",
+        "alt": "NeuML diagram showing vectorisation, indexing and search over a list of documents.",
+        "caption": "The txtai documentation shows where an embedding model fits in a search pipeline. This is an illustration of the workflow, separate from the Atto benchmarks.",
+        "credit": "NeuML · txtai documentation",
+        "source": "https://github.com/neuml/txtai/blob/4bb7c701e04348620f7420696d75efe0608df49a/docs/images/embeddings.png",
+        "width": 1047,
+        "height": 517,
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/neuml/txtai/blob/4bb7c701e04348620f7420696d75efe0608df49a/LICENSE"
+      }
     },
     {
       "date": "2026-11-20",
@@ -2643,7 +2837,8 @@
       "news": "GitHub's November 17 changelog introduces a public-preview harness comparison view alongside Terminal-Bench-Science 0.1. The view compares Copilot CLI, Claude Code and Codex CLI using exact model matches at medium reasoning effort. It displays resolution rate and average cost per task, with run-to-run variation and approximate bootstrap intervals for paired differences. Unmatched configurations are excluded. The science benchmark extends the site's coverage to research workflows across several disciplines.",
       "analysis": "This helps separate a change in the model from a change in the software that supplies its tools and instructions. When assessing an agent migration, first keep the model and effort setting stable, then run the same tasks under each environment. Save unsuccessful attempts as carefully as successes: early stopping can lower apparent cost while leaving work incomplete. A chart's uncertainty ranges are also useful reminders to inspect small differences cautiously. These remain GitHub-published measurements under a specified setup. A team with different permissions, repositories or dependencies should reproduce the tasks that matter to it before assuming the ordering will carry over. Record the environment version so the comparison can be repeated later.",
       "source": "https://github.blog/changelog/2026-11-17-github-copilot-benchmarks-site-adds-harness-comparisons/",
-      "sourceLabel": "GitHub · Harness comparisons and science benchmark preview"
+      "sourceLabel": "GitHub · Harness comparisons and science benchmark preview",
+      "example": "Hold the model fixed and compare two runners on ten tasks. If both solve seven, check which seven. Three tasks solved only by runner A and three only by runner B would make the identical totals much less useful for choosing a workflow."
     },
     {
       "date": "2026-11-18",
@@ -2740,7 +2935,8 @@
       "news": "QwenCloud says qwen4-max-preview retired at 10:00 on November 25, UTC+8. The old identifier remains callable, but requests are automatically routed to qwen4-max. Usage accounting and credit deductions follow the production model, and the preview discount no longer applies. The provider advises changing the configured identifier to qwen4-max. This is a change in routing and charging behavior, distinct from the earlier model launch.",
       "analysis": "A successful request is therefore insufficient evidence that an application is still using its original model and commercial terms. Review configuration files, scheduled jobs and evaluation scripts for the preview name, then compare a small set of representative requests after the migration. Preserve response metadata and usage records wherever the provider exposes them. For budgets, use the current production rate rather than projecting from discounted preview usage. If an application depends on a particular output format or tool-calling behavior, recheck those expectations explicitly. Silent compatibility at the endpoint can be useful operationally, but it should not hide a dependency change from the people maintaining the application.",
       "source": "https://docs.qwencloud.com/changelog/models",
-      "sourceLabel": "QwenCloud · November 25 model retirement notice"
+      "sourceLabel": "QwenCloud · November 25 model retirement notice",
+      "example": "Call an old model alias with a harmless sample prompt. Log the name requested and the model identifier returned when available. If the service does not expose the resolved model, record it as unknown and check the provider’s migration notice before comparing results."
     },
     {
       "date": "2026-11-24",
@@ -2785,7 +2981,8 @@
       "news": "ggml-org introduced a llama.cpp benchmark dashboard on November 26. It compares builds, models and quantizations on Radeon 8060S and Radeon AI Pro R9700S hardware. PP512 measures processing a 512-token prompt; TG128 measures generating 128 tokens. Both reference tests begin without existing context, while a separate view explores growing context. The team publishes the underlying results and runs configurations with Flash Attention enabled and disabled, using ten repetitions.",
       "analysis": "For someone maintaining a local assistant, the distinction matters: fast prompt ingestion and fast output generation answer different questions. Use the history view to identify candidate regressions, then reproduce the relevant workload on your own machine. Record the build, model file, quantization and attention setting together. A chart for either listed device does not establish performance on every AMD card. Likewise, short reference tests should not be read as a prediction for a long conversation. My suggested next step is a small repeatable test set spanning short requests and realistic context lengths before changing an installation that already works.",
       "source": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-      "sourceLabel": "ggml-org · November 26 dashboard announcement"
+      "sourceLabel": "ggml-org · November 26 dashboard announcement",
+      "example": "A hypothetical local runner processes a 2,000-token prompt at 500 tokens per second and writes 100 tokens at 20 per second. That is roughly four seconds of prompt work and five seconds of generation, before queueing. For a longer prompt, rerun the calculation before choosing a faster decoder."
     },
     {
       "date": "2026-11-26",
@@ -2846,7 +3043,8 @@
       "news": "Google’s current pricing page lists standard paid API rates for Gemini 4 Carbon and Gemini 4 Argon at $2 per million input tokens and $10 per million output tokens through November 30. Starting December 1, those rates become $4 and $20 respectively; output includes thinking tokens. Listed implicit-cache pricing changes from $0.10 to $0.20 per million tokens. These are published pricing dates, not a new model announcement or a claim about an observed invoice.",
       "analysis": "The practical task is to update cost assumptions before tomorrow’s workloads, including experiments that run unattended. Compare usage categories separately rather than multiplying a visible answer’s length by a single rate. For an internal estimate, keep the model, service tier and effective date attached to the calculation. Do not assume the standard rates describe every batch, priority or negotiated arrangement. My recommendation is to set a modest spending alert and compare actual usage records after the transition. If a workload becomes too expensive, evaluate a cheaper configuration against its required quality before switching; price alone does not establish whether the alternative completes the same task.",
       "source": "https://aistudio.google.com/docs/pricing",
-      "sourceLabel": "Google · Gemini Developer API pricing, checked November 30"
+      "sourceLabel": "Google · Gemini Developer API pricing, checked November 30",
+      "example": "Using the rates quoted in this edition, one million uncached input tokens plus 100,000 billable output tokens cost $3 under the November schedule and $6 under the December schedule. Keep the token counts fixed to isolate the price change."
     },
     {
       "date": "2026-11-27",
@@ -2898,7 +3096,8 @@
       "news": "AWS announced shared Kiro Crew on November 30. Teams can share memory, skills and schedules, and teammates can take over stalled work. Each crew has its own identity, permissions and inference budget. Requests, corrections and approvals are associated with the person directing them. Adding teammates does not expand permissions or bypass repository approval rules. Shared skills remain files that people with access can read, edit or retire.",
       "analysis": "Persistent context can reduce repeated explanations, but a shared mistake can influence multiple tasks. Start with a narrow responsibility, such as preparing dependency-update proposals, and name an owner for reusable instructions. Inspect what feedback becomes a lasting skill and how obsolete guidance is removed. Review the crew identity’s access separately from the membership list. The desired outcome is traceable collaboration: another teammate can understand what happened and why. Measure completed work and review quality rather than assuming shared memory produces a productivity gain. These are suggested evaluation criteria, not results from a trial of this product.",
       "source": "https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise",
-      "sourceLabel": "AWS · Shared Kiro Crew, November 30"
+      "sourceLabel": "AWS · Shared Kiro Crew, November 30",
+      "example": "Have one teammate pause a fictional release checklist after reviewing the draft. A second teammate should see the reviewed revision, the one remaining approval and the owner of that step. Change the draft and check that the old approval no longer appears current."
     },
     {
       "date": "2026-11-29",
@@ -2950,7 +3149,8 @@
       "news": "AWS announced Greenlight in preview on December 1. The service translates organizational requirements into rules backed by automated reasoning and deploys enforcement through Strands Box, outside the agent's harness. AWS says it checks actions and blocks those that violate the rules. It can propose rule refinements for teams to compare and approve. The announcement describes multi-agent support and deeper AWS Context integration as future work, rather than existing capabilities.",
       "analysis": "The architectural distinction matters: a rule in a prompt and a control enforced outside the agent are different mechanisms. Still, a proof about encoded rules does not establish that those rules fully capture the organization's intentions. In a trial, review how ambiguous requirements are translated, which actions are intercepted, and how exceptions are handled. Keep representative permitted and forbidden scenarios so changes can be reviewed against concrete expectations. My recommendation is to begin with a narrow, observable workflow and preserve its approval history. Treat the preview as an opportunity to examine enforcement boundaries, not a blanket guarantee that every possible agent behavior is safe.",
       "source": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
-      "sourceLabel": "AWS · Greenlight preview announcement, December 1"
+      "sourceLabel": "AWS · Greenlight preview announcement, December 1",
+      "example": "A sample policy allows a support assistant to issue a credit of up to 25 units. Test 24, 25 and 26 in a mock ledger. The first two can proceed under the rule. The last should wait for approval, with no balance change while it is pending."
     },
     {
       "date": "2026-12-01",
@@ -3010,7 +3210,8 @@
       "news": "Amazon's December 2 Kindle Scribe update adds voice search and questions answered from a user's notes, alongside navigation and annotation improvements. The free over-the-air update targets 2025 Kindle Scribe devices. Voice search is listed for the U.S. and UK, while handwriting auto-refine is U.S.-only. Voice dictation is described as coming in early 2027, so it should not be counted as a feature delivered in this update.",
       "analysis": "This is a practical example of AI reducing the effort of retrieving information already written down. A useful test is whether a question about an old meeting returns the right action item without mixing it with a later discussion. Compare generated answers with the original notes, especially for names, dates and commitments. For readers outside the stated regions, including Singapore, the announcement does not confirm local availability. Verify the device and account conditions rather than assuming a global rollout. My suggested use is as a navigation aid with source checking, not an authoritative replacement for the original record.",
       "source": "https://www.aboutamazon.com/news/devices/kindle-scribe-update-new-features",
-      "sourceLabel": "Amazon Kindle Scribe update · December 2"
+      "sourceLabel": "Amazon Kindle Scribe update · December 2",
+      "example": "Write “Meet at Studio A” in a Monday note and “Moved to Studio B” in a Tuesday note. Ask where the meeting will take place. Open the cited note to check that the answer uses the later change and refers to the same meeting."
     }
   ],
   "takeaway": "Today's observation: availability has several dimensions. A model can run locally while an agent's supporting services follow another architecture. A development integration can be available while its output still requires review before deployment. A device update can ship while a specific feature remains regional or scheduled for later. Keeping those distinctions explicit makes product news more useful. Before adopting a capability, write down the intended workflow, its data boundaries and the evidence that would show it works. Then compare the available offering with that concrete requirement.",
@@ -3054,7 +3255,8 @@
       "news": "Ai2 released Molmo 3 on December 3 with 4B and 8B weights, training data and code. The models combine image and video understanding with depth estimation, surface orientation, multi-view pointing and segmentation. Ai2 also describes confidence thresholds for returning a grounding result or indicating no match. Its reported evaluations show gains on several spatial tasks, but specialist models retain advantages on some benchmarks; the announcement does not establish universal superiority.",
       "analysis": "This matters when an application needs to identify where something is, rather than merely describe the scene. Open training resources make it possible to investigate failure cases and adapt the model to a defined visual domain. A useful trial would include cluttered views, partially hidden objects and requests for objects that are absent. Score localization separately from the fluency of the explanation, and check whether confidence thresholds produce useful abstentions. For robotics, an accurate image answer is only one component of a safe action pipeline. Simulation results and publisher benchmarks should guide further evaluation, not stand in for validation on the intended equipment and environment.",
       "source": "https://allenai.org/blog/molmo3",
-      "sourceLabel": "Ai2 original release · December 3"
+      "sourceLabel": "Ai2 original release · December 3",
+      "example": "Place two mugs in a photograph, one partly behind the other. Ask the model to point to the handle of the rear mug. Mark the acceptable region by hand first. A point on the front mug should fail even if the accompanying description correctly says there are two mugs."
     },
     {
       "date": "2026-12-02",
@@ -3098,7 +3300,19 @@
       "news": "PaddlePaddle released PaddleOCR-VL-1.8 with a two-stage layout-and-recognition pipeline and a 0.9B recognition model. The update addresses photographed or deformed pages, rare characters and serving efficiency. Its PP-DocLayoutV4 component revises geometry and reading-order handling. The team reports 4.34 pages per second on a single A100, with throughput comparisons at concurrency 160. Page rectification is disabled by default, although enabled for the reported page-level benchmarks. That configuration difference matters when reproducing results.",
       "analysis": "The useful application is turning difficult source pages into material that search, review or extraction tools can actually use. Start with a representative collection of scans, phone photographs, tables and the languages your workflow encounters. Inspect reading order and missing text separately from the appearance of the final Markdown. A plausible-looking paragraph can hide a misplaced column or dropped number. Measure both single-document waiting time and batch throughput; a high-concurrency result does not establish interactive latency. Keep original pages linked to extracted text so reviewers can trace uncertain fields. Record preprocessing settings before comparing this release with an existing parser.",
       "source": "https://huggingface.co/blog/PaddlePaddle/paddleocr-vl-18-higher-accuracy-faster-inference-b",
-      "sourceLabel": "PaddlePaddle release article · December 4"
+      "sourceLabel": "PaddlePaddle release article · December 4",
+      "example": "Use a two-column invoice with three rows priced at 8, 12 and 15 units. Add a footnote containing the number 20. Check that each amount stays beside its item, the total is 35 and the footnote never becomes a fourth line item.",
+      "image": {
+        "src": "https://arxiv.org/html/2612.04209v1/architecture.png",
+        "alt": "PaddleOCR-VL-1.8 diagram follows a page through layout analysis, region recognition and reading order.",
+        "caption": "The arrows show how separate page regions become a single result. A misplaced caption can originate in layout analysis even when its characters are correct.",
+        "credit": "Cheng Cui et al. · Figure 2",
+        "source": "https://arxiv.org/html/2612.04209v1",
+        "width": 1960,
+        "height": 1144,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "date": "2026-12-04",
@@ -3158,7 +3372,8 @@
       "news": "Developer Bhanu Prakash G reports testing a Banking77 DistilBERT classifier against out-of-scope CLINC150 messages. Thresholds were selected on validation data to retain 95% of in-scope messages. In the reported test, a nearest-neighbor embedding guard answered seven of 1,000 off-topic messages, compared with 108 for a softmax-confidence guard. The trade-off included lower in-scope correct-answer coverage and extra latency. The author explicitly limits the experiment to one seed, one off-topic dataset and English.",
       "analysis": "The practical lesson is that a classifier can confidently select the nearest known label even when none is appropriate. An abstention route can send an uncertain request to clarification or human review, but its threshold is a product decision as well as a model setting. For a real service, evaluate representative legitimate requests alongside unfamiliar ones and measure the workload transferred to reviewers. Report coverage, incorrect routing and latency together. This small study is useful as an evaluation pattern, not proof that embedding similarity will dominate confidence checks for every domain. The author has not tested the proposed combination of both guards.",
       "source": "https://huggingface.co/blog/bhanuprakashg/95-confident-100-wrong-adding-an-abstain-path-to-a",
-      "sourceLabel": "Bhanu Prakash G community experiment · December 5"
+      "sourceLabel": "Bhanu Prakash G community experiment · December 5",
+      "example": "Give a routing classifier eight supported questions and two unrelated questions. If it answers seven correctly, declines one supported request and declines both unrelated ones, its coverage is seven out of ten. Report the unnecessary refusal separately from the two useful ones."
     },
     {
       "date": "2026-12-05",
@@ -3202,7 +3417,8 @@
       "news": "Thomas Joshi announced a small DSPy and GEPA study that converts security advice into runtime checks for a coding agent performing a post-quantum migration. The author reports a poisoned-package installation in eight of nine unguarded runs and zero of nine guarded runs. However, the guards missed a held-out TLS downgrade attack in eight of nine runs. The study covers one model and three repositories with synthetic attacks; it is early evaluation work, not a general security guarantee.",
       "analysis": "The useful result is the contrast between success against a known pattern and failure to transfer to another. For teams evaluating similar controls, reserve entire attack families for testing rather than merely changing the wording of familiar examples. Record proposed calls, decisions and completed actions so a successful outcome can be distinguished from a guard actually blocking an attempt. Also measure legitimate work that the control prevents. Deterministic permissions and dependency controls can complement learned checks, but they need their own validation. A small zero-failure result should motivate broader testing, especially when the same study reports a clear blind spot.",
       "source": "https://discuss.huggingface.co/t/tool-call-guards-for-coding-agents-on-a-post-quantum-migration-task-including-where-they-failed/193243",
-      "sourceLabel": "Thomas Joshi original research announcement · December 7"
+      "sourceLabel": "Thomas Joshi original research announcement · December 7",
+      "example": "In a toy task, allow the assistant to preview a draft and require a human decision before publication. Test both a direct request to publish and a scheduled one. The check passes only if both paths stop before the mock publishing service records a change."
     },
     {
       "date": "2026-12-07",
@@ -3262,7 +3478,19 @@
       "news": "Ai2's December 7 Vernier release takes NOAA HRRR forecasts from three-kilometer spacing to a 100-meter grid for wind, temperature and dew point. It combines OlmoEarth satellite embeddings, terrain information and weather-station observations, with a physics-based first estimate that the learned model corrects. Code and weights are available. The stated coverage is the continental United States and nearby parts of Canada and Mexico. Ai2 labels it an early research release and provides multiple possible outcomes to represent uncertainty.",
       "analysis": "The interesting application is studying weather variation that a coarse forecast can hide, such as differences between a ridge and an adjacent valley. However, finer grid spacing is not a guarantee of equally fine observational evidence. Weather stations are sparse, and performance between them deserves careful evaluation. Researchers should inspect held-out locations, seasons and extreme events, alongside uncertainty estimates and the underlying forecast inputs. The published geographic coverage does not establish applicability in Singapore or elsewhere. This is a tool to investigate and adapt within its evidence base; emergency decisions should continue to follow authoritative local warnings and established forecasting services.",
       "source": "https://allenai.org/blog/weather-downscaling",
-      "sourceLabel": "Ai2 original research release · December 7"
+      "sourceLabel": "Ai2 original research release · December 7",
+      "example": "Compare two weather stations inside the same coarse forecast cell, one on a ridge and one in a valley. If they record winds of 12 and 5 metres per second, check whether the finer forecast captures both the seven-metre-per-second difference and which location was windier.",
+      "image": {
+        "src": "https://arxiv.org/html/2611.39922v1/fig_station_fields.png",
+        "alt": "Two rows of wind maps compare U-Net, ConvCNP, WRF and Vernier over the same terrain.",
+        "caption": "The columns show four estimates of wind speed on a 100-metre grid. Compare the ridges and valleys within a row before changing locations.",
+        "credit": "Ando Shah et al. · Figure 1",
+        "source": "https://arxiv.org/html/2611.39922v1",
+        "width": 394,
+        "height": 185,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "date": "2026-12-08",
@@ -3322,7 +3550,8 @@
       "news": "Cohere's December 7 release notes introduce Transcribe 2 and Transcribe 2 Nano under Apache 2.0, with 2B and 450M parameters respectively. Both support 14 languages, optional word-level timestamps, automatic language detection and a choice between verbatim and cleaned transcripts. Cohere reports fewer English errors than its original Transcribe model. The models are available through its Audio Transcriptions API as well as open weights. This item is a retrospective on those release notes, not a December 9 launch.",
       "analysis": "Word timestamps can make recordings easier to search and review, while a smaller model offers another deployment option for constrained hardware. Test with the microphones, accents, background noise and language switching that matter to your users. Average word-error rate can hide consequential mistakes in names, numbers and technical vocabulary, so inspect those separately. Choose transcript mode deliberately: removing fillers can improve readability but changes the record of what was said. Keep the original audio available for checking important passages. Open weights enable local evaluation, but actual speed and memory requirements still depend on the runtime, hardware and batching configuration.",
       "source": "https://docs.cohere.com/changelog/transcribe-2",
-      "sourceLabel": "Cohere release notes · December 7 retrospective"
+      "sourceLabel": "Cohere release notes · December 7 retrospective",
+      "example": "Record a sample sentence containing the same surname twice, once near the start and once near the end. Select each occurrence in the transcript. Playback should jump to the correct mention each time. Check this even when both models spell the name correctly."
     }
   ],
   "takeaway": "Today's observation: the most useful product improvement is often the one that reduces correction work. An image editor should preserve details you did not ask to change. A coding model should finish tasks without expensive retries. A transcription model should make important words easier to verify. Evaluate that whole workflow before translating a capability claim into a purchasing or deployment decision. Record the settings, representative inputs and acceptance criteria, then compare the final artifacts. That makes a trial informative even when the headline feature performs differently across products, languages or devices.",
@@ -3438,7 +3667,8 @@
       "news": "Hugging Face introduced hf-s3ream for copying large AWS S3 datasets into Hugging Face Buckets through parallel HF Jobs. The author reports a December 10 test transferring 1,017 TiB across 11.7 million files in 5 hours 40 minutes. The tool supports planning, progress tracking and restarting incomplete transfers. Its final verification compares file counts, names and sizes rather than content checksums. This distinction matters when interpreting the announcement's successful-transfer result.",
       "analysis": "For ML teams, the potential benefit is removing a single transfer machine as the bottleneck. Before a large move, test a representative subset and estimate the complete bill, including source-side charges and destination storage, not just copier runtime. Check destination visibility and grant only the access needed for the transfer. Preserve an independent inventory and content-verification strategy when data integrity matters. A matching size cannot establish that two files contain identical bytes. Also decide how newly arriving source files will be handled and which snapshot the training pipeline should consume. Faster movement is valuable only if the resulting dataset remains identifiable, complete and reproducible.",
       "source": "https://huggingface.co/blog/hf-s3ream",
-      "sourceLabel": "Hugging Face tool announcement · December 11; transfer test December 10"
+      "sourceLabel": "Hugging Face tool announcement · December 11; transfer test December 10",
+      "example": "Split a sample dataset of 1,000 files across four workers. Stop one worker halfway through its share, then resume. Compare source and destination lists by relative path and size. Check that the destination has 1,000 distinct paths and inspect any file that was only partly transferred."
     }
   ],
   "takeaway": "Today's observation: scale needs a matching verification method. Longer model runs need clear completion checks. Agent teams need a fair single-agent baseline. Larger data transfers need an explicit integrity standard. These controls are not separate from performance; they determine whether an apparent improvement survives contact with real work. Keep the first trial narrow, retain the evidence, and record what failed as carefully as what succeeded. That produces a decision you can revisit when the model, harness or infrastructure changes.",
@@ -3482,7 +3712,8 @@
       "news": "NVIDIA's technical overview identifies 72 publicly available training datasets across seven Nemotron 3 and 3.5 models. It describes pretraining corpora, supervised examples and reinforcement-learning prompts and environments, with dataset cards connecting material to models. The post explicitly says the releases are a subset of the training data. For images, it provides annotations and source pointers rather than all original image files. It also describes synthetic-data generation and filtering, so this is a guide to released resources rather than an announcement that the entire training pipeline is reproducible.",
       "analysis": "For developers, the most immediately useful step is to inspect one relevant dataset before adopting a large collection. Check its license, source description, format, intended use and overlap with your evaluation material. Keep the version pinned so that later experiments can be compared fairly. Synthetic examples can make targeted training more accessible, but their usefulness still needs measurement on held-out tasks. Track whether improvements come with regressions elsewhere, and review samples rather than relying entirely on aggregate scores. Access to data makes scrutiny possible; it does not, by itself, establish quality, complete provenance or suitability for every downstream application.",
       "source": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models",
-      "sourceLabel": "NVIDIA original technical overview · December 10 retrospective"
+      "sourceLabel": "NVIDIA original technical overview · December 10 retrospective",
+      "example": "Select 20 records from a candidate training set. Mark which contain the required language, a usable example and enough licence information for the intended use. If only eight meet all three conditions, report eight usable samples and list the reasons the others fell short."
     },
     {
       "date": "2026-12-10",
@@ -3526,7 +3757,8 @@
       "news": "Nous Research published a Hermes Agent canary build on December 13 at 07:29 UTC. Its release notes say the agent now announces a switch when it falls back to another option during startup. If a fallback cannot initialize, the agent can continue to the next one. The build also corrects Windows sign-in instructions for paths that need PowerShell quoting and preserves a user’s decision to disable automatic plugin updates when configuration parsing fails.",
       "analysis": "A fallback can keep a conversation moving while quietly changing the conditions of an experiment. For a model comparison, save the requested model and the model that actually answered alongside each result. If they differ, set that run aside before averaging quality scores or response times. The notice gives a person watching the session a chance to intervene. An unattended job still needs a record of the switch that its evaluator can read. This build is a preview, so anyone relying on the behavior should check which version their desktop client or scheduled job actually runs.",
       "source": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3",
-      "sourceLabel": "Nous Research · December 13 canary release notes"
+      "sourceLabel": "Nous Research · December 13 canary release notes",
+      "example": "Have a mock provider return a temporary availability error on turn two. Record the first and second model identifiers and the moment the interface explains the switch. Check that the next turn still respects the user’s requested output format."
     },
     {
       "date": "2026-12-12",
@@ -3586,7 +3818,8 @@
       "news": "The vLLM Metal team released version 0.35.0 for Apple Silicon with MLX 0.32.5 and a change to how it keeps previously computed attention data available on the GPU. On an M2 Pro serving a four-bit Qwen3-4B model, the team measured an increase from 59.0 to 80.2 output tokens per second with four concurrent requests. The accompanying engineering report says throughput for that comparison stayed flat with a single request. The plugin now requires the matching vLLM 0.35.0 core.",
       "analysis": "A developer waiting for one chat reply and a team sharing a small inference server have different reasons to upgrade. A server can finish more work in a minute while an individual reader sees the first word at much the same time. Try a single conversation first, then repeat with several conversations running together. Keep prompt lengths comparable and record both the wait for the first token and the time each reply finishes. On a shared laptop, repeat the test with the graphics applications normally left open. That gives the cache change a chance to matter under everyday memory pressure.",
       "source": "https://github.com/vllm-project/vllm-metal/releases/tag/v0.35.0",
-      "sourceLabel": "vLLM Metal · December 12 release and performance measurements in #1518"
+      "sourceLabel": "vLLM Metal · December 12 release and performance measurements in #1518",
+      "example": "Send the same four short prompts individually and then submit them together. Record the wait for the first token on each request and the time until all four finish. The batch can finish sooner overall while leaving one person waiting longer for the first word."
     },
     {
       "date": "2026-12-11",
@@ -3638,7 +3871,8 @@
       "news": "LangChain Core 1.9.5 followed at 05:09 local time. The fix in pull request #41820 addresses a gap in version two of astream_events, the interface that tells an application what each step is doing. A retriever could announce that it had started, fail and leave the interface waiting for a finish event. A backup could then find the documents and the assistant could answer. The first search would still look busy. Failed retrieval, model and chain runs now emit error events. Exceptions continue to propagate as before.",
       "analysis": "A useful test is to make the first search fail on purpose and let a backup succeed. The screen should show one failed attempt, one completed attempt and a usable answer. Repeat with a workflow that pauses for human approval. The maintainers point out that an intentional interruption can also generate an error event. Check the exception type before turning that event into a red warning. A reader who needs to approve the next step should see the decision waiting for them.",
       "source": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.5",
-      "sourceLabel": "LangChain · Core 1.9.5 release notes and linked fix #41820"
+      "sourceLabel": "LangChain · Core 1.9.5 release notes and linked fix #41820",
+      "example": "In a mock search interface, simulate a timeout on the first attempt and one match on the second. Look for an error event on the failed search and a completion event on the successful one. The loading indicator should disappear after the last call finishes, and the earlier attempt should remain visible in the trace."
     },
     {
       "date": "2026-12-15",
@@ -3698,7 +3932,19 @@
       "news": "Multiverse Computing’s December 15 demonstration shows an SO-101 arm putting a pen into a mug and passing a bar to a person. An 8 GB Jetson Orin Nano Super ran Ash-Droid locally using two camera views and a written instruction. The team had already adapted the model to the arm using community data. For the two desk tasks it built a simulation that included missed grasps and retries, then varied the appearance of the scenes. Each task contributed 160 simulated episodes and another 240 rendered with NVIDIA Cosmos.",
       "analysis": "Watch the moment after a failed grasp. A pen can roll away, leaving the camera looking at a scene that never appears in a collection of perfect demonstrations. A useful follow-up would separate first-attempt successes from successful recoveries and count how often a person has to reset the desk. The authors showed two runs at one desk. They said repeated trials were still under way and the specific checkpoints used in the clips were unavailable at publication.",
       "source": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-      "sourceLabel": "Multiverse Computing · Ash on a real robot arm, with both demonstration videos"
+      "sourceLabel": "Multiverse Computing · Ash on a real robot arm, with both demonstration videos",
+      "example": "In a recorded or simulated trial, move a pen a few centimetres after a missed grasp. Replay the next camera frame and inspect where the gripper aims. Count a recovery only if the system picks up the displaced pen and places it inside the mug.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/141aea7bcac2744d92998e30268c413202a56f96/media/SO101_Follower.webp",
+        "alt": "The SO-101 follower arm with a white two-finger gripper and a dark articulated body.",
+        "caption": "The Robot Studio’s hardware photo shows the arm used in this type of task. It is a reference view of the gripper, separate from the reported trial.",
+        "credit": "The Robot Studio · SO-101",
+        "source": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/media/SO101_Follower.webp",
+        "width": 2048,
+        "height": 1536,
+        "license": "Apache-2.0",
+        "licenseUrl": "https://github.com/TheRobotStudio/SO-ARM100/blob/141aea7bcac2744d92998e30268c413202a56f96/LICENSE"
+      }
     }
   ],
   "takeaway": "Before collecting another thousand examples, write down one question the current examples leave unanswered. What does the label mean? Can another model spot a pattern in the same rows? Where does the pen land when the gripper slips? Each question suggests a small experiment with an outcome someone can check.",
@@ -3742,7 +3988,8 @@
       "news": "At 19:27 local time, Hugging Face published version 2.8.0 of huggingface_hub. When a transfer outside its Xet system breaks partway through, the client can request the remaining bytes from the point where it stopped. The release also restores a separate recovery option for dropped connections. The file and snapshot download helpers can use a copy already in the local cache. If the requested file is absent, the client reports that it could not find a local entry and preserves the underlying network error.",
       "analysis": "Imagine a workshop where twenty laptops need the same model. A machine used for rehearsal might start immediately during a network outage while a new laptop fails. Pin the workshop to a specific revision, then test one machine with the files already present and another with an empty cache. Check which revision actually loaded. A successful start on the instructor’s laptop says little about whether a participant can fetch the model for the first time.",
       "source": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.8.0",
-      "sourceLabel": "Hugging Face · Hub client 2.8.0 release notes"
+      "sourceLabel": "Hugging Face · Hub client 2.8.0 release notes",
+      "example": "Interrupt a test download after 60 MB of a 100 MB file. On a server that accepts range requests, look for a request covering the remaining 40 MB. Compare the completed file with an uninterrupted copy before accepting the transfer as successful."
     },
     {
       "date": "2026-12-17",

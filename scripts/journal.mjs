@@ -1,4 +1,5 @@
 import { header, footer, head, icon } from './chrome.mjs';
+import { auditJournal } from './audit-journal.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -17,7 +18,8 @@ const example = item => item.example
   : '';
 export async function buildJournal(root, out) {
   const posts = JSON.parse(await readFile(path.join(root, 'site/journal.json'), 'utf8')).sort((a,b) => b.date.localeCompare(a.date));
-  const seen = new Set(), slugs = new Set();
+  const { errors } = auditJournal(posts);
+  if (errors.length) throw new Error(errors.join('\n'));
   const card = (post, visual = false) => {
     const preview = visual && (post.cover || post.items.find(item=>item.image)?.image);
     return `<article data-topics="${esc([post.scope,...post.items.map(item=>item.title)].join(' '))}" class="journal-entry${preview ? ' journal-entry-visual' : ''}">${preview ? '<a class="journal-image-link" href="/articles/'+esc(post.slug)+'.html">'+imageTag(preview)+'</a>' : ''}<div><p class="eyebrow"><time datetime="${esc(post.date)}">${esc(post.date)}</time></p><h3><a href="/articles/${esc(post.slug)}.html">${esc(post.title)}</a></h3><p>${esc(post.summary)}</p><a class="text-link" href="/articles/${esc(post.slug)}.html">Read the briefing <span aria-hidden="true">↗</span></a></div></article>`;
@@ -25,19 +27,9 @@ export async function buildJournal(root, out) {
   const shell = (title, description, url, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Haiyang Xu</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="https://haiyangxu.netlify.app${url}">${head}<link rel="stylesheet" href="/assets/journal.css"></head><body>${header(true)}${body}${footer}</body></html>`;
   await mkdir(path.join(out,'articles'), {recursive:true});
   for (const [position,post] of posts.entries()) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date) || !/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(post.slug) || seen.has(post.date) || slugs.has(post.slug) || !post.slug.startsWith(post.date+'-')) throw new Error('Invalid or duplicate journal date/slug');
-    seen.add(post.date);
-    slugs.add(post.slug);
-    for (const item of post.items) if (new URL(item.source).protocol !== 'https:') throw new Error('Journal sources must use HTTPS');
-
-    for (const media of [post.cover,...post.items.map(item=>item.image)].filter(Boolean)) {
-      if ((media.license || media.licenseUrl) && (!media.license || !media.licenseUrl || new URL(media.licenseUrl).protocol !== 'https:')) throw new Error('Incomplete media licence for '+post.date);
-      if (new URL(media.src).protocol !== 'https:' || new URL(media.source).protocol !== 'https:' || !media.credit || !media.alt || !Number.isInteger(media.width) || !Number.isInteger(media.height)) throw new Error('Images require HTTPS, attribution, alt text and integer dimensions');
-    }
     const words = [post.title,post.summary,post.intro,post.takeaway,...post.items.flatMap(item=>[item.news,item.analysis,item.example || ''])].join(' ').split(/\s+/).length;
     const minutes = Math.max(1,Math.ceil(words/220));
     const toc = '<nav class="article-toc" aria-label="In this briefing"><h2>In this briefing</h2>'+post.items.map((item,i)=>'<a href="#story-'+(i+1)+'">'+esc(item.title)+'</a>').join('')+'<a class="toc-end" href="#takeaway">Today’s takeaway</a><a href="/ai.html">Browse the archive ↗</a></nav>';
-    if (!post.cover && !post.items.some(item=>item.image) && !post.visual) throw new Error('Every briefing requires a source image or an editorial reading map: '+post.date);
     if (post.visual && (!post.visual.focus || !Array.isArray(post.visual.branches) || post.visual.branches.length !== post.items.length || post.visual.branches.some(branch=>!branch.label || !branch.detail))) throw new Error('Reading maps must explain every story: '+post.date);
     const map = post.visual ? '<figure class="reading-map" aria-labelledby="map-title"><figcaption><h2 id="map-title">Reading map</h2><p>Editorial guide to the linked stories</p></figcaption><div class="map-root">'+esc(post.visual.focus)+'</div><div class="map-branches">'+post.visual.branches.map((branch,i)=>'<a class="map-branch" href="#story-'+(i+1)+'"><span class="map-label">'+esc(branch.label)+'</span><span>'+esc(branch.detail)+'</span><span class="map-read">Read the story ↗</span></a>').join('')+'</div></figure>' : '';
     const cover = figure(post.cover,true)+map;

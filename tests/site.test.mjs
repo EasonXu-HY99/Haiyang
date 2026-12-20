@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { auditJournal } from '../scripts/audit-journal.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = await readFile(path.join(root,'dist/index.html'),'utf8');
 test('all local landing-page assets, downloads, notes, and anchors resolve', async () => {
@@ -96,4 +97,40 @@ test('journal preserves daily coverage, examples, source artwork and image credi
       if (image.licenseUrl) assert.ok(article.includes(image.licenseUrl.replaceAll('&', '&amp;')), post.date);
     }
   }
+});
+
+test('the Singapore audit lists every overdue date, including missed runs and the exact 20:00 boundary', () => {
+  const sample = date => ({
+    date, slug: date + '-ai-briefing', visual: {},
+    items: [{ source: 'https://example.org/' + date, example: 'Check the totals.' }]
+  });
+  const entries = ['2026-10-02', '2026-09-29'].map(sample);
+  const due = time => auditJournal(entries, new Date(time)).missing;
+  assert.deepEqual(due('2026-10-03T11:59:59Z'), ['2026-09-30','2026-10-01']);
+  assert.deepEqual(due('2026-10-03T12:00:00Z'), ['2026-09-30','2026-10-01','2026-10-03']);
+  entries.push(...['2026-09-30','2026-10-01','2026-10-03'].map(sample));
+  assert.deepEqual(due('2026-10-04T01:15:00+08:00'), []);
+});
+
+test('the journal rejects duplicate and invalid dates, missing imagery and empty examples', () => {
+  const entry = { date: '2026-12-20', slug: '2026-12-20-ai-briefing', visual: {},
+    items: [{ example: 'Check the totals.', source: 'https://example.org/news/' }] };
+  const errors = (...entries) => auditJournal(entries).errors.join('\n');
+  assert.match(errors(entry), /Missing source image/);
+  entry.cover = {src: 'https://example.org/figure.png', source: 'https://example.org/credit',
+    caption: 'Measurement procedure', credit: 'Author', alt: 'Procedure', width: 600, height: 400};
+  assert.equal(errors(entry), '');
+  assert.match(errors({...entry, cover: {...entry.cover, height: 0}}), /Invalid image/);
+  assert.match(errors({...entry, cover: {...entry.cover, license: 'CC BY 4.0'}}), /Incomplete image licence/);
+  assert.match(errors({...entry, items: [{...entry.items[0], source: 'bad link'}]}), /Invalid HTTPS source/);
+  assert.match(errors(entry, entry), /Duplicate date/);
+  assert.match(errors(entry, entry), /Duplicate slug/);
+  assert.match(errors({...entry, date: '2026-11-31', slug: '2026-11-31-ai-briefing'}), /Invalid date/);
+  assert.match(errors({...entry, slug: '2026-12-19-ai-briefing'}), /Invalid date/);
+  assert.match(errors({...entry, items: [{...entry.items[0], example: '   '}]}), /Missing practical example/);
+  assert.match(errors({...entry, items: [{...entry.items[0], image: entry.cover}]}), /Repeated image/);
+  const followup = {date:'2026-12-21',slug:'2026-12-21-ai-briefing',cover:entry.cover,
+    items: [{...entry.items[0],source:'https://example.org/news?utm_source=feed#results'}]};
+  assert.match(errors(entry, followup), /Repeated image/);
+  assert.equal(auditJournal([entry, followup]).repeatedSources.length, 1);
 });

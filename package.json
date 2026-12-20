@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "journal:audit": "node scripts/audit-journal.mjs",
     "dev": "node scripts/serve.mjs",
     "test": "node --test tests/site.test.mjs"
   },

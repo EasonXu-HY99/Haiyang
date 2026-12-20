@@ -1,21 +1,34 @@
 # Daily AI journal
 
-The daily 20:00 Asia/Shanghai task researches, writes, verifies and publishes a briefing. The user has authorized automatic GitHub updates.
+The existing “每日 AI 博客更新” automation runs daily at 20:00 Singapore / Beijing time (UTC+8). The owner authorizes automatic research, writing, archive repairs, GitHub pushes and Netlify publication. Keep unrelated local work, the résumé, portrait and biography untouched.
 
-1. Read original sources and verify dates. Prefer the past 24 hours; label retrospectives from the past week. Attribute vendor claims and distinguish analysis from facts. Never invent personal experiments or employer incidents.
-2. Add one entry per local date to site/journal.json, following existing fields. Reuse the same entry on same-day retries; preserve previous entries.
-3. Run npm run build. scripts/journal.mjs generates articles, the blog index, the homepage latest article and sitemap URLs. Do not hand-edit dist or duplicate index cards. site/ai.html is the index template.
-4. Run npm test. Check references and mobile layout, commit relevant files, push main, then verify GitHub checks and the live Netlify article.
-5. Report the article URL and commit. Do not report push success as deployment success, or publish when reliable sources cannot be verified.
+## Find every due date
 
-Preserve the resume, portrait, biography and unrelated edits. The first manual run is dated 2026-09-29.
+1. Check the worktree and sync safely with `origin/main`. Read the archive in `site/journal.json` before choosing stories.
+2. Run `npm run journal:audit` on every run, including retries where today's article already exists. The calendar starts on 2026-09-29. Before 20:00 local time the last due edition is yesterday. At 20:00 today becomes due. Wait until the deadline before publishing an early trigger's new edition.
+3. Check `missing` from oldest to newest, including today when due. Review `errors`, `mapOnly` and `repeatedSources`. Check titles and events for duplicate coverage even if URLs differ. A reused reference deserves review for a genuinely new development.
+4. Append one entry per missing date. Use `YYYY-MM-DD-ai-briefing` for new slugs. Preserve all existing dates, permanent slugs and copy. Repair an existing entry in place. Never prune the archive or make a second edition for the same date.
 
-## Visual and archive standards
+## Research and write
 
-Use relevant images found on original news pages or official media resources. The user rejects AI-generated images and decorative homemade SVG covers. On 6 October 2026 the user explicitly authorized reading maps and requires meaningful visual content in every edition. Prefer official announcement/share artwork, product images and press photos; follow applicable reuse terms, preserve required attribution, and link the original page. Do not imply source attribution grants a reuse licence. If no suitable licensed image is available, add an editorial HTML/CSS reading map through post.visual: {focus, branches: [{label, detail}]}, with one branch per story. The renderer links branches to their sourced stories and labels the map as editorial synthesis. Never present it as publisher artwork. The build must reject editions without an image or reading map.
+Read primary announcements, papers or original repositories. Verify release and event dates. For the current edition, select three to five useful AI or machine learning developments from the past 24 hours. Use fewer stories when appropriate or clearly date a review of the preceding week.
 
-Set a post-level cover and optional item-level image with src (verified HTTPS image URL), alt, caption, credit, source (original page URL), width and height. Inspect the actual image for relevance and legibility; validate it loads in the deployed browser. Use the same cover for the archive thumbnail. Do not duplicate the cover inside the first story. Preserve full artwork without cropping important text. Shared typography, contents and source styling remain automatic.
+For each missed day, research its own local calendar day from midnight to the following midnight, excluding the endpoint. Convert known timestamps to UTC+8. Do not invent a time when only a date is available. Use only verified news from that day. Keep its date in the slug and record the original date, timezone and “Backfilled on YYYY-MM-DD” with the actual publication date in `scope`.
 
-Always append a new date to journal.json and preserve all earlier records and slugs. A same-day retry may update only that day's entry. Explicit user requests may enrich older entries visually while preserving their text, dates and slugs. Build regenerates every archived page; removing its JSON record would remove the page, so do not prune records. Use the existing latest-article, index and sitemap generation rather than editing HTML indexes by hand.
+Aim for 600–1,000 words in English. Give a short introduction, what changed, why it matters, a use case and limitations, direct source links and a closing observation. Attribute vendor claims, separate analysis from facts and label the edition as an AI-assisted news digest. Avoid invented tests, employer details and confidential material.
 
-For a backfill, include “Backfilled on YYYY-MM-DD” with the actual publication date in `scope`. The archive search includes this field. Keep the original news date and permanent slug. Use `item.example` for a short, illustrative scenario that readers can expand. A source figure can include `license` and `licenseUrl` together for a visible licence link. The archive uses the first story image if the briefing has no cover. Check that each image URL serves a decodable picture at the stated dimensions, including after redirects.
+## Pictures and practical examples
+
+- Every new edition and backfill needs at least one relevant, verified source image and one actionable example. If reliable news or an authorized picture is unavailable after checking alternatives, leave that date pending, report why and retry next run. Continue with the other dates.
+- Inspect original publisher artwork, product screenshots, source figures or licensed photos. Confirm permission and follow reuse terms. Provide attribution and a link to the original. Do not use generated images, decorative homemade covers, unrelated pictures or duplicate artwork.
+- Use `post.cover` or `item.image`. Include `src` (HTTPS), `alt`, `caption`, `credit`, `source` (original page), `width` and `height`. Include `license` and `licenseUrl` together when available. Check browser decoding, dimensions and legibility. The archive automatically uses the cover or first story image. Keep the cover out of the story images.
+- Give at least one story a nonempty `item.example`. Include a concrete scenario, input or action and a checkable result or decision criterion. State assumptions. Readers can expand each example. Add more where useful.
+- An optional `post.visual` provides a labelled editorial reading map with `focus` and one `branches` entry per story, each with `label` and `detail`. Preserve older maps. Only legacy editions through 2026-12-19 may use a map alone for their visual. Audit older pictures for breakage and add relevant authorized images to older editions when available.
+
+## Validate and publish
+
+Recheck the remote and the dates before committing to avoid concurrent duplicate work. Run `npm run journal:audit`, `npm run build` and `npm test`. Use `npm run journal:audit -- --strict` to require a complete calendar. The standard audit lists gaps without blocking other verified dates. The build rejects malformed or duplicate dates and slugs, missing required visuals and missing examples.
+
+The builder generates article pages, the index from `site/ai.html`, search data, the homepage's latest entry and the sitemap. Keep generated files out of manual edits. Check original links, pictures, example expansion, mobile layout and discovery on every changed page.
+
+Commit only relevant files and push to `origin/main` without force. Wait for GitHub checks, then verify the actual Netlify pages and navigation. Retry while deployment propagates. Report verified titles, live links, commit, backfill dates and any pending dates or deployment issues.
