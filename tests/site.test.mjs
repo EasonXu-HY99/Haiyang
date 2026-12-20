@@ -74,3 +74,26 @@ test('site search contains exactly one result for each briefing',async()=>{
   assert.deepEqual(index.map(({url,date,title})=>[url,date,title]),posts.map(p=>['/articles/'+p.slug+'.html',p.date,p.title]));
   for(const [i,result] of index.entries())for(const story of posts[i].items)assert.ok(result.keywords.includes(story.title));
 });
+
+test('journal preserves daily coverage, examples, source artwork and image credits', async () => {
+  const posts = JSON.parse(await readFile(path.join(root, 'site/journal.json'), 'utf8'));
+  const byDate = new Map(posts.map(post => [post.date, post]));
+  assert.equal(byDate.size, posts.length);
+  // Protect the audited interval without blocking new editions if a future day needs a backfill.
+  for (let day = Date.parse('2026-09-29'); day <= Date.parse('2026-12-19'); day += 86400000) {
+    const date = new Date(day).toISOString().slice(0, 10);
+    assert.ok(byDate.has(date), 'Missing edition on ' + date);
+  }
+  const archive = await readFile(path.join(root, 'dist/ai.html'), 'utf8');
+  for (const post of posts) {
+    const article = await readFile(path.join(root, 'dist/articles', post.slug + '.html'), 'utf8');
+    const images = [post.cover, ...post.items.map(item => item.image)].filter(Boolean);
+    assert.equal((article.match(/class="story-example"/g) || []).length,
+      post.items.filter(item => item.example).length, post.date);
+    assert.equal((article.match(/class="figure-detail"/g) || []).length, images.length, post.date);
+    if (images.length) assert.ok(archive.includes(images[0].src.replaceAll('&', '&amp;')), post.date);
+    for (const image of images) {
+      if (image.licenseUrl) assert.ok(article.includes(image.licenseUrl.replaceAll('&', '&amp;')), post.date);
+    }
+  }
+});

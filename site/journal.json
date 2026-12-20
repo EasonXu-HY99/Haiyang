@@ -13,7 +13,8 @@
         "news": "Anthropic released Claude Sonnet 5.5 on 28 September. It reports output generation more than 30% faster than Sonnet 5 and up to 30% lower cost per task in its testing. The published input and output token rates remain the same as Sonnet 5; the claimed savings come from using fewer tokens to complete work. Anthropic positions it for well-scoped tasks and says higher-risk cybersecurity requests can fall back to Sonnet 5.",
         "analysis": "The useful distinction is between cheaper tokens and cheaper completed work. For a small coding or document workflow, compare the number of retries, correction time, latency and total cost—not just a headline benchmark. A possible security learning exercise is to ask the model to explain a synthetic alert and identify missing evidence. Keep that experiment separate from production incident decisions. Vendor measurements do not establish how it will perform on a particular team’s data.",
         "source": "https://www.anthropic.com/claude-sonnet-5-5",
-        "sourceLabel": "Anthropic: Introducing Claude Sonnet 5.5"
+        "sourceLabel": "Anthropic: Introducing Claude Sonnet 5.5",
+        "example": "Imagine ten summaries costing a total of $1.20, with eight accepted on the first pass. Two revisions cost another $0.30. If both now pass, the cost per accepted summary is $0.15. Include those revisions when comparing models."
       },
       {
         "title": "OpenAI DevDay: watch the event, not the rumours",
@@ -21,16 +22,7 @@
         "news": "The official DevDay schedule lists the opening keynote at 10:00 a.m. Pacific Time on 29 September in San Francisco. That converts to 1:00 a.m. on 30 September in Singapore and Beijing. OpenAI says the keynote will be livestreamed and other sessions will be recorded. At this briefing’s publication time, the keynote has not started. No unannounced models or features are assumed here.",
         "analysis": "For developers, a useful watchlist is concrete: which capabilities are actually available, whether documentation and working examples ship with them, what changes in pricing or access, and whether migration is required. A demonstration can be interesting without yet being something to deploy. After the event, compare the announcement with the API documentation and release notes before changing a working integration. The timezone difference also matters: a September 29 US event is not necessarily September 29 news with confirmed outcomes for readers in Singapore.",
         "source": "https://devday.openai.com/",
-        "sourceLabel": "OpenAI: DevDay 2026 official schedule",
-        "image": {
-          "src": "https://devday.openai.com/images/devday/devday-2026-seo-og.png",
-          "alt": "Official OpenAI DevDay 2026 event artwork",
-          "caption": "OpenAI DevDay 2026 event artwork.",
-          "credit": "OpenAI",
-          "source": "https://devday.openai.com/",
-          "width": 1920,
-          "height": 1080
-        }
+        "sourceLabel": "OpenAI: DevDay 2026 official schedule"
       },
       {
         "title": "From last week: Opus 5.5 and the cost of judgment",
@@ -68,15 +60,6 @@
     "summary": "Three confirmed announcements to watch: GPT-6.1 Sol, dots, and Codex Security Cloud—with practical questions about cost, permissions, and evidence.",
     "scope": "Published 30 September 2026 (UTC+8). Covers official announcements dated 29 September in the US, following the DevDay keynote overnight in Singapore. Availability reflects the linked launch pages at the time of writing.",
     "intro": "Yesterday’s briefing treated DevDay as an upcoming event. Today, the official announcements give us something concrete to examine. This edition focuses on three developments with practical implications for builders and security practitioners, rather than trying to repeat every launch. Facts below come from OpenAI’s own publications; performance claims remain vendor claims. The analysis suggests questions to test, not personal benchmark results or production recommendations.",
-    "cover": {
-      "src": "https://devday.openai.com/images/devday/devday-2026-seo-og.png",
-      "alt": "Official OpenAI DevDay 2026 event artwork",
-      "caption": "Official event artwork for OpenAI DevDay 2026.",
-      "credit": "OpenAI",
-      "source": "https://devday.openai.com/",
-      "width": 1920,
-      "height": 1080
-    },
     "items": [
       {
         "title": "GPT-6.1 Sol: look at the price of a finished task",
@@ -92,7 +75,8 @@
         "news": "OpenAI launched dots, Astra-powered agents with their own cloud computers and connected tools. The announcement describes a rollout on Pro and Business Premium in eligible markets, with an administrator-enabled beta for Enterprise users. It distinguishes read-only background research from actions that change accounts or share information. Users can set action rules and inspect activity, and the launch page warns that dots can still make mistakes. Availability is conditional on market, plan and workspace settings.",
         "analysis": "The interesting shift is continuity: a system can keep pursuing work between conversations. That makes its access boundaries part of the operating design. A sensible initial trial is a read-only task with a named data source, a specific output and a clear stopping condition. Before allowing changes, decide who owns the agent identity, how access is removed, and which actions require review. Keep an audit trail that makes it possible to connect an action to the request behind it. An always-on assistant should not imply permanently unrestricted access.",
         "source": "https://openai.com/index/introducing-dots/",
-        "sourceLabel": "OpenAI: Introducing dots"
+        "sourceLabel": "OpenAI: Introducing dots",
+        "example": "A travel assistant can read a calendar, draft an itinerary and suggest a train. Require approval before it buys the ticket. If the price changes while the user is away, show the new total before proceeding."
       },
       {
         "title": "Codex Security Cloud: findings still need a validation loop",
@@ -103,7 +87,24 @@
         "sourceLabel": "OpenAI: DevDay 2026 Recap — Codex Security Cloud"
       }
     ],
-    "takeaway": "The common thread is that more work can now be delegated with less dependence on a local computer. The evaluation question should stay concrete: did the system complete an authorized task, leave inspectable evidence, and stop at the right boundary? For a small pilot, write those conditions down before connecting tools. Keep today’s launch claims separate from tomorrow’s observations, and retain failed examples as part of the evaluation. That makes the next decision easier to defend than choosing a tool from a demonstration alone."
+    "takeaway": "The common thread is that more work can now be delegated with less dependence on a local computer. The evaluation question should stay concrete: did the system complete an authorized task, leave inspectable evidence, and stop at the right boundary? For a small pilot, write those conditions down before connecting tools. Keep today’s launch claims separate from tomorrow’s observations, and retain failed examples as part of the evaluation. That makes the next decision easier to defend than choosing a tool from a demonstration alone.",
+    "visual": {
+      "focus": "How do you check a task after the model starts work?",
+      "branches": [
+        {
+          "label": "Cost",
+          "detail": "Add the price of retries before dividing by completed tasks."
+        },
+        {
+          "label": "Permissions",
+          "detail": "Decide which actions a persistent agent can take on its own."
+        },
+        {
+          "label": "Review",
+          "detail": "Follow a reported issue through validation and a verified fix."
+        }
+      ]
+    }
   },
   {
     "date": "2026-10-01",
@@ -136,7 +137,8 @@
         "news": "Perplexity introduced pplx-embed-v2-context-9b-preview, a contextual embedding model trained to retrieve supporting passages alongside an answer. Its research post describes a compression model that supplies relevance signals during training, without adding that teacher at retrieval time. A preview is available on Hugging Face; API availability is still being worked on. Perplexity reports strong results on ConTEB and context-bench, but acknowledges that it does not lead every domain. Context-bench is privately held by turbopuffer, which limits independent reproduction of those results.",
         "analysis": "This targets a familiar retrieval problem: a sentence can look correct while belonging to the wrong version of a document. For a documentation assistant, an evaluation should check whether the returned evidence includes the product version, applicable date and qualifying conditions. Count answers that sound plausible but lack those details as failures. Compare contextual retrieval with a simpler baseline using the same corpus and answer budget. Better evidence retrieval could make review easier, but the answer generator still needs to use that evidence correctly. Model quality and final-answer quality remain separate measurements.",
         "source": "https://www.perplexity.ai/pl/hub/blog/contextual-embedding-beyond-the-gold-passage",
-        "sourceLabel": "Perplexity Research: Contextual embedding beyond the gold passage"
+        "sourceLabel": "Perplexity Research: Contextual embedding beyond the gold passage",
+        "example": "A policy says that returns are accepted for 30 days. The next paragraph excludes personalised goods. Ask about an engraved watch and check whether the search result brings back both passages."
       },
       {
         "title": "Recent release: Liquid AI d1 returns decisions instead of prose",
@@ -255,7 +257,19 @@
         "news": "OneStreamer combines streaming-video perception, memory formation and timely responses. Its hierarchical caption memory records local details and completed events, supplementing a recent visual window without revisiting all historical visual features. The authors introduce a dataset exceeding one million records and report that their 4B model leads the compared methods on eight streaming-video benchmarks. Those comparisons support the research proposal within the tested settings; they do not establish reliability on every camera feed or task.",
         "analysis": "A useful evaluation would ask about an event after it has left the recent frame window. Include cases where the event was partly obscured or never happened, so the system must distinguish missing evidence from a confident memory. Measure response timing as well as answer accuracy: an answer given before the necessary event is visible is a different failure from a late answer. Generated captions can preserve useful context, but errors in those captions may become errors in later reasoning. Applications such as instructional video assistance would need testing on their own recording conditions and vocabulary.",
         "source": "https://arxiv.org/abs/2610.01762v1",
-        "sourceLabel": "Zeng et al.: OneStreamer, arXiv v1"
+        "sourceLabel": "Zeng et al.: OneStreamer, arXiv v1",
+        "example": "Show a recording in which a red mug moves from the table to a shelf. Ask where it was at the start, where it is now and when it moved. Score those answers separately to distinguish recall from current perception.",
+        "image": {
+          "src": "https://arxiv.org/html/2610.01762v1/Fig_Benchmark_Overview.png",
+          "alt": "Eight groups of bars compare OneStreamer with other models on streaming video tasks.",
+          "caption": "The authors report each benchmark separately. The pale section of each blue bar marks the Qwen3-VL baseline. The extra height shows OneStreamer’s reported gain.",
+          "credit": "Xiangyu Zeng et al. · Figure 1",
+          "source": "https://arxiv.org/html/2610.01762v1",
+          "width": 2044,
+          "height": 876,
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       {
         "title": "RealCompanion exposes the gap between average accuracy and difficult memories",
@@ -768,7 +782,8 @@
       "news": "Google Research announced public access to Deep Review, an agentic system for checking complex documents. Initial inputs are PDF and plain text; multi-file support is planned. The service offers two complimentary document reviews per week, with higher-volume access through a Gemini API key. Its pipeline divides a document, assigns review effort, checks sections and synthesizes findings. Google says uploaded documents are not used for model training and are stored for one year for display in the interface.",
       "analysis": "A useful first trial is a non-sensitive technical proposal containing a few known inconsistencies: a changed assumption, an unsupported conclusion or a mismatch between a table and the prose. Check whether feedback identifies the actual passage and supplies a defensible reason. Treat suggestions as leads for human review, since an authoritative tone is not proof that a criticism is correct. The announced retention period also matters when deciding what to upload; a no-training statement does not mean no storage. This is an aid for drafting and verification, and should not be confused with formal peer review or an expert sign-off.",
       "source": "https://www.research.google/blog/analyzing-technical-documents-with-deep-review/",
-      "sourceLabel": "Google Research: Analyzing technical documents with Deep Review"
+      "sourceLabel": "Google Research: Analyzing technical documents with Deep Review",
+      "example": "In a sample report, let the executive summary say 120 people responded while a table lists 82 first-time and 28 returning participants. A useful review should flag the ten-person gap and point to both locations. The author still needs to explain the discrepancy."
     }
   ],
   "takeaway": "Build the evaluation around a failure you can recognize. For voice, that might be acting on a misunderstood correction. For simulation, it might be applying a model outside its supported climate conditions. For document review, it might be accepting a plausible but unsupported criticism. Preserve the input, the observed output and the acceptance rule. This makes later model changes easier to assess and keeps demonstrations from becoming evidence they cannot supply. The checks proposed here are starting points for evaluation, not results obtained by this journal.",
@@ -1123,7 +1138,19 @@
       "news": "Ai2 and University of Pennsylvania collaborators described LitPivot, a research-ideation system that organizes retrieved papers around a proposal’s problem, contribution and evaluation. Researchers choose evidence, inspect critiques with supporting excerpts, and accept, edit or reject suggested revisions. A study with 17 researchers found that domain experts rated the resulting proposals as better grounded in relevant literature than proposals developed with the comparison tool. Participants also reported improvements in perceived novelty and usefulness; those perceptions are distinct from proof of a new scientific discovery.",
       "analysis": "The useful design idea is to make evidence selection visible during revision. For a small research project, keep a record of which paper supports each important claim and which paper challenges it. Revisit that record when the proposed contribution changes. A better-written proposal can still miss relevant literature or inherit an incorrect interpretation of a cited result. The reported study is small and evaluates a particular workflow; it does not establish that the system reliably discovers novel ideas across disciplines. Read the underlying studies before treating a suggested gap as an open problem.",
       "source": "https://huggingface.co/blog/allenai/litpivot",
-      "sourceLabel": "Ai2: LitPivot workflow, study design and findings"
+      "sourceLabel": "Ai2: LitPivot workflow, study design and findings",
+      "example": "A draft claims a scheduling method is faster. A related paper reports fewer missed deadlines. Highlight both passages and ask whether the two papers measured the same outcome before treating one as evidence for the other.",
+      "image": {
+        "src": "https://arxiv.org/html/2604.02600v1/system.png",
+        "alt": "A colour-coded proposal on the left is paired with a list of papers to select for comparison on the right.",
+        "caption": "LitPivot lets the writer choose which papers inform the critique of a highlighted part of a proposal.",
+        "credit": "Hita Kambhamettu et al. · Figure 2",
+        "source": "https://arxiv.org/html/2604.02600v1",
+        "width": 2038,
+        "height": 738,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "title": "A Trainium lookup makes model compatibility results reproducible",
@@ -1290,7 +1317,19 @@
       "news": "Ai2 released Old Ideas, Novel Problems, with data and code for evaluating whether LLMs can judge research novelty. The study compares human-authored ideas selected using peer-review evidence and a separate setting containing generated ideas. Across six judges, evaluation choices changed verdicts substantially. In one GPT-5.4 comparison, a prompt change reduced accuracy from 93.5% to 40.9%. Ai2 explicitly describes the generated-idea labels as weak assumptions rather than individually verified ground truth. More retrieval or reasoning did not consistently improve the tested judgments.",
       "analysis": "The useful takeaway is to test a judge on the material it will actually assess. A system that looks stable on published human research may behave differently when evaluating generated proposals. Try several reasonable prompt formulations, preserve disagreements and inspect the supporting literature instead of accepting one novelty score. The benchmark helps expose sensitivity; it does not establish a universal ranking of research ideas or prove that every generated idea lacks originality. Keep a human review step for consequential decisions, and distinguish a promising evaluation tool from an automated substitute for scholarly judgment.",
       "source": "https://huggingface.co/blog/allenai/novelty-bench",
-      "sourceLabel": "Ai2: novelty-judge benchmark, prompt sensitivity and label limitations"
+      "sourceLabel": "Ai2: novelty-judge benchmark, prompt sensitivity and label limitations",
+      "example": "Give a reviewer the same two research proposals twice, reversing their order the second time. Keep the wording and rubric fixed. A preference that follows the first position deserves a second look before you rank the ideas.",
+      "image": {
+        "src": "https://arxiv.org/html/2610.02022v1/data-creation-overview.png",
+        "alt": "A flow chart traces novelty judgments from peer reviews through filtering to two evaluation datasets.",
+        "caption": "The authors separate human-written ideas from machine-written comparisons when constructing the evaluation.",
+        "credit": "Noy Sternlicht et al. · Figure 2",
+        "source": "https://arxiv.org/html/2610.02022v1",
+        "width": 1615,
+        "height": 477,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "title": "Gemini Robotics ER 2 reaches public preview on Google Cloud",
@@ -1743,7 +1782,19 @@
       "news": "The LeRobot team announced v0.7.0 with interactive rollouts, streamed datasets and an expanded training stack. A running session can accept new subtasks, answer visual questions or select subtasks toward a goal. Visual questions and autonomous steering require a text-generating policy or an external vision-language planner. Dataset streaming fetches the video ranges training needs without a full download. Remote inference moves policy computation to a GPU server while cameras, motors and recording remain local. The release also adds distributed checkpointing and new model integrations.",
       "analysis": "For a small robotics lab, this could reduce repeated setup between trials and the storage needed before a first run. Start with a recorded or simulated task, preserve the instruction sequence, and compare repeated runs before moving to hardware. Remote computation introduces another dependency into the control path, so measure response delays and inspect the behavior when the connection drops. Streaming shifts some pressure from disk capacity to data delivery. These are engineering checks to plan, not performance results established by this journal. Confirm each integrated model's requirements separately before choosing a deployment configuration.",
       "source": "https://huggingface.co/blog/lerobot/lerobot-release-v070",
-      "sourceLabel": "LeRobot · v0.7.0 release announcement"
+      "sourceLabel": "LeRobot · v0.7.0 release announcement",
+      "example": "Ask a robot in a simulator to move a block to the blue tray, then switch the target to the green tray halfway through. Mark the frame where the instruction changed and the first frame where the movement changed direction.",
+      "image": {
+        "src": "https://raw.githubusercontent.com/huggingface/lerobot/7b8becc3678ce997f3ed942d2f46db538642b266/media/readme/VLA_architecture.jpg",
+        "alt": "LeRobot architecture diagram brings together an image, a text instruction and robot state to produce an action.",
+        "caption": "LeRobot’s project documentation shows how a visual instruction and the robot’s state contribute to a movement. Individual policies can use different architectures.",
+        "credit": "The Hugging Face team · LeRobot",
+        "source": "https://github.com/huggingface/lerobot/blob/7b8becc3678ce997f3ed942d2f46db538642b266/media/readme/VLA_architecture.jpg",
+        "width": 8947,
+        "height": 4565,
+        "license": "Apache 2.0",
+        "licenseUrl": "https://github.com/huggingface/lerobot/blob/7b8becc3678ce997f3ed942d2f46db538642b266/LICENSE"
+      }
     },
     {
       "title": "Cosmos separates generating observations from maintaining physical state",
@@ -1971,7 +2022,8 @@
       "news": "Researchers at Figma and Stanford presented 100 animation tasks. Each starts with a complete static vector graphic and instructions describing the intended motion. Task-specific programs check properties such as the path an element follows and the order in which events occur. Of 32 models evaluated, four exceeded a 50 percent single-attempt pass rate at their highest available reasoning setting. On a separate set of 180 animations, the authors report 93.3 percent agreement between the checks and human judgments.",
       "analysis": "The scissors example shows what a designer gains from a check that can explain its verdict. The blades close, reopen and return to their starting pose, yet the gap at their closest point is too wide. That gives the animator one correction to make while preserving the parts that already work. A product team commissioning motion for an interface could use the same approach for timing, position and synchronization. Human review still matters for qualities the brief leaves open, such as whether a transition feels abrupt or draws attention away from the next control.",
       "source": "https://huggingface.co/blog/figma-ai/motion-graphics-bench",
-      "sourceLabel": "Figma and Stanford researchers · MotionGraphicsBench"
+      "sourceLabel": "Figma and Stanford researchers · MotionGraphicsBench",
+      "example": "A pair of scissors can open by the right angle while the pivot slides across the screen. Track the blade angle and the position of the pivot separately. A single final frame cannot establish whether the hinge stayed fixed throughout."
     }
   ],
   "takeaway": "One practical question runs through the three reports. What would a reviewer inspect after the model finishes? For a calendar edit it is the changed event, for a support request the selected queue, and for an animation the positions of the blades over time. Choosing that observable result up front makes a failed attempt easier to diagnose.",
@@ -2226,7 +2278,8 @@
       "news": "The EvenVLM authors built an Even–Russian resource from dictionaries and phrasebooks, then used it to create training examples. They adapted Qwen3-VL-4B for text tasks and trained it separately on questions about images. Their visual question set drew on 189 images. In the reported visual test, the adapted model answered 13 of 20 questions correctly. The base model and the version trained only on text scored zero on that test.",
       "analysis": "Thirteen correct answers show that adding visual examples changed what the model could do on this exercise. The denominator also tells a reader how much precision to attach to 65%: one answer changes the score by five percentage points. For someone building a learning resource, a more informative follow-up would use unfamiliar pictures, several speakers' descriptions, and questions that require more than naming an object. Keep the original test alongside the new one. That way a gain on familiar vocabulary remains visible even if performance falls when speakers use a different expression.",
       "source": "https://arxiv.org/abs/2611.16500",
-      "sourceLabel": "EvenVLM · Original research paper"
+      "sourceLabel": "EvenVLM · Original research paper",
+      "example": "In a twenty-question test, each answer changes the score by five percentage points. Moving from 13 to 14 correct changes 65% to 70%. Check which question changed and try more images before treating that difference as a dependable gain."
     },
     {
       "date": "2026-11-12",
@@ -2634,7 +2687,8 @@
       "news": "GitHub announced that on December 1, reports containing a username column will gain an adjacent user_id column. This affects detailed, AI and premium-request usage exports, including REST API exports; summarized reports stay unchanged. Later columns shift one position. The identifier covers bot accounts and helps track renamed or deleted accounts, while unattributed usage has an empty value. GitHub recommends selecting columns by header name rather than position. Separately reported deleted accounts may also create small rounding differences in summed totals.",
       "analysis": "For a team tracking AI adoption, the immediate action is to inspect its import logic before the effective date. A spreadsheet formula or parser that assumes a fixed column number can silently read the wrong field after a schema change. Test an example containing an extra column, a renamed account and a missing identifier, then verify the resulting totals and mappings. Preserve the original export alongside transformed data so discrepancies can be investigated. An account identifier helps correlate records, but an empty value should remain explicitly unattributed instead of being guessed. Access to usage reports should also match the sensitivity of the account-level activity they reveal.",
       "source": "https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1/",
-      "sourceLabel": "GitHub · Usage report schema announcement"
+      "sourceLabel": "GitHub · Usage report schema announcement",
+      "example": "Take a sample export with username, product and quantity. Add user_id after username and run both versions through the same importer. A lookup by column name should still put the product and quantity in the correct fields."
     },
     {
       "date": "2026-11-23",
@@ -3304,7 +3358,19 @@
       "news": "Tether AI Research announced TranscribePsy2 on December 10. The larger model covers 25 European languages; the 254M-parameter variant covers eight. The release includes GGUF builds for local devices and GPU deployment options. The authors report accuracy improvements, but their leaderboard comparison uses a December 2 snapshot and submission is still in progress. The current models transcribe complete utterances rather than providing streaming recognition. The announcement describes research and educational use and lists Apache 2.0 licensing for the released artifacts.",
       "analysis": "For a local voice application, first check language coverage and response timing. A model that processes a complete recording may suit uploaded meeting audio while being a poor fit for an interactive conversation. Compare the actual device configuration, including quantization and runtime, instead of transferring GPU throughput claims to a phone. A useful trial should record end-to-end delay, memory use and corrections required on representative recordings. Include difficult names, quiet speakers and realistic background noise. Keeping inference local can reduce one data-transfer dependency, but storage, logs and downstream services still need their own privacy review. Check the artifact's terms before deployment.",
       "source": "https://huggingface.co/blog/qvac/transcribepsy2",
-      "sourceLabel": "Tether AI Research original announcement · December 10"
+      "sourceLabel": "Tether AI Research original announcement · December 10",
+      "example": "A device that takes three seconds to transcribe a ten-second clip has a real-time factor of 0.3. A second device taking six seconds scores 0.6. Compare the words both missed before choosing the faster one.",
+      "image": {
+        "src": "https://arxiv.org/html/2612.01891v1/cpu_rtf.png",
+        "alt": "Six groups of bars compare the real-time factor of speech recognition models on phone CPUs.",
+        "caption": "The team timed 160 utterances on six phones. A shorter bar means less processing time per second of speech.",
+        "credit": "Tianchi Liu et al. · Figure 5",
+        "source": "https://arxiv.org/html/2612.01891v1",
+        "width": 2040,
+        "height": 516,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "date": "2026-12-09",
@@ -3728,7 +3794,19 @@
       "news": "Ai2 published an engineering account of bringing Molmo 3 to vLLM. Ask a vision model to point to an object and it might spell out coordinates one character at a time. Molmo 3 uses specialised components that select regions of the image directly. The team had to carry the selected locations, their mapping and the image dimensions through the serving software. The final step converts those locations to pixels and turns a grid of scores into a mask outlining the object.",
       "analysis": "Consider a photograph of two identical switches, one above the other. Ask for the lower switch, then add a wide border to one side of the photograph and repeat. Overlay both answers on the originals. If the point drifts sideways, check how the software handles resizing and padding before collecting more training images. There is also a practical limit for teams estimating capacity. The port described by Ai2 lacks several common optimisations, including prefix caching and speculative decoding. Measure throughput with the features the port actually supports.",
       "source": "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "sourceLabel": "Ai2 · Pointing and segmentation in the Molmo 3 vLLM plugin"
+      "sourceLabel": "Ai2 · Pointing and segmentation in the Molmo 3 vLLM plugin",
+      "example": "In a 1,200-pixel-wide photo, a landmark sits 900 pixels from the left edge. A preview scaled to 400 pixels should place it at 300. If the preview is also cropped, account for the crop before comparing points.",
+      "image": {
+        "src": "https://arxiv.org/html/2603.28069v1/model_8.png",
+        "alt": "MolmoPoint narrows a street photograph down to the brake light of a particular car in two stages.",
+        "caption": "An earlier MolmoPoint paper illustrates the coarse and fine choices behind pointing. This diagram predates the Molmo 3 serving work.",
+        "credit": "Christopher Clark et al. · Figure 1",
+        "source": "https://arxiv.org/html/2603.28069v1",
+        "width": 2034,
+        "height": 716,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "date": "2026-12-18",
@@ -3788,7 +3866,8 @@
       "news": "Anthropic released Claude Code 2.1.353 at 04:34 local time. When background work starts another turn, the command line’s JSON output now includes earlier answers in a field called earlier_results. This gives scripts a way to recover what Claude said before the background work continued. The same release makes skills from MCP servers generally available.",
       "analysis": "Consider a code review that reports a missing test while a longer build is running. The last reply might simply say the build passed. A script that publishes only that reply can leave a reviewer unaware of the missing test. Run a small example with a delayed build and inspect both answers. Keep the original order in the review record. If a later reply explicitly corrects an earlier one, show the correction beside the finding so the reviewer can see which conclusion still stands.",
       "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-      "sourceLabel": "Anthropic · Claude Code 2.1.353 command-line changes"
+      "sourceLabel": "Anthropic · Claude Code 2.1.353 command-line changes",
+      "example": "A review returns “Check the export totals.” A later background job returns “Build passed.” Feed both messages to the reporting script. The unresolved review note should still be visible alongside the successful build."
     }
   ],
   "takeaway": "A useful upgrade test starts with a record from yesterday. Pick a bill the system checked, a reservation someone declined or a review that took two turns. Replay the case and look for the same evidence in the new version. That gives a team something concrete to investigate even when the upgrade itself reports success.",
@@ -3809,5 +3888,412 @@
       }
     ]
   }
-}
+},
+  {
+    "date": "2026-10-17",
+    "slug": "2026-10-17-ai-briefing",
+    "title": "What happens when an AI task picks up where it left off?",
+    "summary": "LangGraph fixes repeated work on resume, Claude Code makes idle compaction optional and OpenAI’s Python client adds a way to replay the same audio.",
+    "scope": "17 October 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub.",
+    "intro": "A travel assistant puts a proposed booking on hold while a customer checks the dates. An hour later the customer says yes. What should the assistant remember, and which steps can it safely repeat? Three releases from October 17 give developers ways to examine different parts of that handoff. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-10-17 · 06:11 SGT",
+        "title": "LangGraph fixes a second trip through finished work",
+        "news": "LangGraph 1.2.16 addresses several problems with resuming a workflow. A nested graph could run finished tasks again. A command supplied on resume could apply its update twice. The maintainers also changed how a bad resume value affects concurrent work, allowing other tasks to finish. These fixes concern what the workflow engine does with saved state when it receives the next input.",
+        "analysis": "A final screen can hide duplicate activity. Two writes of the same status might look like one, while two emails would be hard to miss. Keep a record at the point where an action leaves the workflow. Any outside service that accepts a request before the workflow saves its progress still needs a way to recognise a repeat.",
+        "example": "Pause a mock booking after the quote is ready. Resume it with a corrected date and count the calls. Expect one original quote and one deliberate revision. Investigate a third call even if the displayed price looks right.",
+        "source": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.16",
+        "sourceLabel": "LangGraph · 1.2.16 release notes"
+      },
+      {
+        "date": "2026-10-17 · 04:53 SGT",
+        "title": "Claude Code puts idle compaction in the settings",
+        "news": "Claude Code 2.1.302 adds an Idle compaction setting to its configuration screen. Users can disable the process that condenses a conversation during a period of inactivity and switch it back on later. The notices shown after it happens also explain how to change the setting. The release separately fixes a prompt length error that could occur when stopping a turn during compaction.",
+        "analysis": "The tradeoff is easiest to see in a long conversation with one important exception. Keeping more history takes up room that the next step could use. Condensing it risks losing a qualification buried early in the exchange. A short checklist in the project can make that constraint available again whenever the work resumes.",
+        "example": "Give a coding assistant a sample fare table with an exception for children under five. After a break, ask it to add a family discount. Check the original exception against a test case with a four-year-old passenger.",
+        "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.302",
+        "sourceLabel": "Claude Code · v2.1.302 release notes"
+      },
+      {
+        "date": "2026-10-17 · 04:17 SGT",
+        "title": "A voice test can start from a saved recording",
+        "news": "Version 3.32.0 of the OpenAI Python client adds audio fixture playback for Live sessions. A fixture is a prepared sample that a test can reuse. The release also includes support for Decisions in Live sessions and additional information about response errors. These are changes to the client interface. The notes give no new speech recognition accuracy figures.",
+        "analysis": "Repeating a sentence into a microphone changes the pace, background noise and pauses with every attempt. Replaying one file fixes those variables. It still leaves variation in the model response and excludes problems introduced by the microphone itself. Keep a live check alongside the recorded one.",
+        "example": "Record a fictional customer saying “Tuesday, sorry, Thursday.” Replay it several times and inspect the date sent to the booking tool. Log the transcript separately so a correct transcription followed by the wrong date is easy to spot.",
+        "source": "https://github.com/openai/openai-python/releases/tag/v3.32.0",
+        "sourceLabel": "OpenAI Python · v3.32.0 release notes"
+      }
+    ],
+    "takeaway": "When a resumed task goes wrong, keep three records together. Save the input, the context the model could see and a list of actions that had already finished. That makes it possible to distinguish a misunderstood instruction from repeated work. A transcript alone can look perfectly reasonable in both cases. A second useful check is to cancel the booking during that pause and confirm the old approval can no longer be applied.",
+    "visual": {
+      "focus": "What should survive a pause?",
+      "branches": [
+        {
+          "label": "LangGraph",
+          "detail": "Count completed steps before and after a restart."
+        },
+        {
+          "label": "Claude Code",
+          "detail": "Check which constraints stay in context after a break."
+        },
+        {
+          "label": "OpenAI Python",
+          "detail": "Replay one recording to isolate a change in behaviour."
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-10-23",
+    "slug": "2026-10-23-ai-briefing",
+    "title": "How a photo becomes a tool call",
+    "summary": "Ollama adds a compact vision model, Google expands what a function can send back and LangChain changes how a tool request arrives on screen.",
+    "scope": "23 October 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub.",
+    "intro": "Imagine showing an assistant a photograph of a broken hinge and asking which replacement fits. The app has to see the part, look it up and compare the result with the picture. Each step crosses a different software interface. On October 23, three releases changed those interfaces. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-10-23 · 23:03 SGT",
+        "title": "A smaller Nemotron model comes to Ollama",
+        "news": "Ollama 0.40.10 brings NVIDIA’s Nemotron 3.5 Bolt E4B to its local runner. The release describes a Gemma 4 based model that accepts images, handles conversation and can call tools. It lists a context window of 128,000 tokens and includes a DFlash draft model for speculative decoding. That technique proposes several candidate tokens for the main model to check.",
+        "analysis": "For a catalogue assistant, the interesting question is how small a marking can be before the model starts guessing. Context length measures how much input can fit in a request. It says little about the smallest legible character, or how much memory a particular computer needs with a large image and a long conversation.",
+        "example": "Photograph two boxes whose product codes differ by one character. Test a full photograph, a close-up and a copy with the last character covered. On the third image, asking for a clearer view is a useful outcome.",
+        "source": "https://github.com/ollama/ollama/releases/tag/v0.40.10",
+        "sourceLabel": "Ollama · v0.40.10 release notes"
+      },
+      {
+        "date": "2026-10-23 · 01:47 SGT",
+        "title": "LangChain changes the shape of streamed arguments",
+        "news": "The Python langchain-core 1.7.0 release changes the raw events used to stream arguments for tool calls. A consumer now receives a tool-call-delta carrying the newest piece of the arguments. Earlier block-delta events could contain the accumulated arguments up to that point. The maintainers say the completed output and the convenience method for retrieving tool calls remain unchanged.",
+        "analysis": "An interface that replaces the text on every update can now show only the last few characters. An interface that appends everything can duplicate text when reading an older stream. Check which event the app consumes before changing the code. Keep each call’s fragments together when two lookups run at once.",
+        "example": "Split a sample part number into “HX-”, “10” and “7”. The preview should grow to HX-107. The catalogue should receive a single completed lookup after the arguments have passed validation.",
+        "source": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.7.0",
+        "sourceLabel": "LangChain · langchain-core==1.7.0 release notes"
+      },
+      {
+        "date": "2026-10-23 · 07:56 SGT",
+        "title": "A function result can carry more than a text description",
+        "news": "Google’s Python Gen AI SDK 2.33.0 adds audio, document and video content types to the parts that can make up a function result. The release also adds labels for live connections and a storage setting specific to the Gemini Developer API. The changes describe what the library can express. Individual models and services can still differ in the inputs they accept.",
+        "analysis": "A parts search can return the relevant instruction sheet to the model. That gives it access to the drawing that distinguishes two otherwise similar products. The app still has to select the right page, keep the document within the service limits and identify which edition the user should trust.",
+        "example": "Try a manual with nearly identical left and right hinges. Ask for the page number and the dimension that settles the choice. Check the cited drawing before adding anything to a cart.",
+        "source": "https://github.com/googleapis/python-genai/releases/tag/v2.33.0",
+        "sourceLabel": "Google Gen AI · v2.33.0 release notes"
+      }
+    ],
+    "takeaway": "Follow one identifier from the original picture through the completed tool arguments and back to the evidence that informed the answer. A correct sentence at the end tells you very little about where an incorrect part number entered the process. A small example with two similar products makes the difference visible. For a second pass, deliberately swap the two instruction sheets. A careful assistant should flag the disagreement between the code on the box and the drawing in the manual. That is a harder test than finding a match in a clean catalogue.",
+    "visual": {
+      "focus": "Where could a part number get lost?",
+      "branches": [
+        {
+          "label": "Ollama",
+          "detail": "Check whether a local model can read the decisive detail."
+        },
+        {
+          "label": "LangChain",
+          "detail": "Assemble streamed arguments before committing a lookup."
+        },
+        {
+          "label": "Google Gen AI",
+          "detail": "Return the catalogue evidence with the function result."
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-10-24",
+    "slug": "2026-10-24-ai-briefing",
+    "title": "When should a voice assistant say the job is done?",
+    "summary": "Ollama streams speech on the Mac, Pydantic AI reports a missing file and Claude Code extends its monitoring tools to more deployments.",
+    "scope": "24 October 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub.",
+    "intro": "A voice assistant starts speaking before the last word is ready. Meanwhile, a file is still travelling between services and a job is running elsewhere. If the assistant announces success too early, the listener may leave before the correction arrives. October 24 brought three useful changes for teams deciding what to say while work continues. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-10-24 · 08:30 SGT",
+        "title": "Ollama brings streaming speech to macOS",
+        "news": "Ollama 0.40.11 added speech generation on macOS. Its command line can play supplied text or speak the response from a chat model while audio is being generated. Applications can also receive a stream from the OpenAI-compatible speech endpoint. The release describes two ways to hear the output, making it possible to compare the command line with an application using the same local service.",
+        "analysis": "Time to first sound is only part of a voice experience. A fast greeting followed by a long pause can leave someone wondering whether the connection failed. Measure when the first useful word is audible as well as when the entire answer finishes. Those values can move in opposite directions.",
+        "example": "Give a prototype a short sentence that ends with a reference number. Record the delay before playback starts, then the delay before the last digit is audible. Repeat with a longer introduction and compare when the listener could actually write down the number.",
+        "source": "https://github.com/ollama/ollama/releases/tag/v0.40.11",
+        "sourceLabel": "Ollama · v0.40.11 release notes"
+      },
+      {
+        "date": "2026-10-24 · 11:13 SGT",
+        "title": "An unsupported file return gets an explicit error",
+        "news": "Pydantic AI 2.61.0 changes what happens when a tool returns a file to CohereModel. The integration previously dropped the file. The new version raises a NotImplementedError. The release classifies this as a compatibility change. An application that used to continue with the remaining text can now stop at that point unless it handles the error.",
+        "analysis": "Consider an assistant reading a note that says the signed form is attached. The note alone cannot establish whether anyone signed it. Handling the error gives the application a chance to ask for a supported input or send the case for review. It does not give this integration a new ability to read attachments.",
+        "example": "Return a harmless sample document with a unique reference printed only inside it. The assistant should either supply that reference from a supported path or explain that the file could not be inspected. A generic confirmation fails the check.",
+        "source": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.61.0",
+        "sourceLabel": "Pydantic AI · v2.61.0 release notes"
+      },
+      {
+        "date": "2026-10-24 · 07:39 SGT",
+        "title": "Claude Code extends background monitoring",
+        "news": "Claude Code 2.1.310 makes the Monitor tool and plugin monitors available on Bedrock, Vertex and Foundry. The release also covers sessions with telemetry or nonessential traffic disabled. Long sleeps in the foreground are now blocked in these environments. That matters for workflows that previously waited a fixed amount of time before checking an external job.",
+        "analysis": "A timer can tell a client when to check again. It cannot establish that the work finished. For a report that takes several minutes to prepare, separate the signal that processing has ended from the check that the expected output exists and belongs to this request.",
+        "example": "Queue two mock exports. Let the smaller one finish first, then fail the larger one. Match each message to its job identifier and confirm that only the completed export gets a download link.",
+        "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.310",
+        "sourceLabel": "Claude Code · v2.1.310 release notes"
+      }
+    ],
+    "takeaway": "Write the spoken confirmation last. Decide which event proves the file arrived and which one proves that processing finished. Only then decide how to phrase the reply. This also gives designers something concrete to put in the silence between a request and its result, especially when a person cannot see a progress bar. When the listener returns later, the same status should be visible in the written record. That gives them a way to check what they heard.",
+    "visual": {
+      "focus": "Which event justifies the next sentence?",
+      "branches": [
+        {
+          "label": "Ollama",
+          "detail": "Separate the first audible word from the final result."
+        },
+        {
+          "label": "Pydantic AI",
+          "detail": "Make a missing attachment visible to the application."
+        },
+        {
+          "label": "Claude Code",
+          "detail": "Watch a long task for a result that can be verified."
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-11-07",
+    "slug": "2026-11-07-ai-briefing",
+    "title": "How many times did the agent really try?",
+    "summary": "Claude Code can follow a background task, LangChain for JavaScript broadens its retry matching and Google adds repeated evaluations to its agent toolkit.",
+    "scope": "7 November 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub.",
+    "intro": "A dashboard says a request succeeded on the first try. The service logs show three requests and a background job. Both accounts can be accurate if the dashboard counts conversations and the service counts attempts. Three releases published on November 7 in Singapore help explain how that gap can arise. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-11-07 · 01:04 SGT",
+        "title": "The terminal can keep track of an MCP task",
+        "news": "Claude Code 2.1.319 adds support for tasks in the terminal through the Model Context Protocol, or MCP. When a server runs a tool invocation as a task, Claude Code puts it in the background straight away. It passes the result back to Claude when the task finishes. The behaviour depends on the server returning a task in the first place.",
+        "analysis": "For an export or a long document conversion, that leaves the conversation free for another question. It also creates two moments worth recording. The server can accept the work long before it produces a result. A second request during that gap may create an extra job if the application has no record of the first.",
+        "example": "Start a sample conversion, then ask for its status while it is still pending. Count submissions and status checks separately. A second conversion in the queue is worth investigating even if the final file looks fine.",
+        "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319",
+        "sourceLabel": "Claude Code · v2.1.319 release notes"
+      },
+      {
+        "date": "2026-11-07 · 12:25 SGT",
+        "title": "A retry rule can now match a subclass",
+        "news": "In LangChain for JavaScript 1.6.3, the model retry middleware checks whether an error inherits from one of the classes in a configured list. Earlier versions of that list checked for an exact constructor match. A rule for a broad API error could miss a more specific rate limit error. The new behaviour matches how the toolkit handles retries for tools.",
+        "analysis": "An existing rule may now catch more failures without any change to its configuration. That can improve recovery from a brief interruption, but the extra attempts take time. If a gateway also retries requests, measure both layers before deciding how many attempts the user should wait through.",
+        "example": "Have a mock provider return a rate limit error twice and a valid response on the third call. Track elapsed time alongside the three calls. Run a separate case with a permanent input error and check that the retry budget makes sense there too.",
+        "source": "https://github.com/langchain-ai/langchainjs/releases/tag/langchain%401.6.3",
+        "sourceLabel": "LangChain JS · langchain@1.6.3 release notes"
+      },
+      {
+        "date": "2026-11-07 · 08:58 SGT",
+        "title": "Google’s agent kit adds repeated evaluations",
+        "news": "Google published the Python Agent Development Kit 2.14.0 release on GitHub on November 7 Singapore time. Its changelog heading is dated November 4. The update adds evaluation over multiple runs and support for comparing the meaning of tool arguments. The release also moves several evaluation and execution components out of experimental status.",
+        "analysis": "Repeated runs expose intermittent choices that disappear behind a single passing example. Meaning matters when a model paraphrases a request, while some fields need an exact match. A natural language description can vary quite a bit without changing a reservation. A different seat number changes what the customer gets.",
+        "example": "Run a seat change request five times. Accept “window seat” and “by the window” as equivalent descriptions. Check the flight identifier and the seat number exactly, and keep the individual traces for any disagreement.",
+        "source": "https://github.com/google/adk-python/releases/tag/v2.14.0",
+        "sourceLabel": "Google ADK · v2.14.0 release notes",
+        "image": {
+          "src": "https://raw.githubusercontent.com/google/adk-python/0a39bd4e642f0cb7ba9eca7706fb624653e002a5/assets/adk-web-dev-ui-function-call.png",
+          "alt": "Google ADK developer interface showing the stages of a workflow and the events from a single run.",
+          "caption": "A sample run in the ADK project documentation. The event list helps identify where two attempts take different paths.",
+          "credit": "Google · Agent Development Kit for Python",
+          "source": "https://github.com/google/adk-python/blob/0a39bd4e642f0cb7ba9eca7706fb624653e002a5/assets/adk-web-dev-ui-function-call.png",
+          "width": 1024,
+          "height": 600,
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/google/adk-python/blob/0a39bd4e642f0cb7ba9eca7706fb624653e002a5/LICENSE"
+        }
+      }
+    ],
+    "takeaway": "Name the thing being counted beside every success rate. A user request can contain several model attempts. A tool can keep working after the terminal becomes available. An evaluation can repeat the same case many times. A short trace that connects those records can explain a surprising change in latency or cost far better than a single percentage. Start with the slowest successful request and work backwards through the trace. It often raises a different question from the first failure in a log.",
+    "visual": {
+      "focus": "What counts as one attempt?",
+      "branches": [
+        {
+          "label": "Claude Code",
+          "detail": "Follow a task past the initial acknowledgement."
+        },
+        {
+          "label": "LangChain JS",
+          "detail": "Count retries triggered by a more specific error."
+        },
+        {
+          "label": "Google ADK",
+          "detail": "Repeat each evaluation and inspect where the runs differ."
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "slug": "2026-11-26-ai-briefing",
+    "title": "Three budgets for an AI app that has to fit on a laptop",
+    "summary": "The llama.cpp release adds size targets for model files, LangChain keeps message identifiers consistent and OpenAI’s Python client adds spend alert fields.",
+    "scope": "26 November 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub.",
+    "intro": "A small download, a short conversation and a low monthly bill all sound like signs of an efficient assistant. They measure different things. A local model can fit on disk yet exhaust memory. A single reply can produce many events. A bill can arrive after the budget is gone. Three November 26 releases give developers a place to start measuring each one. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-11-26 · 17:16 SGT",
+        "title": "A model conversion can start with a size target",
+        "news": "The llama.cpp 1.1.0 release adds a way to select the precision of individual tensors against a target size or an average number of bits per weight. It also provides a state file so that selection can resume. The same release brings additional model families, including Inkling 2, and updates the chat interface with voice messages and traces of agent activity.",
+        "analysis": "Choosing how to compress a model involves a tradeoff. Different parts of the model can be more or less sensitive to a reduction in precision. A file that fits the download budget still needs working space while it generates text, particularly when the prompt includes a long document.",
+        "example": "Set a hypothetical four-gigabyte download allowance. For each candidate that fits, record peak memory with a one-page memo and then with a full manual. Ask the same question about a footnote in both versions and check the answer against the original.",
+        "source": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
+        "sourceLabel": "llama.cpp · v1.1.0 release notes"
+      },
+      {
+        "date": "2026-11-26 · 05:52 SGT",
+        "title": "Later pieces of a reply keep the provider’s message ID",
+        "news": "LangChain Core 1.8.5 for Python includes a fix to reuse the provider’s message identifier on subsequent chunks of a streamed response. A stream delivers a reply in pieces so an application can display text while it is being generated. The release also clarifies which streaming event interfaces the project supports.",
+        "analysis": "Stable identifiers help a dashboard attach late events to the right reply. Counting each event as a separate answer would make a long response look like many short conversations. A provider message identifier also serves a different purpose from an application request identifier. One request can trigger several calls.",
+        "example": "Interleave three fragments from reply A with two from reply B. Group the events by message identifier and check for two complete answers. Keep the original five timestamps in a separate view for investigating pauses during generation.",
+        "source": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.5",
+        "sourceLabel": "LangChain · langchain-core==1.8.5 release notes"
+      },
+      {
+        "date": "2026-11-26 · 15:09 SGT",
+        "title": "Spend alerts appear in the Python client",
+        "news": "OpenAI’s Python SDK 3.60.0 adds API fields for spend alerts and response compaction, along with support for updating session vaults. The release notes describe the client changes without specifying a delivery deadline for alerts. They also do not say that configuring an alert automatically stops further requests.",
+        "analysis": "For a laptop assistant that sometimes sends a difficult question to a hosted model, the cost depends on how often that handoff happens. Track which requests went to the provider and how their usage was recorded. An alert is useful only if someone knows what to do when it arrives.",
+        "example": "In a test ledger, mark a warning at eight dollars against a ten-dollar allowance. Add three one-dollar jobs at the same moment the ledger reaches eight. Decide which should start and which should wait before relying on a delayed notification.",
+        "source": "https://github.com/openai/openai-python/releases/tag/v3.60.0",
+        "sourceLabel": "OpenAI Python · v3.60.0 release notes"
+      }
+    ],
+    "takeaway": "Put a unit and a boundary beside each measurement. Record model size on disk, peak memory for a named workload, unique replies and provider charges over a defined period. Once those numbers are separate, a team can see whether a smaller model actually reduced cost or merely moved work from the cloud to the laptop. Repeat the comparison with the network unavailable. It is an easy way to find out which apparently local features still depend on the hosted service.",
+    "visual": {
+      "focus": "What does the number on the dashboard measure?",
+      "branches": [
+        {
+          "label": "llama.cpp",
+          "detail": "Choose a file size, then measure memory under load."
+        },
+        {
+          "label": "LangChain",
+          "detail": "Connect fragments of one reply to its provider identifier."
+        },
+        {
+          "label": "OpenAI Python",
+          "detail": "Check how quickly a spending signal reaches the operator."
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-11-27",
+    "slug": "2026-11-27-ai-briefing",
+    "title": "Can a voice assistant change its tools halfway through a call?",
+    "summary": "Pydantic AI adds live tool updates, LiteLLM repairs settings that could disappear on the way to a model and Ollama tunes short conversations.",
+    "scope": "27 November 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub.",
+    "intro": "A caller asks when a shop opens. A minute later they want to change a collection time. The assistant now needs a tool that could alter a booking. Can the same conversation continue? Three releases on November 27 cover the tools a model can see, the instructions a gateway passes on and the delay before an answer starts. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-11-27 · 07:49 SGT",
+        "title": "A running session can learn about a new tool",
+        "news": "Pydantic AI 2.76.0 can reveal additional tools during a real-time session when the underlying model accepts updates. The release adds an UpdateTools input and a capability flag on the model profile. The default profile has that flag turned off. Integrations that explicitly handle every possible kind of real-time input may also need to account for the new case.",
+        "analysis": "An application can wait until a caller has chosen a booking before presenting the option to change it. The scheduling service must still check who can make that change. Tool visibility helps guide the conversation. It cannot establish that the caller owns the booking or that the requested time is free.",
+        "example": "Use two fictional reservations. Start with opening hours alone, then reveal a rescheduling tool after the caller selects one reservation. Check that the other reservation stays protected. Repeat with a model that lacks live updates and verify that the app explains the next step.",
+        "source": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0",
+        "sourceLabel": "Pydantic AI · v2.76.0 release notes"
+      },
+      {
+        "date": "2026-11-27 · 03:05 SGT",
+        "title": "A gateway fix restores options on the messages endpoint",
+        "news": "LiteLLM 1.108.19 fixes an OpenAI integration issue affecting requests sent through the messages endpoint. The maintainers report that the option to disable parallel tool use, the speed setting and web search filters previously had no effect on that route. The same patch addresses an Azure audio transcription issue involving the deployment’s API version.",
+        "analysis": "An application may ask the assistant to finish looking up a booking before offering another action. The provider sees a translated request when a gateway sits between it and the application. Checking the original settings alone misses a change introduced during translation. Critical ordering rules also belong in the booking service.",
+        "example": "Point a test client at a recording stub with two harmless tools. Send one request allowing parallel use and another disabling it. Compare the forwarded settings before comparing the responses. A model might choose one tool in both runs even when the options differ.",
+        "source": "https://github.com/BerriAI/litellm/releases/tag/v1.108.19",
+        "sourceLabel": "LiteLLM · v1.108.19 release notes"
+      },
+      {
+        "date": "2026-11-27 · 01:52 SGT",
+        "title": "Ollama revisits short histories in Inkling 2",
+        "news": "Ollama 0.40.19 includes changes to short conversation histories, draft proposals and saved conversation state for Inkling 2. The update also compacts history buffers in the MLX runner. The release identifies the areas the maintainers worked on without giving a universal speed improvement for a complete voice application.",
+        "analysis": "The opening question in a call may be much shorter than the later request to change a booking. An average taken across both can obscure where the delay occurs. Speech recognition, catalogue queries and audio playback add their own waiting time outside the model.",
+        "example": "Use one short opening question and replay it after ten turns. Keep the device and model fixed. Compare time to first text with time to first audible word, then repeat with a warm model to separate initial loading from the cost of a longer history.",
+        "source": "https://github.com/ollama/ollama/releases/tag/v0.40.19",
+        "sourceLabel": "Ollama · v0.40.19 release notes"
+      }
+    ],
+    "takeaway": "Keep a short timeline for a test call. Mark the moment a new tool becomes available, the options that actually reach the provider and the delay the caller experiences. Those observations tell different stories. A faster answer offers little comfort if it came from a tool the caller should never have been able to use. For a fair comparison across versions, use the same caller script and the same test inventory. Otherwise an easier question can look like a software improvement.",
+    "visual": {
+      "focus": "What changes between the first question and the second?",
+      "branches": [
+        {
+          "label": "Pydantic AI",
+          "detail": "Check which tools the live session can see at each turn."
+        },
+        {
+          "label": "LiteLLM",
+          "detail": "Verify that a request setting survives translation."
+        },
+        {
+          "label": "Ollama",
+          "detail": "Time short exchanges separately from long conversations."
+        }
+      ]
+    }
+  },
+  {
+    "date": "2026-11-28",
+    "slug": "2026-11-28-ai-briefing",
+    "title": "The five zeros in an engineering benchmark",
+    "summary": "Hugging Face traces five failed attempts to an image limit. Pydantic AI and LiteLLM tackle two other questions about what remains after a run ends.",
+    "scope": "28 November 2026 · Singapore (UTC+8). Backfilled on 2026-12-20. Times refer to publication on GitHub or the Hugging Face blog.",
+    "intro": "An agent scored zero on an engineering problem. Did it misunderstand the drawing, lose its working history or simply run out of room to send the next image? On November 28, a detailed benchmark report and two software releases offered useful ways to separate the outcome of a run from its cause. This AI-assisted news digest uses the full Singapore calendar day. The examples are illustrative.",
+    "items": [
+      {
+        "date": "2026-11-28 · publication date",
+        "title": "Five floor-plan attempts hit an image limit",
+        "news": "Hugging Face described running six open models on the 29 development tasks in Google’s Physical-Engineering’s Last Exam. The team used hosted environments and retained traces of the work. In five Inkling attempts using the Codex harness, images in the running history exceeded a 30 MB request limit at the router. All five involved floor plans. The researchers kept those outcomes as zeros in the grades.",
+        "analysis": "The zeros answer a practical question about completing the task with that setup. They say less about whether the model could reason through a drawing it never finished processing. The authors also report variation across attempts and providers. A comparison aimed at model reasoning should disclose those conditions alongside the grades.",
+        "example": "Imagine two runs ending with a zero. One returns a plan with the door on the wrong wall. The other stops before submitting a plan. Count both in the completion rate and give each a separate failure category in the review.",
+        "source": "https://huggingface.co/blog/agent-evals-on-the-hub",
+        "sourceLabel": "Hugging Face · Evaluating agents entirely on the Hub"
+      },
+      {
+        "date": "2026-11-28 · 07:32 SGT",
+        "title": "Conversation history gets three database options",
+        "news": "Pydantic AI 2.77.0 adds SQLite, Postgres and MongoDB backends for ConversationStore. The release also renames the store used by the Pax session browser. That distinction matters for a migration because the old session-browser class name resembles the new conversation storage interface. The earlier imports still work in this version with a deprecation warning.",
+        "analysis": "A persistent record can support a review after an agent stops unexpectedly. Restoring the message history is only part of reconstructing a session. A drawing might live in another storage system, and a running program may have made changes that never appeared in the chat. Check those dependencies separately.",
+        "example": "Save a fictional room layout, its revision number and the discussion about moving a door. Reopen the conversation in a fresh process. Confirm that the drawing referenced in the last message is the same revision the reviewer can actually open.",
+        "source": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
+        "sourceLabel": "Pydantic AI · v2.77.0 release notes",
+        "image": {
+          "src": "https://raw.githubusercontent.com/pydantic/pydantic-ai/3bd97c5e348ad736b4c2f971d480d06aec0a8b63/docs/img/chat-app-example.png",
+          "alt": "Pydantic AI chat example with a follow-up question that depends on a breed named in the previous message.",
+          "caption": "In this sample conversation from the project, the second question depends on the first answer. It illustrates what a history test can check, without identifying which database stored the chat.",
+          "credit": "Pydantic Services Inc. · Pydantic AI",
+          "source": "https://github.com/pydantic/pydantic-ai/blob/3bd97c5e348ad736b4c2f971d480d06aec0a8b63/docs/img/chat-app-example.png",
+          "width": 2880,
+          "height": 1416,
+          "license": "MIT",
+          "licenseUrl": "https://github.com/pydantic/pydantic-ai/blob/3bd97c5e348ad736b4c2f971d480d06aec0a8b63/LICENSE"
+        }
+      },
+      {
+        "date": "2026-11-28 · 05:37 SGT",
+        "title": "A cancelled response can still carry a charge",
+        "news": "LiteLLM 1.108.20 fixes accounting for cancelled response streams on the OpenAI and Azure routes. According to the release notes, the gateway could previously record zero or an estimate in place of the provider’s reported usage. The change concerns accounting for work already performed when a stream ends early.",
+        "analysis": "An evaluation that counts only completed responses can make an unreliable setup look inexpensive. The denominator matters as much as the total. Track spending over all attempts and divide by completed tasks when estimating the cost of delivering a usable result. Keep missing usage records visible until they can be reconciled.",
+        "example": "Suppose three attempts cost 20 cents each and the first two stop early. One finished result cost 60 cents across the three attempts. A report that includes only the final response would show one third of that amount.",
+        "source": "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
+        "sourceLabel": "LiteLLM · v1.108.20 release notes"
+      }
+    ],
+    "takeaway": "Keep the score, the reason a run stopped and the usage record together. They answer different questions. A failed task may still have consumed compute. A saved conversation may lack the file needed to continue. An honest system evaluation can count the failure while still explaining which component a team should fix first. For the next run, change just one condition and keep the original trace. A successful retry is much more informative when the difference between the two runs is visible.",
+    "visual": {
+      "focus": "What evidence survives an interrupted run?",
+      "branches": [
+        {
+          "label": "Hugging Face",
+          "detail": "Separate a model mistake from an interrupted attempt."
+        },
+        {
+          "label": "Pydantic AI",
+          "detail": "Reopen the conversation and check what it remembers."
+        },
+        {
+          "label": "LiteLLM",
+          "detail": "Compare the cost of a cancelled response with provider usage."
+        }
+      ]
+    }
+  }
 ]

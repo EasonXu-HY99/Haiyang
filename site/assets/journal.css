@@ -655,3 +655,52 @@
     margin-bottom: 30px;
   }
 }
+
+/* Figures can open at the publisher’s resolution for small chart labels. */
+.figure-detail {
+  display: block;
+  cursor: zoom-in;
+}
+.figure-detail img {
+  background: white;
+  border-radius: 6px;
+}
+.news-image .figure-detail {
+  text-decoration: none;
+}
+.figure-detail span {
+  display: block;
+  font-size: 15px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.figure-detail:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.story-example {
+  margin-block: 24px;
+  border-block: 1px solid var(--line);
+}
+.story-example summary {
+  display: flex;
+  width: 100%;
+  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  color: #addcff;
+  padding-block: 16px;
+  font-weight: 650;
+}
+.story-example summary::-webkit-details-marker { display: none; }
+.story-example summary::after {
+  content: "+";
+  font: 23px var(--mono);
+}
+.story-example[open] summary::after { content: "−"; }
+.story-example summary:hover { color: white; }
+.story-example p {
+  font-size: .96em;
+  margin-bottom: 20px;
+}
