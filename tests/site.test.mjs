@@ -56,9 +56,21 @@ test('journal articles are discoverable and local article links resolve', async(
     assert.match(article,/AI-assisted/);
     assert.ok(article.includes(post.date));
     for(const [,link] of article.matchAll(/(?:href|src)="([^"]+)"/g)){
-      if(link.startsWith('#')||link.startsWith('https:'))continue;
-      await access(path.join(root,'dist',link));
+      if(link.startsWith('https:'))continue;
+      const [file,anchor]=link.split('#');
+      if(file) await access(path.join(root,'dist',file));
+      if(anchor) {
+        const target=file==='/'?html:article;
+        assert.ok(target.includes('id="'+anchor+'"'),'Missing navigation target '+link);
+      }
     }
   }
   assert.ok(html.includes(`/articles/${posts.sort((a,b)=>b.date.localeCompare(a.date))[0].slug}.html`));
+});
+
+test('site search contains exactly one result for each briefing',async()=>{
+  const index=JSON.parse(await readFile(path.join(root,'dist/briefings.json'),'utf8'));
+  const posts=JSON.parse(await readFile(path.join(root,'site/journal.json'),'utf8')).sort((a,b)=>b.date.localeCompare(a.date));
+  assert.deepEqual(index.map(({url,date,title})=>[url,date,title]),posts.map(p=>['/articles/'+p.slug+'.html',p.date,p.title]));
+  for(const [i,result] of index.entries())for(const story of posts[i].items)assert.ok(result.keywords.includes(story.title));
 });

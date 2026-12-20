@@ -1,3 +1,4 @@
+import { header, footer, head, icon } from './chrome.mjs';
 import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -21,9 +22,9 @@ const demos = ['osteria', 'studio', 'ledger'];
 await cp(path.join(root, 'site/work'), path.join(out, 'work'), { recursive: true });
 const journal = await buildJournal(root, out);
 const replacements = {
-  latestArticle: journal.latest,
+  head, header:header(), footer, announcement: journal.announcement, latestArticle: journal.latest,
   experience: content.experience.map(job => `<article class="job">
-    <div class="job-date"><span>${escape(job.period)}</span>${job.current ? '<span class="current-badge">CURRENT ROLE</span>' : ''}</div>
+    <div class="job-date"><span>${escape(job.period)}</span>${job.current ? '<span class="current-badge">Current role</span>' : ''}</div>
     <div><div class="job-heading"><h3>${escape(job.company)}</h3></div><p class="job-role">${escape(job.role)}</p><p class="job-focus">${escape(job.focus)}</p>
     ${job.current ? bullets(job.bullets) : `<details><summary>Responsibilities</summary>${bullets(job.bullets)}</details>`}${tags(job.tags)}</div></article>`).join('\n'),
   toolkit: content.toolkit.map(group => `<div class="tool-group"><h4>${escape(group.title)}</h4>${bullets(group.items)}</div>`).join('\n'),
@@ -34,6 +35,7 @@ const replacements = {
 };
 let html = await readFile(path.join(root, 'site/index.html'), 'utf8');
 html = html.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  if (key.startsWith('icon_')) return icon(key.slice(5));
   if (!(key in replacements)) throw new Error(`Missing template value: ${key}`);
   return replacements[key];
 });
@@ -49,5 +51,5 @@ for (const [file, anchor] of [['projects.html','experience'],['contact.html','co
 }
 await writeFile(path.join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://haiyangxu.netlify.app/sitemap.xml\n');
 await writeFile(path.join(out, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['https://haiyangxu.netlify.app/','https://haiyangxu.netlify.app/ai.html',...demos.map(name => 'https://haiyangxu.netlify.app/work/' + name + '.html'),...journal.urls].map(url=>'<url><loc>'+escape(url)+'</loc></url>').join('')+'</urlset>');
-await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Haiyang Xu</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><main class="wrap section"><p class="eyebrow">404 / PAGE NOT FOUND</p><h1>This page has moved.</h1><p>Find my experience and technical notes on the homepage.</p><a class="button primary" href="/">Back to Haiyang’s résumé ↗</a></main></body></html>');
+await writeFile(path.join(out, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Haiyang Xu</title><link rel="stylesheet" href="/assets/portfolio.css"></head><body><main class="wrap section"><p class="eyebrow">404 / Page not found</p><h1>This page has moved.</h1><p>Find my experience, selected work and AI Journal on the homepage.</p><a class="button primary" href="/">Back to the portfolio ↗</a></main></body></html>');
 console.log(`Built résumé website and AI / ML journal in ${out}`);

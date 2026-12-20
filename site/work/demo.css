@@ -434,11 +434,7 @@ form button {
   height: 180px;
   gap: 2%;
   margin: 20px 0 28px;
-  background: repeating-linear-gradient(
-    to top,
-    #e6eaf2 0 1px,
-    transparent 1px 25%
-  );
+  background: repeating-linear-gradient(to top, #e6eaf2 0 1px, transparent 1px 25%);
 }
 #graph div {
   flex: 1;
@@ -549,4 +545,59 @@ progress {
     font-size: 12px;
   }
 }
-#share { display: block; margin-bottom: 20px; }
+#share {
+  display: block;
+  margin-bottom: 20px;
+}
+
+body > aside {
+  font:
+    500 14px/1.4 DM,
+    Arial,
+    sans-serif;
+  background: #05090e;
+  padding: 10px 5vw;
+  min-height: 56px;
+  color: #f3f7ff;
+}
+body > aside a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding-block: 6px;
+  transition: color 0.2s;
+}
+body > aside a:hover {
+  color: #82c7ff;
+}
+body > aside .switch-demo {
+  color: #a7d7ff;
+  gap: 4px;
+}
+@media (max-width: 480px) {
+  body > aside {
+    font-size: 13px;
+    min-height: 50px;
+    padding: 8px 4vw;
+  }
+  body > aside img {
+    width: 31px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .action,
+  header a,
+  .filters button {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      transform 0.25s;
+  }
+  .action:hover,
+  .filters button:hover {
+    transform: translateY(-2px);
+  }
+}
