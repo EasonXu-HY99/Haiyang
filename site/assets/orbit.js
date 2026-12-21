@@ -1,6 +1,7 @@
 // Orthographic projection. Texture coordinates use NASA Black Marble's 2:1 world map.
 (() => {
   const earth = document.querySelector("#earth"),
+    networkButton = document.querySelector("#mode"),
     sky = document.querySelector(".stars"),
     pin = document.querySelector(".pin");
   const stars = document.createElement("canvas"),
@@ -25,7 +26,7 @@
   const initial = [108, 19],
     rad = Math.PI / 180;
   let [lng, lat] = initial,
-    network = false,
+    network = networkButton.getAttribute("aria-pressed") === "true",
     frame,
     start,
     draw;
@@ -610,9 +611,9 @@
     pin.querySelector("button").onclick = () => fly(label);
     card.querySelector("button").onclick = closeCard;
     select.onchange = () => fly(Number(select.value));
-    document.querySelector("#mode").onclick = (e) => {
+    networkButton.onclick = () => {
       network = !network;
-      e.currentTarget.setAttribute("aria-pressed", network);
+      networkButton.setAttribute("aria-pressed", network);
       refresh();
     };
     document.querySelector("#reset").onclick = () => fly(0, true);
