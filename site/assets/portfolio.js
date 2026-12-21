@@ -125,6 +125,7 @@ const sections = ["Home", "About", "Experience", "Expertise", "Work", "Contact"]
   url: "/#" + title.toLowerCase(),
 }));
 sections.push(
+  { title: "Firewall demo", url: "/#firewall" },
   { title: "AI Journal", url: "/ai.html" },
   { title: "Résumé (PDF)", url: "/resume.pdf" },
 );

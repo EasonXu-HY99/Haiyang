@@ -1,5 +1,6 @@
 // Shared navigation keeps the portfolio, archive and individual briefings connected.
 const paths = {
+  shield: "M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5ZM8.5 12l2.5 2.5L16 9",
   upRight: "M5 19 19 5M5 5h14v14",
   down: "M12 3v18m-7-7 7 7 7-7",
   right: "M3 12h18m-7-7 7 7-7 7",

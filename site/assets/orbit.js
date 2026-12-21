@@ -278,7 +278,7 @@
       front * Math.cos(p) + y * Math.sin(p),
     ];
   }
-  function plot() {
+  function plot(time) {
     routes.hidden = !network;
     if (!network) return;
     if (routes.width !== earth.width) routes.width = routes.height = earth.width;
@@ -286,8 +286,8 @@
     ink.setTransform(r / 1.16, 0, 0, -r / 1.16, r, r);
     ink.clearRect(-1.16, -1.16, 2.32, 2.32);
     ink.lineWidth = 0.0034;
-    ink.strokeStyle = "#92e3ffc4";
-    for (const path of paths) {
+    ink.strokeStyle = "#92e3ff9c";
+    for (const [index, path] of paths.entries()) {
       let visible = false;
       ink.beginPath();
       for (const v of path) {
@@ -301,6 +301,20 @@
         visible = true;
       }
       ink.stroke();
+      // Move each pulse along its great circle, clipping the far side of Earth.
+      const step = ((time / (3600 + (index % 5) * 420) + index * 0.618) % 1) * 60;
+      const i = Math.floor(step);
+      const p = path[i].map((v, axis) => v + (step - i) * (path[i + 1][axis] - v));
+      const [x, y, z] = project(p);
+      if (z < 0 && x * x + y * y < 1) continue;
+      ink.fillStyle = "#4fdfff45";
+      ink.beginPath();
+      ink.arc(x, y, .022, 0, 2 * Math.PI);
+      ink.fill();
+      ink.fillStyle = "#e2ffff";
+      ink.beginPath();
+      ink.arc(x, y, .009, 0, 2 * Math.PI);
+      ink.fill();
     }
   }
 
@@ -408,7 +422,9 @@
     visible = false,
     last = 0,
     dirty = true,
-    fallback = false;
+    fallback = false,
+    pulseTime = 0,
+    lastPlot = 0;
   const wrap = (angle) => (((angle % 360) + 540) % 360) - 180;
   const paused = () => document.body.classList.contains("motion-paused");
   function schedule() {
@@ -439,14 +455,19 @@
       lng = wrap(lng + Math.min(now - last, 120) * 0.002);
       dirty = true;
     }
+    const stream = network && !paused();
+    if (dirty || (stream && now - lastPlot >= 33)) {
+      if (stream && lastPlot) pulseTime += Math.min(100, now - lastPlot);
+      plot(pulseTime);
+      lastPlot = now;
+    }
     if (dirty) {
       draw();
-      plot();
       placeMarkers();
       dirty = false;
       last = now;
     }
-    if (spin || flight) {
+    if (spin || flight || stream) {
       last ||= now;
       schedule();
     } else last = 0;
@@ -537,7 +558,7 @@
     });
     space.addEventListener("focusout", schedule);
     space.addEventListener("pointerdown", (e) => {
-      if (!e.isPrimary || e.button !== 0 || card.contains(e.target) || pin.contains(e.target)) return;
+      if (!e.isPrimary || e.button !== 0 || card.contains(e.target) || pin.contains(e.target) || e.target.closest(".flyby")) return;
       start = { id: e.pointerId, x: e.clientX, y: e.clientY, lng, lat, dragging: false };
       flight = null;
     });
