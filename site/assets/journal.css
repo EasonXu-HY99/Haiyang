@@ -1,7 +1,7 @@
 .mast {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(115deg, #030508 20%, #081525 75%, #07101e);
+  background: linear-gradient(115deg, #030508b8 20%, #081525c7 75%, #07101e96);
   border-bottom: 1px solid var(--line);
   padding: clamp(60px, 7vw, 108px) 0;
 }

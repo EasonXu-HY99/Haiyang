@@ -13,8 +13,7 @@
   position: absolute;
   inset: -50% -20% -60%;
   background:
-    linear-gradient(#488dd339 1px, transparent 1px),
-    linear-gradient(90deg, #488dd339 1px, transparent 1px);
+    linear-gradient(#488dd339 1px, transparent 1px), linear-gradient(90deg, #488dd339 1px, transparent 1px);
   background-size: 59px 42px;
   transform: rotateX(61deg);
   mask-image: linear-gradient(transparent 5%, #000b 90%);
@@ -39,23 +38,12 @@
   filter: drop-shadow(0 0 5px #1499ff);
   animation: transmit 5.7s linear infinite;
 }
-@keyframes transmit { to { stroke-dashoffset: -833; } }
+@keyframes transmit {
+  to {
+    stroke-dashoffset: -833;
+  }
+}
 
-.hero-links .lab-link {
-  font-size: 15px;
-  color: #b3ddff;
-  gap: 8px;
-  font-weight: 550;
-  white-space: nowrap;
-}
-.lab-link::before {
-  content: "";
-  width: 1px;
-  height: 20px;
-  margin-right: 17px;
-  background: #85b6e85e;
-}
-.hero-links .lab-link:hover { color: white; }
 .planet:has(#mode[aria-pressed="true"]) .space::after {
   content: "";
   position: absolute;
@@ -63,202 +51,35 @@
   border-radius: 50%;
   pointer-events: none;
   background:
-    repeating-conic-gradient(#a7efffba 0 .38deg, transparent .38deg 10deg),
-    repeating-conic-gradient(#5dbdff7a 0 .18deg, transparent .18deg 2deg);
+    repeating-conic-gradient(#a7efffba 0 0.38deg, transparent 0.38deg 10deg),
+    repeating-conic-gradient(#5dbdff7a 0 0.18deg, transparent 0.18deg 2deg);
   mask-image: radial-gradient(closest-side, transparent 97%, #000 97.3%);
-  animation: acquire .65s ease-out;
+  animation: acquire 0.65s ease-out;
 }
 @keyframes acquire {
-  from { transform: scale(.84) rotate(-15deg); opacity: 0; }
+  from {
+    transform: scale(0.84) rotate(-15deg);
+    opacity: 0;
+  }
 }
-.interceptor {
-  position: absolute;
-  z-index: 2;
-  pointer-events: none;
-  left: 5%;
-  top: 91%;
-  width: 55%;
-  max-width: none;
-  height: 42%;
-  transform-origin: 62% 48%;
-  translate: -62% -48%;
-}
-.flyby {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  left: 5%;
-  top: 91%;
-  width: 26%;
-  height: 20%;
-  translate: -50% -41%;
-}
-.flyby span {
-  display: flex;
-  position: absolute;
-  top: 85%;
-  left: 65%;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 7px;
-  border-radius: 5px;
-  background: #041022dc;
-  color: #bde2ff;
-  font: 12px/1.4 var(--mono);
-  letter-spacing: .055em;
-  transition: color .2s, transform .2s;
-}
-.flyby svg { width: 11px; height: 11px; }
-.flyby:hover span, .flyby:focus-visible span {
-  color: white;
-  transform: translateX(3px);
-  text-shadow: 0 0 8px #54acff;
-}
-.flyby[aria-disabled="true"] { opacity: 0; pointer-events: none; }
-.motion-paused .flyby, .space:has(.city-card:not([hidden])) .flyby {
-  visibility: hidden;
-}
-.space:has(.city-card:not([hidden])) .interceptor { opacity: .34; }
-.hyperdrive {
-  position: absolute;
-  pointer-events: none;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
-
-/* A two-lane packet filter. Each path has its own signal and stop indicator. */
-.firewall {
-  margin-top: clamp(30px, 4vw, 64px);
-  padding: 28px 0;
-  border-block: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 42% 58%;
-  align-items: center;
-  scroll-margin-top: 5vh;
-}
-.policy { padding: 14px 0; }
-.demo-label {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  font: 14px var(--mono);
-  color: #9ed8ff;
-  margin-bottom: 18px;
-}
-.policy h3 { font-size: clamp(29px, 2.7vw, 43px); }
-.policy fieldset { margin: 16px 0; border: 0; padding: 0; min-width: 0; }
-.policy legend { padding: 0; font-size: 16px; color: #bdcadd; line-height: 1.5; }
-.policy-options {
-  display: flex;
-  margin-top: 21px;
-  border: 1px solid #34516a;
-  border-radius: 9px;
-  padding: 4px;
-  width: fit-content;
-}
-.policy-options label {
+.profile,
+.work-grid a,
+.capability,
+.blog-feature {
   position: relative;
-  padding: 10px clamp(11px, 1.23vw, 21px);
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.5;
-  border-radius: 5px;
-  color: #bccce1;
-  transition: color .25s, background-color .25s;
-}
-.policy-options input {
-  opacity: 0;
-  position: absolute;
-  margin: 0;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-.policy-options label:hover { color: white; }
-.policy-options label:has(:checked) {
-  color: #051427;
-  background: #a4dbff;
-}
-.policy-options label:has(:focus-visible) { outline: 2px solid white; outline-offset: 3px; }
-.policy-result { font-size: 15px; line-height: 1.6; color: #dcecff; min-height: 3.2em; }
-.packet-view {
-  background: radial-gradient(ellipse at 51% 54%, #0e35628a, transparent 67%);
-}
-.packet-view svg { width: 100%; display: block; overflow: visible; }
-.floor { mask-image: radial-gradient(ellipse, black 12%, transparent 71%); }
-.wall { filter: drop-shadow(0 10px 18px #1444af6e); }
-.route { color: #ff9075; }
-.route text { font: 16px var(--mono); fill: currentColor; }
-.route circle { fill: currentColor; }
-.route use { stroke: currentColor; stroke-width: 1.5; opacity: .56; }
-.route use.packet {
-  stroke-dasharray: 10 201;
-  stroke-width: 4;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 5px currentColor);
-  opacity: 1;
-  animation: forward 1.9s linear infinite;
-}
-.route .outbound { opacity: .24; color: #679ee7; }
-.outbound use.packet { visibility: hidden; }
-@keyframes forward { to { stroke-dashoffset: -211; } }
-.impact {
-  stroke: #ffa484;
-  stroke-width: 1.5;
-  opacity: 0;
-  animation: intercept 1.9s ease-out -0.22s infinite;
-}
-@keyframes intercept {
-  0% { opacity: .9; transform: scale(1); }
-  28%, 100% { opacity: 0; transform: scale(2.3); }
-}
-[data-policy="web"] .web, [data-policy="admin"] .admin { color: #68e6ff; }
-[data-policy="web"] .web .outbound, [data-policy="admin"] .admin .outbound {
-  color: inherit;
-  opacity: 1;
-}
-[data-policy="web"] .web .packet, [data-policy="admin"] .admin .packet { visibility: visible; }
-[data-policy="web"] .deny-web, [data-policy="admin"] .deny-admin { display: none; }
-[data-policy="deny"] .server { opacity: .45; }
-.server { transition: opacity .35s; }
-@media (max-width: 950px) {
-  .firewall { grid-template-columns: 1fr; gap: 0; }
-  .packet-view { max-width: 540px; width: 100%; margin-inline: auto; }
-  .policy { padding: 0; }
-  .policy-result { min-height: 0; }
-  .hero-links { gap: 17px; }
-  .hero-links .lab-link { font-size: 14px; }
-  .lab-link::before { margin-right: 7px; }
-  .flyby span { font-size: 11px; }
-}
-@media (min-width: 761px) and (max-width: 950px) {
-  .interceptor, .flyby { top: 98%; left: 12%; }
+  z-index: 7;
 }
 @media (max-width: 760px) {
-  .hero-links { gap: clamp(5px, 2.5vw, 17px); }
-  .hero-links .lab-link { padding: 10px 0; font-size: 13px; gap: 6px; }
-  .interceptor, .flyby { left: 12%; top: 89%; }
-  .interceptor { width: 62%; height: 47.35%; }
-  .flyby { height: 25%; width: 30%; }
-  .flyby span { top: 78%; left: 67%; }
   .uplink {
     height: 25%;
     mask-image: linear-gradient(transparent, #000 48%, transparent calc(100% - 39px));
   }
-  .uplink svg { width: 175%; }
-  .route text { font-size: 22px; }
-  .policy-options { width: 100%; }
-  .policy-options label { font-size: 13px; padding: 12px 2px; text-align: center; flex: 1; }
-  .policy-result { min-height: 3.2em; }
-  .firewall { padding-bottom: 16px; }
+  .uplink svg {
+    width: 175%;
+  }
 }
-@media (max-width: 360px) {
-  .hero-links { gap: 3px; }
-  .policy-options label { font-size: 12px; }
+@media print {
+  .uplink {
+    display: none;
+  }
 }
-@media print { .interceptor, .flyby, .firewall, .lab-link, .uplink { display: none; } }

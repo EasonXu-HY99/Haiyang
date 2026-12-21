@@ -1,0 +1,279 @@
+body.kiso {
+  --paper: #faf8f2;
+  --ink: #27221c;
+  --accent: #2e3028;
+  --line: #d5cfc5;
+  --type: Fraunces, Georgia, serif;
+}
+button:focus-visible,
+a:focus-visible,
+label:has(:focus-visible) {
+  outline: 3px solid #216599;
+  outline-offset: 4px;
+}
+header,
+main {
+  max-width: 1620px;
+  margin: auto;
+}
+header {
+  padding-block: 18px;
+}
+header span {
+  font-size: 14px;
+  color: #6e6559;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 30px var(--type);
+  letter-spacing: -0.05em;
+}
+.wordmark i {
+  width: 29px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(
+    #c54728 49%,
+    transparent 49% 55%,
+    #c54728 55% 65%,
+    transparent 65% 71%,
+    #c54728 71% 81%,
+    transparent 81% 87%,
+    #c54728 87%
+  );
+}
+#reset {
+  color: inherit;
+  background: none;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+main {
+  display: grid;
+  grid-template-columns: 1.43fr 1fr;
+  padding: clamp(27px, 4vw, 68px) 5vw;
+  gap: 5vw;
+  align-items: center;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+.room {
+  position: relative;
+  overflow: hidden;
+  background: #ded3bf;
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+#zoom {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 4%;
+  right: 4%;
+  background: #fffcf2de;
+  color: #292118;
+  height: 44px;
+  width: 44px;
+  padding: 0;
+}
+#zoom:hover {
+  background: white;
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  color: #6b6155;
+  font-size: 13px;
+}
+.collection {
+  font-size: 14px;
+  color: #973f21;
+}
+h1 {
+  font-size: clamp(40px, 4.4vw, 76px);
+  margin-top: 9px;
+  font-weight: 400;
+}
+.artist {
+  color: #645e55;
+  margin: 10px 0 28px;
+}
+fieldset {
+  display: flex;
+  min-width: 0;
+  margin: 0 0 21px;
+  padding: 0;
+  gap: 12px;
+  border: none;
+}
+legend {
+  padding: 0;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+legend span {
+  font-weight: 400;
+  margin-left: 6px;
+  color: #706453;
+}
+label {
+  display: flex;
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  margin: 0;
+  border-radius: 3px;
+  padding: 11px 4px;
+}
+label i {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #28150622;
+  background: repeating-linear-gradient(69deg, #804c35 0 2px, #70462c 2px 4px);
+}
+.frames label:nth-of-type(2) i {
+  background: repeating-linear-gradient(105deg, #d5aa77 0 2px, #dcb582 2px 4px);
+}
+.frames label:last-child i {
+  background: #252423;
+}
+label:has(:checked) {
+  border-color: #33291e;
+  box-shadow: inset 0 0 0 0.5px;
+  background: #ede8dc;
+}
+label:hover {
+  border-color: #6d6251;
+}
+input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+}
+.art label {
+  padding: 4px;
+}
+.art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: contain;
+}
+.summary {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+output {
+  display: block;
+  font: 32px var(--type);
+  margin-top: 3px;
+}
+#save {
+  border-radius: 3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  align-items: center;
+  font-size: 16px;
+  width: 60%;
+}
+#save span {
+  font-size: 20px;
+  line-height: 1;
+}
+#save:disabled {
+  opacity: 0.58;
+  cursor: progress;
+}
+.notice {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #655a4e;
+}
+dialog {
+  width: fit-content;
+  max-width: 95vw;
+  padding: 43px 12px 12px;
+  border-radius: 4px;
+}
+dialog img {
+  display: block;
+  max-width: 90vw;
+  max-height: 78svh;
+  object-fit: contain;
+}
+dialog .close {
+  top: 1px;
+}
+@media (max-width: 1080px) {
+  main {
+    grid-template-columns: 1.13fr 1fr;
+    gap: 4vw;
+  }
+  label {
+    font-size: 13px;
+  }
+  fieldset {
+    gap: 8px;
+  }
+}
+@media (max-width: 820px) {
+  header span {
+    display: none;
+  }
+  .wordmark {
+    font-size: 25px;
+  }
+  main {
+    display: block;
+    max-width: 660px;
+    padding-top: 20px;
+  }
+  figure {
+    margin-bottom: 22px;
+  }
+  figcaption {
+    font-size: 12px;
+  }
+  h1 {
+    font-size: clamp(34px, 9.6vw, 52px);
+  }
+  #save {
+    font-size: 14px;
+    padding: 14px;
+    gap: 5px;
+  }
+  .artist {
+    margin-bottom: 16px;
+  }
+  fieldset {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 370px) {
+  label i {
+    width: 14px;
+    height: 14px;
+  }
+  label {
+    font-size: 12px;
+  }
+}

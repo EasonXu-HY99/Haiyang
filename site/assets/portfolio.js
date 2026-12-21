@@ -67,13 +67,10 @@ function progress() {
     "--read-progress",
     total ? Math.min(1, Math.max(0, scrollY / total)) : 0,
   );
-  const active = track
-    .filter(
-      (x) =>
-        x.target.getBoundingClientRect().top <= innerHeight * 0.31 ||
-        (x.target.id === "contact" && scrollY >= total - 4),
-    )
-    .at(-1);
+  const atEnd = total > 0 && scrollY >= total - 4;
+  const active = atEnd && $("#contact")
+    ? track.find((x) => x.target.id === "contact")
+    : track.filter((x) => x.target.getBoundingClientRect().top <= innerHeight * 0.31).at(-1);
   for (const item of track) {
     if (item === active) item.link.setAttribute("aria-current", "location");
     else item.link.removeAttribute("aria-current");
@@ -125,7 +122,11 @@ const sections = ["Home", "About", "Experience", "Expertise", "Work", "Contact"]
   url: "/#" + title.toLowerCase(),
 }));
 sections.push(
-  { title: "Firewall demo", url: "/#firewall" },
+  { title: "Kiso Prints · Frame a print", url: "/work/kiso.html" },
+  { title: "Loopline · Drum machine", url: "/work/loopline.html" },
+  { title: "Rosso Osteria · Restaurant", url: "/work/osteria.html" },
+  { title: "Lune Studio · Beauty & wellness", url: "/work/studio.html" },
+  { title: "Ledgerly · Cash flow", url: "/work/ledger.html" },
   { title: "AI Journal", url: "/ai.html" },
   { title: "Résumé (PDF)", url: "/resume.pdf" },
 );

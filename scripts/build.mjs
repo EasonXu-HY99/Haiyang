@@ -18,7 +18,7 @@ await mkdir(path.join(out, 'assets'), { recursive: true });
 await cp(path.join(root, 'site/assets'), path.join(out, 'assets'), { recursive: true });
 await cp(path.join(root, 'site/resume.pdf'), path.join(out, 'resume.pdf'));
 
-const demos = ['osteria', 'studio', 'ledger'];
+const demos = ['kiso', 'loopline', 'osteria', 'studio', 'ledger'];
 await cp(path.join(root, 'site/work'), path.join(out, 'work'), { recursive: true });
 const journal = await buildJournal(root, out);
 const replacements = {

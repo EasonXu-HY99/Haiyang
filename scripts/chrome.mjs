@@ -1,6 +1,5 @@
 // Shared navigation keeps the portfolio, archive and individual briefings connected.
 const paths = {
-  shield: "M12 2 3.5 5v6c0 5 4.5 9 8.5 11 4-2 8.5-6 8.5-11V5ZM8.5 12l2.5 2.5L16 9",
   upRight: "M5 19 19 5M5 5h14v14",
   down: "M12 3v18m-7-7 7 7 7-7",
   right: "M3 12h18m-7-7 7 7-7 7",
@@ -59,4 +58,6 @@ export const head = `<meta name="theme-color" content="#030508">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/portfolio.css">
-<script src="/assets/portfolio.js" defer></script>`;
+<script src="/assets/portfolio.js" defer></script>
+<script src="/assets/sky.js" defer></script>
+<script src="/assets/flight.js" defer></script>`;

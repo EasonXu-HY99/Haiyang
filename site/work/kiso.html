@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Kiso Prints | Haiyang Xu</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="kiso.css">
+  <script defer src="kiso.js"></script>
+</head>
+<body class="kiso">
+  <aside>
+    <a href="/#work"><img width="39" height="18" src="/assets/favicon.svg" alt="HX"> Portfolio</a>
+    <a class="switch-demo" href="/work/loopline.html">Next<span> · Loopline</span> →</a>
+    <a href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20kiso">Contact ↗</a>
+  </aside>
+  <header>
+    <div class="wordmark"><i aria-hidden="true"></i>Kiso Prints</div>
+    <span>Japanese woodblock prints</span>
+    <button id="reset">Reset design</button>
+  </header>
+  <main>
+    <figure>
+      <div class="room">
+        <canvas width="1500" height="1230" role="img" aria-label="A framed print on a warm plaster wall"></canvas>
+        <button id="zoom" aria-label="View the artwork in detail" title="Enlarge artwork">
+          <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+        </button>
+      </div>
+      <figcaption><span id="number">01 / 03</span><a id="credit" href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener">The Met · Public Domain ↗</a></figcaption>
+    </figure>
+    <div class="setup">
+      <div class="collection">Thirty-six Views of Mount Fuji</div>
+      <h1>The Great Wave</h1>
+      <p class="artist">Katsushika Hokusai, c. 1830–32</p>
+      <fieldset class="art">
+        <legend>Artwork</legend>
+        <label><input type="radio" name="art" value="45434" checked><img src="met-45434.jpg" alt="The Great Wave"></label>
+        <label><input type="radio" name="art" value="55735"><img src="met-55735.jpg" alt="Ejiri in Suruga"></label>
+        <label><input type="radio" name="art" value="56135"><img src="met-56135.jpg" alt="Gotenyama"></label>
+      </fieldset>
+      <fieldset class="frames">
+        <legend>Frame finish</legend>
+        <label><input type="radio" name="finish" value="Walnut" checked><i></i>Walnut</label>
+        <label><input type="radio" name="finish" value="Oak"><i></i>Oak</label>
+        <label><input type="radio" name="finish" value="Black"><i></i>Black</label>
+      </fieldset>
+      <fieldset class="sizes">
+        <legend>Outer size <span>cm</span></legend>
+        <label><input type="radio" name="width" value="45">45 × 30</label>
+        <label><input type="radio" name="width" value="60" checked>60 × 40</label>
+        <label><input type="radio" name="width" value="75">75 × 50</label>
+      </fieldset>
+      <div class="summary">
+        <div>Sample price<output aria-live="polite">S$168</output></div>
+        <button id="save" disabled>Save preview <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="notice" role="status">Design demo. Save a PNG with your frame and size.</p>
+    </div>
+  </main>
+  <dialog aria-label="Artwork detail"><button class="close" aria-label="Close artwork">×</button><img alt="Artwork detail"></dialog>
+</body>
+</html>

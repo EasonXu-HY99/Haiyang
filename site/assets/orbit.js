@@ -559,7 +559,7 @@
     });
     space.addEventListener("focusout", schedule);
     space.addEventListener("pointerdown", (e) => {
-      if (!e.isPrimary || e.button !== 0 || card.contains(e.target) || pin.contains(e.target) || e.target.closest(".flyby")) return;
+      if (!e.isPrimary || e.button !== 0 || card.contains(e.target) || pin.contains(e.target)) return;
       start = { id: e.pointerId, x: e.clientX, y: e.clientY, lng, lat, dragging: false };
       flight = null;
     });

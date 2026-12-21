@@ -931,6 +931,103 @@ html:has(dialog[open]) {
   left: 100%;
   transform: translateY(100%) scaleX(-1);
 }
+/* Keep the brightest stars outside the central reading column. */
+body { isolation: isolate; }
+.deep-sky {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  background: #03070e;
+}
+.deep-sky canvas { width: 100%; height: 100%; }
+.deep-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#77baff19 1px,transparent 1px),
+    linear-gradient(90deg,#77baff19 1px,transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
+  mask-image: linear-gradient(90deg,black,transparent 29% 68%,black);
+}
+.deep-sky i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ebfaff;
+  box-shadow: 0 0 7px 1px #62adff;
+  animation: shimmer 5.6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 68%, 100% { opacity: .13; }
+  34% { opacity: .98; }
+}
+body:not(.portfolio) .deep-sky {
+  mask-image: linear-gradient(90deg,#000, #0003 23% 77%,#000);
+}
+.experience-section, .education-section, .contact-section { position: relative; }
+#experience, #contact { scroll-margin-top: clamp(18px, 3vw, 36px); }
+.heartbeat {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  width: min(47%, 580px);
+  right: 2vw;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(90deg,transparent,#000 25% 72%,transparent);
+  fill: none;
+  stroke: #79baff8f;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.education-section .heartbeat { left: 4vw; }
+.heartbeat path:last-child {
+  stroke: #b8f3ff;
+  stroke-width: 2;
+  stroke-dasharray: 9 91;
+  filter: drop-shadow(0 0 4px #29acff);
+  animation: heartbeat 4.6s linear infinite;
+}
+@keyframes heartbeat { to { stroke-dashoffset: -100; } }
+@media (max-width: 760px) {
+  .heartbeat { width: 77%; }
+  .deep-sky { opacity: .65; }
+  .deep-sky::after { background-size: 44px 44px; }
+}
+@media print { .heartbeat, .deep-sky { display: none; } }
+/* Each craft moves in viewport coordinates, below navigation and dialogs. */
+.fleet {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+.fleet canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 248px;
+  max-width: none;
+  transform-origin: 300px 124px;
+  will-change: transform;
+  transition: opacity .24s;
+}
+/* Leave the journal column clear. The fleet passes only in the margins. */
+body:not(.portfolio) .fleet {
+  z-index: -1;
+  opacity: .5;
+  --margin: calc((100% - var(--width)) / 2);
+  mask-image: linear-gradient(90deg, #000, transparent var(--margin), transparent calc(100% - var(--margin)), #000);
+}
+.motion-paused .fleet { display: none; }
+@media print { .fleet { display: none; } }
 /* Portfolio */
 .about-layout {
   display: grid;
@@ -976,7 +1073,7 @@ html:has(dialog[open]) {
 }
 .experience-section,
 .education-section {
-  background: #080c12;
+  background: linear-gradient(115deg, #0f274343, #09142266 55%, #172e5028);
   border-block: 1px solid var(--line);
 }
 .job {
@@ -1109,6 +1206,11 @@ summary {
 }
 .work-grid {
   margin-bottom: 44px;
+}
+@media (min-width: 901px) {
+  .work-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .work-grid a { grid-column: span 2; }
+  .work-grid a:nth-child(-n+2) { grid-column: span 3; }
 }
 .work-grid a {
   overflow: hidden;

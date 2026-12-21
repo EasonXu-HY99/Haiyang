@@ -19,6 +19,23 @@ test('current role and scope are accurate; excluded projects remain absent', () 
   assert.match(html,/BlueVoyant/); assert.match(html,/Microsoft Defender/);
   assert.doesNotMatch(html,/IntelliPath|Intellipipe|Finance Calendar|\{\{\w+\}\}/i);
 });
+test('the portfolio links all five demos in a cycle and includes them in search and sitemap', async () => {
+  const demos = ['kiso', 'loopline', 'osteria', 'studio', 'ledger'];
+  const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
+  const search = await readFile(path.join(root, 'dist/assets/portfolio.js'), 'utf8');
+  assert.doesNotMatch(html + search, /#firewall|Traffic simulation|Launch spacecraft flyby/i);
+  for (const [i, name] of demos.entries()) {
+    const url = `work/${name}.html`;
+    assert.ok(html.includes(`href="${url}"`) && html.includes(`src="work/${name}-preview.jpg"`));
+    assert.ok(sitemap.includes('/' + url) && search.includes('/' + url));
+    const demo = await readFile(path.join(root, 'dist', url), 'utf8');
+    const next = demos[(i + 1) % demos.length];
+    assert.ok(demo.includes(`href="/work/${next}.html"`));
+    for (const [, asset] of demo.matchAll(/(?:src|href)="([^":#?]+\.(?:js|css|jpg|woff2|webp|svg))"/g)) {
+      await access(path.join(root, 'dist', asset.startsWith('/') ? '' : 'work', asset));
+    }
+  }
+});
 test('previous experience and contact URLs lead to the current résumé', async () => {
   for(const [file,anchor] of [['projects.html','experience'],['contact.html','contact']]){
     const page=await readFile(path.join(root,'dist',file),'utf8');
