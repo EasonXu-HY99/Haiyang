@@ -1,0 +1,33 @@
+name: Check AI journal publication
+on:
+  schedule:
+    # Singapore 20:40, 22:40 and 08:40. Allow the publish and recovery runs to finish.
+    - cron: '40 0,12,14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/journal-watch.yml
+      - scripts/journal-status.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journal-publication-check
+  cancel-in-progress: false
+
+jobs:
+  check-publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the complete calendar, live archive and latest article
+        run: npm run journal:status -- --checked-out-main --strict

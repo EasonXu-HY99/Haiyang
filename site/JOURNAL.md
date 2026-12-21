@@ -1,13 +1,23 @@
 # Daily AI journal
 
-The existing “每日 AI 博客更新” automation runs daily at 20:00 Singapore / Beijing time (UTC+8). The owner authorizes automatic research, writing, archive repairs, GitHub pushes and Netlify publication. Keep unrelated local work, the résumé, portrait and biography untouched.
+The “每日 AI 博客更新” automation publishes at 20:00 Singapore / Beijing time (UTC+8). The same task checks again at 22:00 and 08:00. The owner authorizes automatic research, writing, archive repairs, GitHub pushes and Netlify publication. Keep unrelated local work, the résumé, portrait and biography untouched.
 
 ## Find every due date
 
 1. Check the worktree and sync safely with `origin/main`. Read the archive in `site/journal.json` before choosing stories.
-2. Run `npm run journal:audit` on every run, including retries where today's article already exists. The calendar starts on 2026-09-29. Before 20:00 local time the last due edition is yesterday. At 20:00 today becomes due. Wait until the deadline before publishing an early trigger's new edition.
+2. Run `npm run journal:audit` and `npm run journal:status` every time. The calendar starts on 2026-09-29. Before 20:00 local time the last due edition is yesterday. At 20:00 today becomes due. If the evening trigger arrives a few minutes early, wait and check again at 20:00. The morning check ends after handling previous days.
 3. Check `missing` from oldest to newest, including today when due. Review `errors`, `mapOnly` and `repeatedSources`. Check titles and events for duplicate coverage even if URLs differ. A reused reference deserves review for a genuinely new development.
 4. Append one entry per missing date. Use `YYYY-MM-DD-ai-briefing` for new slugs. Preserve all existing dates, permanent slugs and copy. Repair an existing entry in place. Never prune the archive or make a second edition for the same date.
+
+## Resume interrupted work
+
+The status check compares the working copy with a fresh copy of `origin/main` and the Netlify archive. It also checks the homepage, archive links, sitemap and latest article. A scheduler timestamp alone cannot establish publication.
+
+- When `current` is true and the audit has no outstanding repairs, finish without editing or pushing.
+- Resolve `errors`, `sync` and `review` first. Preserve local edits. If fetching GitHub or the website fails, retry the check before deciding which dates are absent.
+- For `resume`, inspect the existing local draft or unpushed commit and finish its checks. For `deployment`, check the previous push and Netlify. Recover a live-only article from its original version.
+- Only `write` lists dates eligible for new research. Recheck main before committing. After a push conflict, fetch again, keep any edition already published by another run and retry only outstanding work.
+- After publication run `npm run journal:status -- --strict`. A nonzero exit means some work remains. The read-only GitHub workflow checks main and the public site independently at 20:40, 22:40 and 08:40 Singapore time. A failed check lists outstanding work in the Actions log. Only the original automation writes articles.
 
 ## Research and write
 

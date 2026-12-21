@@ -4,6 +4,7 @@ import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { auditJournal } from '../scripts/audit-journal.mjs';
+import { planPublication, checkPages } from '../scripts/journal-status.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = await readFile(path.join(root,'dist/index.html'),'utf8');
 test('all local landing-page assets, downloads, notes, and anchors resolve', async () => {
@@ -98,7 +99,7 @@ test('journal preserves daily coverage, examples, source artwork and image credi
   const byDate = new Map(posts.map(post => [post.date, post]));
   assert.equal(byDate.size, posts.length);
   // Protect the audited interval without blocking new editions if a future day needs a backfill.
-  for (let day = Date.parse('2026-09-29'); day <= Date.parse('2026-12-19'); day += 86400000) {
+  for (let day = Date.parse('2026-09-29'); day <= Date.parse('2026-12-21'); day += 86400000) {
     const date = new Date(day).toISOString().slice(0, 10);
     assert.ok(byDate.has(date), 'Missing edition on ' + date);
   }
@@ -150,4 +151,69 @@ test('the journal rejects duplicate and invalid dates, missing imagery and empty
     items: [{...entry.items[0],source:'https://example.org/news?utm_source=feed#results'}]};
   assert.match(errors(entry, followup), /Repeated image/);
   assert.equal(auditJournal([entry, followup]).repeatedSources.length, 1);
+});
+
+const issue = date => ({
+  date, slug: date + '-ai-briefing', title: 'Briefing ' + date, visual: {},
+  items: [{ source: 'https://example.org/' + date, example: 'Check the totals.' }]
+});
+const published = posts => posts.map(({ date, title, slug }) => ({ date, title, url: '/articles/' + slug + '.html' }));
+const first = issue('2026-09-29'), second = issue('2026-09-30'), third = issue('2026-10-01');
+const deadline = new Date('2026-10-01T20:00:00+08:00');
+
+test('an early run, a missed evening and repeated morning retries only select genuinely absent dates', () => {
+  const inspect = (posts, time) => planPublication(posts, posts, published(posts), new Date(time));
+  assert.deepEqual(inspect([first], '2026-10-01T19:59:25+08:00').write, [second.date]);
+  assert.deepEqual(inspect([first], deadline).write, [second.date, third.date]);
+  assert.deepEqual(inspect([first, third], '2026-10-02T08:00:00+08:00').write, [second.date]);
+  for (const time of ['2026-10-01T22:00:00+08:00','2026-10-02T08:00:00+08:00']) {
+    const plan = inspect([first, second, third], time);
+    assert.ok(plan.current);
+    assert.deepEqual(plan.write, []);
+  }
+});
+
+test('interrupted edits, concurrent pushes and a lagging deploy never request a second draft', () => {
+  const before = [first, second], after = [...before, third];
+  const cases = [
+    [after, before, before, 'resume'],
+    [before, after, after, 'sync'],
+    [after, after, before, 'deployment'],
+    [[...before, {...third, title:'Different draft'}], after, after, 'review']
+  ];
+  for (const [local, remote, live, action] of cases) {
+    const plan = planPublication(local, remote, published(live), deadline);
+    assert.equal(plan.current, false);
+    assert.deepEqual(plan.write, []);
+    assert.deepEqual(plan[action], [third.date]);
+  }
+});
+
+test('disagreements and duplicates block new editions until the archives have been reconciled', () => {
+  for (const [local, remote, live] of [
+    [[first], [first], [first, second]],
+    [[first], [first], [first, first]],
+    [[first, first], [first], [first]],
+    [[first], [first, first], [first]]
+  ]) {
+    const plan = planPublication(local, remote, published(live), deadline);
+    assert.ok(plan.errors.length);
+    assert.equal(plan.current, false);
+    assert.deepEqual(plan.write, []);
+  }
+});
+
+test('the publication check recognizes pretty links and catches stale pages even with a current feed', async () => {
+  const load = name => readFile(path.join(root, 'dist', name), 'utf8');
+  const posts = JSON.parse(await readFile(path.join(root, 'site/journal.json'), 'utf8'));
+  const latest = posts.reduce((a,b) => a.date > b.date ? a : b);
+  const pages = await Promise.all(['index.html','ai.html','sitemap.xml','articles/'+latest.slug+'.html'].map(load));
+  assert.deepEqual(checkPages(posts, ...pages), []);
+  const pretty = value => value.replace(/href="(\/articles\/[\w-]+)\.html"/g, "href='$1'");
+  assert.deepEqual(checkPages(posts, pretty(pages[0]), pretty(pages[1]), ...pages.slice(2)), []);
+  for (const i of pages.keys()) {
+    const stale = [...pages];
+    stale[i] = '<html>Generating the site</html>';
+    assert.ok(checkPages(posts, ...stale).length);
+  }
 });
