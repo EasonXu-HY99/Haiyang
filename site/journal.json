@@ -4542,5 +4542,65 @@
         }
       ]
     }
+  },
+  {
+    "date": "2026-12-20",
+    "slug": "2026-12-20-ai-briefing",
+    "title": "Did the agent miss its shift?",
+    "scope": "20 December 2026 · Singapore (UTC+8). Backfilled on 2026-12-21. Times below refer to GitHub publication. The Hermes release notes carry a December 19 date.",
+    "summary": "Hermes can spread out scheduled jobs, OpenCode separates plugins by server and Oh My OpenAgent tackles a cancellation that arrives one task too late.",
+    "intro": "It’s 08:01. The report you expect at eight hasn’t arrived. Do you click Run now? If the first job is waiting for its turn, you may have just ordered two reports. Sunday’s AI-assisted news digest follows three releases that make it easier to work out what an agent is doing between the moment you give it an instruction and the moment you see a result.",
+    "items": [
+      {
+        "date": "2026-12-20",
+        "title": "Hermes lets a job start a few minutes late on purpose",
+        "news": "At 16:07 in Singapore, Nous Research published Hermes Agent 1.0.8. It adds an option to stagger jobs that share a schedule. The scheduling guide calls this jitter. Give a job a five-minute window and Hermes chooses a delay for that particular job and time slot. Restarting the gateway preserves that choice. The next scheduled time stays where it was. The option applies to cron expressions. One-off reminders, jobs set to repeat at a fixed interval and manual starts follow their usual timing.",
+        "analysis": "Think of a team that runs twelve summaries against the same model provider at eight every morning. Spreading out requests can ease the initial burst. It also changes what counts as late. An alert at 08:01 would be premature for a five-minute window. There’s a further wrinkle for anyone trying to intervene. During the delay, Hermes considers the job pending and there’s no active run to cancel. The scheduling guide says you can still pause the job. For a report that has to be ready at eight, budget for the delay and for the work itself.",
+        "example": "In a test profile, give an 08:00 cron job a 300-second window and have it record its start time. Check for one scheduled start between 08:00 and 08:05. Compare that with a manual run, which should start immediately. Keep the two run IDs separate.",
+        "source": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8",
+        "sourceLabel": "Nous Research · Hermes Agent 1.0.8",
+        "image": {
+          "src": "https://raw.githubusercontent.com/NousResearch/hermes-agent/v1.0.8/apps/desktop/docs/images/redesign-routine.png",
+          "alt": "Hermes Desktop shows a weekly review, its Friday schedule, last and next run times, and a table of previous runs.",
+          "caption": "The weekly review in Hermes Desktop puts the schedule next to the run history. Look at both when a report seems late.",
+          "credit": "Nous Research © 2025 · Hermes Desktop documentation",
+          "source": "https://github.com/NousResearch/hermes-agent/blob/v1.0.8/apps/desktop/docs/images/redesign-routine.png",
+          "width": 1280,
+          "height": 880,
+          "license": "MIT licence and notice",
+          "licenseUrl": "https://github.com/NousResearch/hermes-agent/blob/v1.0.8/LICENSE"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "title": "OpenCode keeps track of which server supplied a plugin",
+        "news": "OpenCode 2.6.6 arrived at 15:28. Experimental graphical plugins now work in the web client and on remote servers connected to the desktop app. The client keeps the host’s plugins loaded as you change servers. It tracks the plugins a server offers, their stored secrets and their updates separately for each server. In Settings, the plugin list follows the server you select. If the host and the active remote both offer a package with the same identifier, the remote one takes precedence.",
+        "analysis": "A developer can move between a personal project and a shared build machine without leaving the same window. A familiar plugin name alone gives little indication of which copy is active. A useful acceptance test is to switch servers while both have a plugin of the same name, then reconnect one of them. Watch which settings reappear. This checks an everyday source of confusion. It leaves a separate question for the team approving the experimental plugin. What capabilities does the plugin actually need?",
+        "example": "Give two test servers a harmless status plugin that displays either “Blue” or “Green”. Switch from Blue to Green and reconnect Green. Check the label after each step and compare the plugin list with the selected server.",
+        "source": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+        "sourceLabel": "OpenCode · 2.6.6 release notes and server handling in #73713",
+        "image": {
+          "src": "https://raw.githubusercontent.com/anomalyco/opencode/v2.6.6/packages/desktop/docs/assets/app-hero-dark.png",
+          "alt": "OpenCode Desktop shows a coding conversation, a project file list and a proposed change to a TypeScript file.",
+          "caption": "OpenCode’s desktop overview shows the workspace where sessions and file changes appear together. The server-specific plugin list lives in Settings.",
+          "credit": "opencode © 2025 · Desktop documentation",
+          "source": "https://github.com/anomalyco/opencode/blob/v2.6.6/packages/desktop/docs/assets/app-hero-dark.png",
+          "width": 2560,
+          "height": 1640,
+          "license": "MIT licence and notice",
+          "licenseUrl": "https://github.com/anomalyco/opencode/blob/v2.6.6/LICENSE"
+        }
+      },
+      {
+        "date": "2026-12-20",
+        "title": "A late cancellation should leave the next task alone",
+        "news": "At 17:34, Oh My OpenAgent published beta 5.1.167. When a session host goes quiet during cancellation, the new code keeps the request pending until it gets evidence that the corresponding run ended. The maintainers also changed how retries work so a delayed reply for one task cannot stop its replacement. The stable installation channel was unchanged.",
+        "analysis": "Consider an agent preparing a draft, then starting a revised version after you stop the first attempt. Both drafts may share a title and a workspace. A cancellation receipt needs to identify the particular attempt it belongs to. Otherwise, a slow acknowledgement can interrupt the draft you wanted to keep. The authors flag a remaining limitation in the linked change. A permanently unresponsive process can still leave the caller without proof that the work has stopped.",
+        "example": "Use a mock host to hold the stop receipt for run A. Confirm that the interface shows cancellation pending. Once A has ended and B is active, replay A’s receipt. B should keep running and its history should have no cancellation entry.",
+        "source": "https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.167",
+        "sourceLabel": "Oh My OpenAgent · 5.1.167 beta and cancellation handling in #17294"
+      }
+    ],
+    "takeaway": "Before pressing Run now, look for three details in the activity log. When was this job due, which machine accepted it, and which attempt does the latest message describe? If a tool can show all three in one place, a reader has a much better chance of telling a late report from a lost one."
   }
 ]
