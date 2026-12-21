@@ -1000,34 +1000,6 @@ body:not(.portfolio) .deep-sky {
   .deep-sky::after { background-size: 44px 44px; }
 }
 @media print { .heartbeat, .deep-sky { display: none; } }
-/* Each craft moves in viewport coordinates, below navigation and dialogs. */
-.fleet {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 6;
-}
-.fleet canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 440px;
-  height: 248px;
-  max-width: none;
-  transform-origin: 300px 124px;
-  will-change: transform;
-  transition: opacity .24s;
-}
-/* Leave the journal column clear. The fleet passes only in the margins. */
-body:not(.portfolio) .fleet {
-  z-index: -1;
-  opacity: .5;
-  --margin: calc((100% - var(--width)) / 2);
-  mask-image: linear-gradient(90deg, #000, transparent var(--margin), transparent calc(100% - var(--margin)), #000);
-}
-.motion-paused .fleet { display: none; }
-@media print { .fleet { display: none; } }
 /* Portfolio */
 .about-layout {
   display: grid;

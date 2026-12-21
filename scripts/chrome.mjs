@@ -59,5 +59,4 @@ export const head = `<meta name="theme-color" content="#030508">
 <link rel="preload" href="/assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/portfolio.css">
 <script src="/assets/portfolio.js" defer></script>
-<script src="/assets/sky.js" defer></script>
-<script src="/assets/flight.js" defer></script>`;
+<script src="/assets/sky.js" defer></script>`;

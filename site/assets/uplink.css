@@ -62,13 +62,6 @@
     opacity: 0;
   }
 }
-.profile,
-.work-grid a,
-.capability,
-.blog-feature {
-  position: relative;
-  z-index: 7;
-}
 @media (max-width: 760px) {
   .uplink {
     height: 25%;
