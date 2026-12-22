@@ -4682,5 +4682,74 @@
       }
     ],
     "takeaway": "Ask the support agent one last question. “What’s my ticket number?” Then check three records against the reply. The ticket desk should show one creation, the conversation should contain the correction and the trace should explain which input the model actually saw. A fluent reply alone can hide a mistake in any of the three."
+  },
+  {
+    "date": "2026-12-22",
+    "slug": "2026-12-22-ai-briefing",
+    "title": "Did the duck reach the ball?",
+    "scope": "22 December 2026 · Singapore (UTC+8). Times follow the Hugging Face feed and GitHub releases. Anthropic dates its announcement 21 December.",
+    "summary": "NVIDIA sends a simulated duck after a ball. Claude tackles marked-up slides, a shop assistant checks a hoodie, and Liquid AI speeds up local answers. Each needs a different test.",
+    "intro": "A little robot spots a blue ball across a café. It can name the colour, point its camera in the right direction and still walk straight past it. A shop assistant can recognise a hoodie just as easily and still sell you a size that ran out yesterday. Today’s AI-assisted news digest follows four updates in computer vision and asks a practical question. What would you look at to decide whether the system actually finished the job?",
+    "items": [
+      {
+        "date": "2026-12-22",
+        "title": "Microduck gets a repeatable walk across a virtual café",
+        "news": "In a tutorial published at 01:08, NVIDIA showed how to give Pollen Robotics’ two-legged Microduck a destination in plain language. A Jetson Orin Nano runs the agent and robot controller while a separate workstation simulates the café in Isaac Sim. Nemotron chooses an action, Cosmos finds the ball in the camera view and a tracking controller steers the duck until it stops nearby.",
+        "analysis": "The split gives a developer somewhere to look when the duck veers off course. A correct description of the ball with the wrong movement points to a different problem from a camera scan that misses the ball altogether. The Jetson is real hardware. The floor, the ball and the duck in this demonstration all live in the simulator. A physical robot still has to contend with a slippery floor or a camera that shifts as it walks.",
+        "example": "Reset the simulated café and ask the duck to approach the blue ball. Record which target appears in its camera and where its feet stop. Move the ball to the opposite side, reset the duck and repeat. Check that it steers in a different direction on the second run and stops near the ball each time.",
+        "source": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+        "sourceLabel": "NVIDIA · Microduck in Isaac Sim with Jetson Orin Nano",
+        "image": {
+          "src": "https://raw.githubusercontent.com/pollen-robotics/microduck-app/0fa9c0dadd62d8b397e45505c478c9ce097054e1/src/assets/setup/sit.webp",
+          "alt": "Pollen Robotics’ illustration of a seated Microduck with an orange beak, a camera eye and two feet.",
+          "caption": "Microduck in its seated pose, from Pollen Robotics’ setup guide. NVIDIA starts its simulated sequence by asking the duck to sit, then stand.",
+          "credit": "Pollen Robotics · Microduck app",
+          "source": "https://github.com/pollen-robotics/microduck-app/blob/0fa9c0dadd62d8b397e45505c478c9ce097054e1/src/assets/setup/sit.webp",
+          "width": 495,
+          "height": 700,
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/pollen-robotics/microduck-app/blob/0fa9c0dadd62d8b397e45505c478c9ce097054e1/LICENSE"
+        }
+      },
+      {
+        "date": "2026-12-22",
+        "title": "Claude’s new models take on edits that depend on position",
+        "news": "Anthropic released Claude Opus 5.6 and Sonnet 5.6, making Sonnet 5.6 the default on its free plan. In one company test, two versions of Sonnet had to interpret red pen corrections on a mock slide deck. Anthropic reports that Sonnet 5.6 completed all 1,048 edits correctly. Its predecessor missed 44, sometimes moving text to the wrong row or putting a bullet in the wrong place.",
+        "analysis": "That last detail matters to anyone reviewing a table. A figure can survive an edit digit for digit and still end up under the wrong customer’s name. The deck was a controlled company exercise. A team evaluating the upgrade could start with a few awkward examples from the layouts it actually uses.",
+        "example": "Make a slide with two adjacent rows labelled North and South, both showing 42. Draw an arrow from a handwritten 47 to South. Ask Claude to apply the mark. Check that South now reads 47, North still reads 42 and neither row has moved.",
+        "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "sourceLabel": "Anthropic · Claude Opus 5.6 and Sonnet 5.6 launch and evaluations"
+      },
+      {
+        "date": "2026-12-22",
+        "title": "A camera identifies a hoodie and the catalogue checks stock",
+        "news": "OpenAI’s Python Agents SDK release 0.29.0, published at 05:11, includes a clothing shop example for GPT-Live. A caller can show a garment or describe it aloud. The assistant passes a request to a specialist that checks a fictional catalogue, including when the caller changes their mind about a colour or size.",
+        "analysis": "The image offers a rough match for style and colour. The customer supplies the size and the shop supplies availability. Keeping those sources separate makes it easier to spot a stale answer. There is also a practical privacy detail in the demo. Camera sharing continues during standby and while the microphone is muted. Use Stop sharing to end the video feed.",
+        "example": "Try the demo by voice first. Ask for a medium navy hoodie and then change the request to a red XL. The sample catalogue has 36 of the first and zero of the second. Look for a fresh stock check and a sold-out response on the second turn.",
+        "source": "https://github.com/openai/openai-agents-python/blob/v0.29.0/examples/live/app/README.md",
+        "sourceLabel": "OpenAI Agents SDK · GPT-Live clothing assistant, sample stock and camera behaviour"
+      },
+      {
+        "date": "2026-12-22",
+        "title": "Liquid AI makes the answer arrive faster on a phone",
+        "news": "At 02:12, Liquid AI announced DFlash2 companion models for LFM3. A smaller model sketches several possible continuations. The main model checks those branches together, reducing the number of times it has to run to finish an answer. In Liquid AI’s tests on a warmed-up Galaxy S26 Ultra, its four-bit vision model generated 195 tokens per second with the helper, up from 51 on its own.",
+        "analysis": "The result measures how fast the answer comes out once generation is under way. A shopper waiting for a short colour label also waits for the app to process the photograph. That delay could account for most of the interaction, even with a much faster decoder.",
+        "example": "On a supported device, use the same garment photo with the helper on and off. Request a one-word colour and then a detailed description. Time the first visible word and the end of each answer separately. Compare the colour against the original label in all four trials.",
+        "source": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+        "sourceLabel": "Liquid AI · DFlash2 for LFM3 and device measurements",
+        "image": {
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Galaxy_S26_Ultra_-_1.jpg/960px-Galaxy_S26_Ultra_-_1.jpg",
+          "alt": "A hand holds a Samsung Galaxy S26 Ultra with a purple display in a shop in Nagoya.",
+          "caption": "A Galaxy S26 Ultra on display in Nagoya. Liquid AI used this phone model for its on-device measurements. The photograph shows a retail unit.",
+          "credit": "Kyu3a · Wikimedia Commons",
+          "source": "https://commons.wikimedia.org/wiki/File:Galaxy_S26_Ultra_-_1.jpg",
+          "width": 960,
+          "height": 1280,
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      }
+    ],
+    "takeaway": "Move the ball. Keep the two numbers identical. Change the size halfway through the call. These small changes force a system to use the evidence in front of it. They also make a good first test before timing anything. A faster walk to the old corner still leaves the duck a long way from the ball."
   }
 ]
