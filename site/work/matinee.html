@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Matinée · Cinema | Haiyang Xu</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="matinee.css">
+  <script defer src="matinee.js"></script>
+</head>
+<body class="matinee">
+  <aside>
+    <a href="/#work"><img width="39" height="18" src="/assets/favicon.svg" alt="HX"> Portfolio</a>
+    <a class="switch-demo" href="/work/relay.html">Next<span> · Relay</span> →</a>
+    <a href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20matinee">Contact ↗</a>
+  </aside>
+  <main>
+    <div class="marquee">
+      <h1><span aria-hidden="true">✳</span> Matinée</h1>
+      <div id="films" role="group" aria-label="Choose a film"></div>
+    </div>
+    <div class="theatre">
+      <div class="poster">
+        <canvas width="900" height="1260" role="img" id="poster"></canvas>
+      </div>
+      <section class="booking" aria-labelledby="film">
+        <h2 id="film"></h2>
+        <p id="info"></p>
+        <div id="times" role="group" aria-label="Choose a showtime"></div>
+        <div class="auditorium">
+          <div class="screen">Screen</div>
+          <div id="seats" role="group" aria-label="Choose up to six seats"></div>
+          <div class="key">
+            <span>Available</span><span>Occupied</span><span>Selected</span>
+          </div>
+        </div>
+        <div class="bill">
+          <div role="status"><strong id="total"></strong><p id="selection"></p></div>
+          <button id="preview" disabled>Preview ticket <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="note">Cinema demo · S$14 per seat · No charges or reservations</p>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="ticket-heading">
+    <button class="close" aria-label="Close preview">×</button>
+    <h2 id="ticket-heading">Your souvenir ticket</h2>
+    <canvas id="ticket" width="1440" height="640" role="img"></canvas>
+    <p>For your collection only. This ticket is for a fictional screening.</p>
+    <a id="download" class="action">Download PNG</a>
+  </dialog>
+</body>
+</html>

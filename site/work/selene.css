@@ -1,0 +1,375 @@
+@font-face {
+  font-family: Manrope;
+  src: url(/assets/manrope.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Plex;
+  src: url(/assets/plex-mono.woff2);
+}
+.selene {
+  --paper: #07090d;
+  --ink: #faf8f3;
+  --accent: #ffac61;
+  --line: #ffffff30;
+  --dim: #b0b9c9;
+  --type: Manrope, sans-serif;
+  font-family: var(--type);
+}
+.selene main {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 29% 37%, #182438 0%, #0c111b 34%, #06080c 65%);
+  min-height: calc(100svh - 56px);
+  padding: 0 max(5vw, (100vw - 1440px)/2);
+}
+#stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.masthead,
+.controls,
+.controls label,
+.credits,
+.selene dl div {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  gap: 26px;
+}
+.selene h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+.masthead > span,
+.controls,
+.credits {
+  color: var(--dim);
+  font-size: 14px;
+}
+.selene button {
+  background: none;
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  color: var(--ink);
+}
+#reset {
+  margin-left: auto;
+  background: none;
+  color: var(--ink);
+}
+#reset:hover {
+  background: #ffffff13;
+}
+#reset span {
+  color: var(--accent);
+  margin-left: 6px;
+  font-size: 17px;
+}
+.selene button:hover,
+.selene button:focus-visible {
+  background: #ffffff13;
+  border-color: var(--accent);
+}
+.selene :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 57% 43%;
+  align-items: center;
+}
+.viewer {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: clamp(42px, 4.2vw, 72px) 0 20px;
+  gap: clamp(38px, 4vw, 68px);
+  overflow: hidden;
+}
+.disc {
+  position: relative;
+  width: min(36vw, 55vh, 620px);
+  aspect-ratio: 1;
+}
+.disc::before,
+.disc::after {
+  position: absolute;
+  content: "";
+  inset: -6%;
+  border: 1px solid #bfcede38;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.disc::after {
+  inset: -8%;
+  border: 0;
+  background: repeating-conic-gradient(#c6ddff88 0 0.18deg, transparent 0.18deg 5deg);
+  mask: radial-gradient(closest-side, transparent 96%, black 96.1%, black 99%, transparent 99.1%);
+}
+#sphere,
+#pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+#sphere {
+  cursor: grab;
+  touch-action: none;
+  box-shadow: -12px -7px 62px #98b7ff17;
+}
+#sphere:active {
+  cursor: grabbing;
+}
+#pins {
+  pointer-events: none;
+}
+#pins i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #111b,
+    0 0 6px #000;
+}
+#pins .selected {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 3px #38210b,
+    0 0 0 6px #ffb978b0,
+    0 0 18px 4px #ffc082;
+}
+#pins .selected::after {
+  content: attr(data-id);
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  font:
+    14px Plex,
+    monospace;
+  padding: 4px 8px;
+  background: #180e02df;
+  color: #ffcb9d;
+  border-radius: 3px;
+}
+.viewer.enlarged .disc {
+  transform: scale(1.54);
+}
+.viewer.enlarged .disc::before,
+.viewer.enlarged .disc::after,
+.viewer.enlarged .plus {
+  display: none;
+}
+.controls {
+  position: relative;
+  gap: 24px;
+  justify-content: center;
+  min-height: 44px;
+}
+.enlarged .controls {
+  background: #080d17ed;
+  box-shadow: 0 0 0 9px #080d17ed;
+  border-radius: 22px;
+}
+.controls label {
+  gap: 11px;
+  margin: 0;
+}
+.controls input {
+  padding: 0;
+  width: 108px;
+  accent-color: var(--accent);
+  height: 32px;
+}
+#zoom {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+#mission {
+  width: 92%;
+  max-width: 490px;
+  justify-self: center;
+}
+#date,
+#coords,
+.selene dd {
+  font:
+    16px Plex,
+    monospace;
+}
+#date {
+  color: var(--accent);
+}
+#date::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  border-top: 1px solid;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+#name {
+  font: 500 clamp(62px, 7.35vw, 116px)/1.06 var(--type);
+  letter-spacing: -0.075em;
+  margin: 20px 0 6px;
+}
+#site {
+  font-size: clamp(24px, 2.3vw, 36px);
+  letter-spacing: -0.04em;
+}
+#coords {
+  color: var(--dim);
+  margin-top: 8px;
+}
+.selene dl {
+  margin: clamp(24px, 3vw, 52px) 0 0;
+}
+.selene dl div {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.selene dt {
+  color: var(--dim);
+}
+.selene dd {
+  margin: 0;
+}
+.missions {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 10px 0 0;
+}
+.missions button {
+  border: 0;
+  border-top: 1px solid #ffffff44;
+  border-radius: 0;
+  text-align: left;
+  padding: 20px 8px;
+  position: relative;
+  color: var(--dim);
+  font-size: clamp(14px, 1.42vw, 22px);
+  white-space: nowrap;
+}
+.missions button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  position: absolute;
+  top: -5px;
+  left: 8px;
+  background: currentColor;
+}
+.missions button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: linear-gradient(#ffb25e16, transparent);
+}
+.credits {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 30px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+@media (max-width: 800px) {
+  .masthead {
+    gap: 12px;
+    padding: 16px 0;
+  }
+  .masthead > span {
+    display: none;
+  }
+  .selene h1 {
+    font-size: 26px;
+  }
+  .split {
+    display: flex;
+    flex-direction: column;
+  }
+  .viewer {
+    width: 100%;
+    padding: 36px 0 16px;
+    gap: 33px;
+  }
+  .disc {
+    width: min(65vw, 360px);
+  }
+  .controls {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .controls input {
+    width: 70px;
+  }
+  #mission {
+    width: 100%;
+    max-width: none;
+    padding: 10px 0 20px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  #name {
+    grid-area: 1/1;
+    font-size: clamp(34px, 9vw, 56px);
+    margin: 0;
+  }
+  #date {
+    grid-area: 1/2;
+    font-size: 13px;
+  }
+  #date::before {
+    display: none;
+  }
+  #site,
+  #coords,
+  .selene dl {
+    grid-column: 1/-1;
+  }
+  #site {
+    font-size: 21px;
+    margin-top: 5px;
+  }
+  #coords {
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .selene dl {
+    margin: 16px 0 0;
+  }
+  .selene dl div {
+    padding: 8px 0;
+  }
+  .selene dt,
+  .selene dd {
+    font-size: 14px;
+  }
+  .missions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .missions button {
+    padding: 16px 8px;
+    font-size: 16px;
+  }
+}

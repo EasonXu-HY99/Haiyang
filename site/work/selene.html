@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Selene · Lunar atlas | Haiyang Xu</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="selene.css">
+  <script defer src="selene.js"></script>
+</head>
+<body class="selene">
+  <aside>
+    <a href="/#work"><img width="39" height="18" src="/assets/favicon.svg" alt="HX"> Portfolio</a>
+    <a class="switch-demo" href="/work/matinee.html">Next<span> · Matinée</span> →</a>
+    <a href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20selene">Contact ↗</a>
+  </aside>
+  <main>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="masthead">
+      <h1><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M18 1a17 17 0 1 0 17 17A18 18 0 0 1 18 1Z"/><circle cx="27" cy="9" r="4" fill="var(--accent)"/></svg>Selene</h1>
+      <span>Lunar landing atlas</span>
+      <button id="reset">Reset view <span aria-hidden="true">↺</span></button>
+    </div>
+    <div class="split">
+      <div class="viewer">
+        <div class="disc">
+          <canvas id="sphere" width="840" height="840" role="img" tabindex="0" aria-label="Moon. Drag or use arrow keys to rotate. Select a landing below to centre the view."></canvas>
+          <div id="pins" aria-hidden="true"></div>
+        </div>
+        <div class="controls">
+          <span>Drag to rotate</span>
+          <label>Light <input type="range" min="-90" max="90" value="-28" id="sun" aria-label="Light angle in degrees"></label>
+          <button id="zoom" type="button" aria-label="Enlarge Moon" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M12.7 12.7 19 19M4.5 8h7"/><path class="plus" d="M8 4.5v7"/></svg></button>
+        </div>
+      </div>
+      <section aria-live="polite" aria-atomic="true" id="mission">
+        <p id="date"></p>
+        <h2 id="name"></h2>
+        <p id="site"></p>
+        <p id="coords"></p>
+        <dl>
+          <div><dt>Distance travelled</dt><dd id="distance"></dd></div>
+          <div><dt>Time outside</dt><dd id="hours"></dd></div>
+          <div><dt>Samples returned</dt><dd id="weight"></dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="missions" role="group" aria-label="Explore the six Apollo landings"></div>
+    <div class="credits"><span>1969–1972 &nbsp; / &nbsp; Six crewed landings</span><span>NASA &nbsp;<a href="https://science.nasa.gov/svs/cgi-moon-kit/">LRO texture</a> &nbsp;·&nbsp; <a href="https://nssdc.gsfc.nasa.gov/planetary/lunar/apolloland.html">Mission data</a></span></div>
+  </main>
+</body>
+</html>

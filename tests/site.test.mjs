@@ -20,8 +20,9 @@ test('current role and scope are accurate; excluded projects remain absent', () 
   assert.match(html,/BlueVoyant/); assert.match(html,/Microsoft Defender/);
   assert.doesNotMatch(html,/IntelliPath|Intellipipe|Finance Calendar|\{\{\w+\}\}/i);
 });
-test('the portfolio links all five demos in a cycle and includes them in search and sitemap', async () => {
-  const demos = ['kiso', 'loopline', 'osteria', 'studio', 'ledger'];
+test('the portfolio links all eight demos in a cycle and includes them in search and sitemap', async () => {
+  const demos = ['selene', 'matinee', 'relay', 'kiso', 'loopline', 'osteria', 'studio', 'ledger'];
+  assert.deepEqual([...html.matchAll(/href="work\/([a-z]+)\.html"/g)].map(match => match[1]), demos);
   const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
   const search = await readFile(path.join(root, 'dist/assets/portfolio.js'), 'utf8');
   assert.doesNotMatch(html + search, /#firewall|Traffic simulation|Launch spacecraft flyby/i);
@@ -30,6 +31,7 @@ test('the portfolio links all five demos in a cycle and includes them in search 
     assert.ok(html.includes(`href="${url}"`) && html.includes(`src="work/${name}-preview.jpg"`));
     assert.ok(sitemap.includes('/' + url) && search.includes('/' + url));
     const demo = await readFile(path.join(root, 'dist', url), 'utf8');
+    assert.ok(demo.includes('href="/#work"'));
     const next = demos[(i + 1) % demos.length];
     assert.ok(demo.includes(`href="/work/${next}.html"`));
     for (const [, asset] of demo.matchAll(/(?:src|href)="([^":#?]+\.(?:js|css|jpg|woff2|webp|svg))"/g)) {

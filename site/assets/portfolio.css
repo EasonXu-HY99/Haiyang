@@ -1192,6 +1192,7 @@ summary {
 }
 .work-grid img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1.55;
   object-fit: cover;
   object-position: top;

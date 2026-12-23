@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <title>Relay · Security triage lab | Haiyang Xu</title>
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="relay.css">
+  <script defer src="relay.js"></script>
+</head>
+<body class="relay">
+  <aside>
+    <a href="/#work"><img width="39" height="18" src="/assets/favicon.svg" alt="HX"> Portfolio</a>
+    <a class="switch-demo" href="/work/kiso.html">Next<span> · Kiso Prints</span> →</a>
+    <a href="mailto:haiyangeasoon@gmail.com?subject=Project%20enquiry%20%E2%80%93%20relay">Contact ↗</a>
+  </aside>
+  <div class="labbar">
+    <h1><svg viewBox="0 0 40 40" height="38" width="38" aria-hidden="true"><path fill="#454bdd" d="M1 12 20 1l19 11v8L20 9 1 20Zm0 10 19-11 19 11v7L20 18 1 29Zm6 6 13-7 13 7-13 8Z"/></svg>Relay</h1>
+    <span>Security triage lab</span>
+    <button id="restart">Start over</button>
+    <button id="report" disabled>Save report <span aria-hidden="true">↓</span></button>
+  </div>
+  <main>
+    <div class="rail">
+      <div class="rail-head"><h2>Case queue</h2><span id="progress"></span></div>
+      <div id="queue" role="group" aria-label="Choose a case"></div>
+      <p class="hint">Fictional alerts · Tap the events to review the evidence.</p>
+      <div class="guide"><h3>How to play</h3><p>Open each event in the diagram. Decide what to do with the alert, then compare your call with the case review.</p><p>Fictional data. Your choices stay in this tab.</p></div>
+    </div>
+    <div class="workspace">
+      <div class="case-title"><span id="case-id"></span><h2 id="subject"></h2></div>
+      <p id="prompt"></p>
+      <div class="diagram" role="group" aria-label="Event sequence in Singapore time">
+        <svg class="wires" viewBox="0 0 800 138" preserveAspectRatio="none" aria-hidden="true">
+          <path id="route" d="M100 65H160L240 107H355L446 44H557L650 89H700" />
+          <use href="#route"/>
+        </svg>
+        <div id="nodes"></div>
+      </div>
+      <div class="evidence" aria-live="polite">
+        <div><span id="source"></span><span id="examined"></span></div>
+        <p id="fact"></p>
+      </div>
+      <section class="actionbar">
+        <h3>What’s your call?</h3>
+        <div id="options" role="group" aria-label="Decide how to handle the case">
+          <button>Close as expected</button>
+          <button>Request context</button>
+          <button>Escalate</button>
+        </div>
+      </section>
+      <section id="review" hidden tabindex="-1">
+        <h3 id="outcome"></h3><p id="reason"></p>
+        <button id="next-case">Next case</button>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="restart-title">
+    <h2 id="restart-title">Start over?</h2>
+    <p>This clears your decisions for all three cases.</p>
+    <form method="dialog"><button value="cancel">Keep playing</button><button value="restart">Clear decisions</button></form>
+  </dialog>
+</body>
+</html>

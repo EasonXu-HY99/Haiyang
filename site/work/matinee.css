@@ -1,0 +1,359 @@
+.matinee {
+  --paper: #faf3e4;
+  --ink: #3c1b1d;
+  --line: #cdbba4;
+  --accent: #ac2c1c;
+  --type: Fraunces, Georgia, serif;
+}
+.matinee main {
+  width: min(89%, 1210px);
+  margin: auto;
+}
+.marquee,
+.bill,
+.key,
+#times,
+#films {
+  display: flex;
+  align-items: center;
+}
+.marquee,
+.bill {
+  justify-content: space-between;
+}
+.marquee {
+  padding: 18px 0;
+  border-bottom: 3px double var(--ink);
+  gap: 16px;
+}
+.marquee h1 {
+  font-size: clamp(36px, 3.5vw, 54px);
+  margin: 0;
+  color: var(--accent);
+}
+.marquee h1 span {
+  font-family: Arial, sans-serif;
+  display: inline-block;
+  vertical-align: top;
+}
+#films {
+  gap: clamp(14px, 3vw, 52px);
+}
+#films button {
+  padding: 6px 0;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  font-size: 17px;
+}
+#films button[aria-pressed="true"],
+#films button:hover {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+#films button[aria-pressed="true"] {
+  font-weight: bold;
+}
+.theatre {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: center;
+  gap: 8%;
+  margin: clamp(32px, 3.5vw, 64px) 2% 60px;
+}
+.poster {
+  transform: rotate(-1.4deg);
+  padding: 9px;
+  background: #fffbf0;
+  box-shadow:
+    0 12px 32px -14px #39150791,
+    0 2px 6px #39150725;
+}
+.matinee canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.booking {
+  text-align: center;
+  min-width: 0;
+}
+.booking h2 {
+  font-size: clamp(44px, 5vw, 76px);
+  margin: 0;
+  letter-spacing: -0.055em;
+}
+#info {
+  color: #745745;
+  margin: 10px 0 22px;
+  font-size: 16px;
+}
+#times {
+  gap: 12px;
+  justify-content: center;
+}
+#times button {
+  padding: 8px 24px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 16px;
+  color: inherit;
+}
+#times button:hover {
+  border-color: var(--ink);
+}
+#times button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.auditorium {
+  max-width: 505px;
+  margin: 32px auto 28px;
+}
+.screen {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  padding: 9px 0 20px;
+  position: relative;
+  overflow: hidden;
+  color: #795d4e;
+}
+.screen:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4%;
+  width: 108%;
+  border-top: 3px solid var(--ink);
+  border-radius: 50%;
+  height: 64px;
+  box-shadow: inset 0 10px 8px -12px #805a43;
+}
+#seats {
+  display: grid;
+  grid-template-columns: 20px repeat(4, 1fr) 5% repeat(4, 1fr) 20px;
+  align-items: center;
+  row-gap: 6px;
+  justify-items: center;
+}
+#seats > span {
+  color: #83664f;
+  font-size: 13px;
+}
+#seats button {
+  width: 100%;
+  max-width: 44px;
+  height: 36px;
+  position: relative;
+  background: none;
+  border-radius: 5px;
+  color: #70473e;
+  font-size: 12px;
+  padding: 0;
+  isolation: isolate;
+}
+#seats button:before,
+.key span:before {
+  content: "";
+  border-radius: 7px 7px 4px 4px;
+  border: 1px solid #a47a65;
+  border-bottom-width: 4px;
+}
+#seats button:before {
+  position: absolute;
+  inset: 0 7%;
+  z-index: -1;
+}
+#seats button:disabled,
+.key span:nth-child(2):before {
+  color: transparent;
+  cursor: default;
+}
+#seats button:disabled:before,
+.key span:nth-child(2):before {
+  background: #ddcfbd;
+  border-color: #ddcfbd;
+}
+#seats button[aria-pressed="true"]:before,
+.key span:last-child:before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+#seats button[aria-pressed="true"] {
+  color: white;
+  font-weight: bold;
+}
+#seats button:enabled:hover {
+  transform: translateY(-2px);
+  filter: none;
+}
+#seats button:enabled:hover:before {
+  border-color: var(--accent);
+}
+.key {
+  margin-top: 20px;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+}
+.key span:before {
+  display: inline-block;
+  width: 13px;
+  height: 11px;
+  border-radius: 4px;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.bill {
+  border-top: 1px dashed #a78a78;
+  padding: 21px 0 15px;
+  text-align: left;
+  gap: 8px;
+}
+.bill strong {
+  font-size: 23px;
+  line-height: 1.15;
+}
+#selection,
+.note,
+.matinee dialog p {
+  font-size: 14px;
+  color: #795642;
+  margin-top: 3px;
+}
+#preview,
+#download {
+  padding: 15px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  flex: none;
+}
+#preview:disabled {
+  opacity: 0.54;
+  cursor: default;
+}
+.matinee :focus-visible {
+  outline: 3px solid #aa3f08;
+  outline-offset: 4px;
+}
+.matinee dialog {
+  width: min(94vw, 660px);
+  text-align: center;
+}
+#ticket-heading {
+  font-size: clamp(26px, 4vw, 38px);
+  margin: 5px 0 24px;
+}
+#ticket {
+  margin: 0 0 18px;
+}
+@media (max-width: 950px) {
+  .matinee main {
+    width: 92%;
+  }
+  .theatre {
+    margin-inline: 0;
+    gap: 5%;
+  }
+  #seats button {
+    height: 32px;
+  }
+  .key {
+    gap: 12px;
+  }
+  #times button {
+    padding-inline: 18px;
+  }
+  .bill strong {
+    font-size: 20px;
+  }
+  #preview {
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 760px) {
+  .marquee {
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 0 10px;
+  }
+  #films {
+    width: 100%;
+    justify-content: space-evenly;
+    gap: 4px;
+  }
+  #films button {
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+  .theatre {
+    display: block;
+    position: relative;
+    margin: 24px auto 40px;
+    max-width: 510px;
+  }
+  .poster {
+    width: 25%;
+    padding: 4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .booking h2,
+  #info,
+  #times {
+    margin-left: 29%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .booking h2 {
+    font-size: clamp(30px, 8.7vw, 48px);
+    padding-top: 4%;
+  }
+  #info {
+    font-size: 13px;
+    margin-block: 8px 14px;
+  }
+  #times {
+    gap: 5px;
+  }
+  #times button {
+    font-size: 14px;
+    padding: 8px 0;
+    flex: 1;
+  }
+  .auditorium {
+    margin: 12% auto 24px;
+  }
+  #seats {
+    grid-template-columns: 14px repeat(4, 1fr) 3% repeat(4, 1fr) 14px;
+  }
+  .note {
+    font-size: 12px;
+  }
+  #preview {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .key {
+    font-size: 12px;
+    gap: 9px;
+  }
+  .bill strong {
+    font-size: 17px;
+  }
+  #preview {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #seats button,
+  .poster {
+    transition: transform 0.2s;
+  }
+  .poster:hover {
+    transform: rotate(0);
+  }
+}

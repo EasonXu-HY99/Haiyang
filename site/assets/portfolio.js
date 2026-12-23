@@ -122,6 +122,9 @@ const sections = ["Home", "About", "Experience", "Expertise", "Work", "Contact"]
   url: "/#" + title.toLowerCase(),
 }));
 sections.push(
+  { title: "Selene · Lunar atlas", url: "/work/selene.html", keywords: "demo moon nasa apollo space landing" },
+  { title: "Matinée · Cinema booking", url: "/work/matinee.html", keywords: "demo matinee film movie seats tickets" },
+  { title: "Relay · Security triage lab", url: "/work/relay.html", keywords: "demo cybersecurity soc incidents alerts investigation" },
   { title: "Kiso Prints · Frame a print", url: "/work/kiso.html" },
   { title: "Loopline · Drum machine", url: "/work/loopline.html" },
   { title: "Rosso Osteria · Restaurant", url: "/work/osteria.html" },
