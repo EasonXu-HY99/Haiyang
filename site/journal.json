@@ -539,7 +539,18 @@
         "analysis": "This is an engaging teaching resource for comparing how the sky appears at different wavelengths. For research use, inspect the provenance layer before interpreting a feature: a prediction cannot establish a newly observed object in an unobserved region. The project’s own caveats also matter when comparing its map with the data used to construct it. More generally, scientific AI outputs should keep measurements, transformations and estimates distinguishable. A smooth visual presentation is valuable for exploration, but should never remove the information needed to judge what each region can support.",
         "source": "https://menard.pha.jhu.edu/uvmap/",
         "sourceLabel": "Brice Ménard: UV sky map, method, provenance and limitations",
-        "example": "Pick a patch near the boundary of a survey and compare the observation mask with the completed sky map. Mark each bright feature as observed or estimated. Count only features with measurements when reporting the observed sample size, and keep estimated candidates on a separate follow-up list."
+        "example": "Pick a patch near the boundary of a survey and compare the observation mask with the completed sky map. Mark each bright feature as observed or estimated. Count only features with measurements when reporting the observed sample size, and keep estimated candidates on a separate follow-up list.",
+        "image": {
+          "src": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia15/pia15416/PIA15416.jpg?w=1024&h=762&fit=clip",
+          "alt": "A tilted view of the Andromeda galaxy in ultraviolet light, with blue rings around a bright central bulge.",
+          "caption": "GALEX assembled this view of Andromeda from 11 ultraviolet observations. It illustrates the type of measured imagery the sky map draws on. Blue represents far-ultraviolet light and orange represents near-ultraviolet light.",
+          "credit": "NASA/JPL-Caltech · GALEX, PIA15416",
+          "source": "https://science.nasa.gov/photojournal/andromeda/",
+          "width": 1023,
+          "height": 762,
+          "license": "NASA media guidelines",
+          "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        }
       }
     ],
     "takeaway": "The common lesson is to preserve the path from an output back to its evidence. Ask what can be reproduced, what was permitted and what was actually measured. Those questions produce different checks in different settings, but all make a result easier to challenge constructively. A useful evaluation record includes the input, the expected boundary, the observed output and the unresolved question. Keep that record small enough to repeat after a product update. The evaluation ideas in this edition are editorial suggestions, not experiments performed for this journal.",
@@ -4751,5 +4762,65 @@
       }
     ],
     "takeaway": "Move the ball. Keep the two numbers identical. Change the size halfway through the call. These small changes force a system to use the evidence in front of it. They also make a good first test before timing anything. A faster walk to the old corner still leaves the duck a long way from the ball."
+  },
+  {
+    "date": "2026-12-23",
+    "slug": "2026-12-23-ai-briefing",
+    "title": "The pendulum that arrived late",
+    "scope": "23 December 2026 · Singapore (UTC+8). All three preprints appeared in the 23 December arXiv listings. Their first submissions were on 22 December UTC, after midnight here.",
+    "summary": "A pendulum misses its mark, a film opens with six seconds of black and two robot controllers trade places under a deadline. Three new studies show what a single score can hide.",
+    "intro": "Look at the stopwatch in the picture above. It reads 0.47 seconds. Now find the blue ball and the vertical line behind it. If you know how long this pendulum takes to swing, you might be tempted to tell the researchers that something is wrong with their clock. They changed the physics. Today’s AI-assisted news digest looks at three experiments where a small detail changes how you would judge an AI agent’s work.",
+    "cover": {
+      "src": "https://alienlab-bench.github.io/assets/img/labs/phys-pendulum_alien.webp",
+      "alt": "The simulated pendulum bob sits near the 64 cm mark, to the right of the centre line at 50 cm. The timer reads 0.47 seconds.",
+      "caption": "AlienLab’s altered pendulum at 0.47 seconds. The blue bob still has 14 cm to travel horizontally before it reaches the centre line.",
+      "credit": "Wangyu Feng and colleagues · AlienLab, Figure 8, altered trial (original panel)",
+      "source": "https://arxiv.org/pdf/2612.37602v1#page=17",
+      "width": 720,
+      "height": 540,
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "items": [
+      {
+        "date": "23 December 2026 · Machine learning research",
+        "title": "AlienLab changes the rules of a familiar experiment",
+        "news": "Wangyu Feng and colleagues built 116 virtual laboratories and gave each one three variations. In each trial, the researchers quietly changed between one and three scientific laws. An agent can operate the instruments and inspect images of the results. For the pendulum above, a full swing back to the starting point takes 1.88 seconds. The researchers moved the first centre crossing from a quarter of that time to 30%. The control below shows what the usual rule predicts.",
+        "image": {
+          "src": "https://alienlab-bench.github.io/assets/img/labs/phys-pendulum_factual.webp",
+          "alt": "In the control experiment the blue bob lines up with the 50 cm mark and the centre line at 0.47 seconds.",
+          "caption": "Same release angle, same reading on the clock. In the control simulation the bob has already reached the centre.",
+          "credit": "Wangyu Feng and colleagues · AlienLab, Figure 8, control trial (original panel)",
+          "source": "https://arxiv.org/pdf/2612.37602v1#page=17",
+          "width": 720,
+          "height": 540,
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "analysis": "The team required a proposed rule to predict unseen cases and the agent to point to experiments that supported it. Claiming an extra change also cost the agent a complete result. That gives a teacher a useful way to mark a lab report. Ask which observation would have come out differently under a competing explanation. The researchers know the answer in this simulator because they wrote the rules. An open research question rarely comes with that luxury.",
+        "example": "Cover the first image. For a 1.88-second period, calculate the first crossing under each rule. You should get 0.47 seconds and 0.564 seconds. Uncover the image and check the bob’s position. A single frame can rule out the earlier crossing on this first swing. What additional frame would you request to check the later one?",
+        "source": "https://arxiv.org/abs/2612.37602v1",
+        "sourceLabel": "Feng et al. · AlienLab, experimental design and results"
+      },
+      {
+        "date": "23 December 2026 · Video agents",
+        "title": "A video tool returns a file with six seconds of black",
+        "news": "Yuxi Chen and colleagues introduced VAgentX, a benchmark that records how agents make and repair videos. In one test, the researchers arranged for a tool to return a black clip without an error. In a documented OpenCode run, the first call succeeded and incurred a charge. The agent then spent 21 more calls retrying two other shots after a timeout. The finished film ran for 18 seconds. Its entire opening third was black.",
+        "analysis": "A producer checking the log might spend the afternoon investigating the timeout. A viewer would spot the opening problem in a second. Across this round, 12 of the 23 films OpenCode delivered retained the planted black clip. That fraction describes a deliberate stress test. It tells us how often this setup missed a known fault, leaving the frequency of such faults in ordinary production open.",
+        "example": "Make a disposable cut of three six-second shots of a street, a doorway and a kitchen. Replace the street shot with black while keeping its duration. Ask a reviewer to identify the scene at seconds 3, 9 and 15. A useful review flags the missing street scene and leaves the other two shots alone.",
+        "source": "https://arxiv.org/html/2612.37373v1",
+        "sourceLabel": "Chen et al. · VAgentX, Figure 10 and Table 11"
+      },
+      {
+        "date": "23 December 2026 · Robotics",
+        "title": "A three-minute deadline changes which robot finishes ahead",
+        "news": "In RUA-Arena, Xingwu Zhang and colleagues let robot agents practise in simulated rooms, froze what they had learned and tested them under changed conditions. The team compared seven ways of organising an agent’s tools, code and memory. With GPT-6.3 Astra as the underlying model, EmbodiedEvo completed 68.9% of the held-out tasks and RPent completed 67.2%. Their overall results were statistically too close to separate. At three minutes, RPent had already solved more than twice as many tasks.",
+        "analysis": "Consider a robot clearing a work surface before the next demonstration. A late finish still leaves someone scrambling to reset the table. The comparison gives a lab a reason to measure elapsed time across every retry. The results depend on the model and the simulated setup. Real equipment adds its own delays, so a lab would need to measure those separately.",
+        "example": "Suppose controller A finishes three simulated resets in 90, 170 and 240 seconds. Controller B takes 110, 150 and 175 seconds. Give each a 180-second deadline. Both finish all three eventually, but only B clears the table in time for every demonstration. Include retries in the clock.",
+        "source": "https://arxiv.org/html/2612.37516v1",
+        "sourceLabel": "Zhang et al. · RUA-Arena, Table 2 and time-aware evaluation"
+      }
+    ],
+    "takeaway": "Before running an evaluation, write down one moment worth inspecting. For the pendulum it was the quarter-period mark. For the editor it was the first shot. For the robot it was the start of the next demonstration. Choosing that moment in advance makes it harder to explain away a miss after seeing a favourable average."
   }
 ]
