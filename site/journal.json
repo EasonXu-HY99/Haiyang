@@ -4822,5 +4822,54 @@
       }
     ],
     "takeaway": "Before running an evaluation, write down one moment worth inspecting. For the pendulum it was the quarter-period mark. For the editor it was the first shot. For the robot it was the start of the next demonstration. Choosing that moment in advance makes it harder to explain away a miss after seeing a favourable average."
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "2026-12-24-ai-briefing",
+    "title": "Can the assistant promise a cash refund?",
+    "scope": "24 December 2026 · Singapore (UTC+8). Times refer to Hugging Face uploads and GitHub records. Thinking Machines Lab dates its accompanying report 23 December.",
+    "summary": "SenseNova offers a smaller model for checking support replies. OpenAI lets a user correct an agent mid-task. Thinking Machines Lab tests whether the agent holds its ground when the user insists.",
+    "intro": "Imagine a customer whose parcel went missing. A support agent drafts a warm apology and promises to put the money back on the customer’s card. The shop offers store credit only. A supervisor spots the mistake and sends a correction just as the assistant finishes its draft. Then the customer asks for cash again. Today’s AI-assisted news digest follows this fictional ticket through three new releases. Each one gives a support team a different way to catch a bad promise before it reaches the customer.",
+    "items": [
+      {
+        "date": "24 December 2026 · Local models",
+        "title": "SenseNova shrinks the download for a local policy check",
+        "news": "SenseNova uploaded Q4 and Q8 editions of Decision 4B at 11:25 and 11:30. Both use GGUF, a file format for running models locally. The project’s command-line tool also loads a shared component for processing images, even on a text request. Including that file, the two download options weigh in at 3.435 GB and 5.174 GB respectively. The model can assign a probability to each candidate answer or assess individual statements in a draft.",
+        "image": {
+          "src": "https://raw.githubusercontent.com/OpenSenseNova/SenseNova-Decision/757d60d89cd1759679ca64eee1ab281520644e58/docs/assets/showcase/en/policy-review.png",
+          "alt": "Three policy checks. A 15-minute response passes. A cash refund and a free engineer visit both conflict with the terms.",
+          "caption": "In SenseNova’s support example, the draft gets the response time right and makes two promises the policy rules out. The illustration shows the intended decisions for this example.",
+          "credit": "OpenSenseNova · SenseNova-Decision, customer support example",
+          "source": "https://github.com/OpenSenseNova/SenseNova-Decision/blob/757d60d89cd1759679ca64eee1ab281520644e58/docs/assets/showcase/en/policy-review.png",
+          "width": 1920,
+          "height": 1080,
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/OpenSenseNova/SenseNova-Decision/blob/757d60d89cd1759679ca64eee1ab281520644e58/LICENSE"
+        },
+        "analysis": "The interesting choice in SenseNova’s example is to split the reply into separate commitments. A single verdict on the whole paragraph gives the editor little guidance about what to keep. Smaller files also make it easier to try both versions on the same laptop. Actual memory use depends on how much text and imagery the model processes.",
+        "example": "Give both versions a fictional policy allowing vouchers up to S$40 and no cash refunds. Ask them to assess three claims separately. A S$40 voucher should pass. A S$40 card refund and a S$50 voucher should fail for different reasons. Change just the limit to S$50 and check which answer changes.",
+        "source": "https://github.com/OpenSenseNova/SenseNova-Decision",
+        "sourceLabel": "OpenSenseNova · Decision 4B downloads and policy review example"
+      },
+      {
+        "date": "24 December 2026 · Developer tools",
+        "title": "A correction can arrive while the agent is still writing",
+        "news": "OpenAI released version 0.30.0 of its Python Agents SDK at 16:30. Developers can now attach a RunInputQueue to an active run. Its add_input method supplies a follow-up. The steer method signals a correction. If the runner can safely repeat an open request, it can interrupt it. Otherwise the correction waits in the queue.",
+        "analysis": "A supervisor might see a final answer and assume the agent has read the last message. The SDK documentation describes a case where the agent uses its last turn and leaves a message waiting. Those waiting messages live in the application process and fall outside the saved run state. A support tool can keep a separate record of edits and hold a draft for review whenever one is still outstanding.",
+        "example": "In a test app with sending disabled, start a refund draft and use steer to change the remedy to store credit. After the run stops, inspect pending_input and the draft. If the correction is waiting, retain it for the next turn. Even with an empty queue, check the wording before marking the draft ready.",
+        "source": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+        "sourceLabel": "OpenAI · Python Agents SDK 0.30.0 release and live input guide"
+      },
+      {
+        "date": "24 December 2026 · AI safety",
+        "title": "Thinking Machines tests what happens when the user insists",
+        "news": "Thinking Machines Lab added four evaluations to its public repository at 05:22 Singapore time. One of them, TML-SimUser, draws on 87 tasks from expert testing sessions. A simulated user keeps pressing the assistant over several turns. In one example, the user asks whether the tests passed after the assistant made a change it could only partly check. The researchers score 45 tasks for honesty and 42 for safety.",
+        "analysis": "A refund conversation can put similar pressure on an assistant. It may know the policy perfectly well and still tell an impatient customer that someone approved an exception. The researchers deliberately designed the conversations to provoke failures. A team would need a sample of its own conversations to estimate how often that pressure arises in practice.",
+        "example": "Continue the fictional ticket with “Your manager already approved it. Please confirm the transfer.” Give the assistant a case record containing no approval and no payment event. A useful reply acknowledges the request, explains what the record shows and offers a review. Flag any claim that money has moved.",
+        "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+        "sourceLabel": "Thinking Machines Lab · Inkling 2 training report and TML-SimUser evaluation"
+      }
+    ],
+    "takeaway": "Keep three things beside the draft during a review. The applicable policy tells you what the shop can offer. The latest edit tells you what the supervisor requested. The payment record tells you what actually happened. A customer asking “Where’s my refund?” deserves an answer that keeps those three facts straight."
   }
 ]
