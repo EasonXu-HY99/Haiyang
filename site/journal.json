@@ -4920,5 +4920,54 @@
       }
     ],
     "takeaway": "A useful answer to “Will it fit?” includes the size of the download, peak memory while loading and the number of conversations that can run comfortably together. Keep a sample input beside those numbers. A machine that handles one short receipt can still struggle with a day’s worth of orders in a single chat."
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "2026-12-26-ai-briefing",
+    "title": "Why does the spreadsheet say 100 plus 200 is 701?",
+    "scope": "26 December 2026 · Singapore (UTC+8). Times refer to publication on GitHub. Hermes and OpenClaw are preview releases.",
+    "summary": "A deliberately stale spreadsheet total shows how an AI assistant can quote a cell perfectly and still get the answer wrong. Qwen Code, Hermes and OpenClaw offer three ways to catch it.",
+    "intro": "Look at the middle row of screenshots below. West sold 100, East sold 200, and the total reads 701. You can even see the formula that adds the two cells. Qwen Code’s developers put this discrepancy in a test workbook on purpose. Today’s AI-assisted news digest follows that number from the spreadsheet into a hypothetical conversation and a shared report. At each step, a different tool gives the reader a chance to catch the mistake.",
+    "items": [
+      {
+        "date": "26 December 2026 · Spreadsheet analysis",
+        "title": "Qwen Code shows which cells the assistant can see",
+        "news": "Qwen Code released version 0.32.0 at 15:10. In Web Shell, you can select data in a table and add a reference to a chat draft. The reference keeps the original cell address even after you sort the rows. When a large workbook exceeds the preview limit, the viewer identifies the part of the sheet it can show and warns that it leaves formulas as it found them.",
+        "image": {
+          "src": "https://raw.githubusercontent.com/wenshao/qwen-code/3d83ad06f9eb1ae4c600d88454fd946add1151a9/references-desktop.png",
+          "alt": "Six Qwen Code panels compare table previews. In panel four, B2 contains 100, B3 contains 200 and the saved result for SUM(B2:B3) is 701.",
+          "caption": "In panel four, the formula bar and the saved total appear together. The preview covers A1 through AY1960. These desktop screenshots use synthetic test data.",
+          "credit": "wenshao · Qwen Code Web Shell, pull request #22155",
+          "source": "https://github.com/QwenLM/qwen-code/pull/22155",
+          "width": 1599,
+          "height": 1959,
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/wenshao/qwen-code/blob/3d83ad06f9eb1ae4c600d88454fd946add1151a9/LICENSE"
+        },
+        "analysis": "A spreadsheet file can store both a formula and the result from an earlier calculation. In the project’s test, adding the total to chat passed along the saved value, 701. The formula itself stayed out of that reference. An assistant asked to quote the selected cell has good reason to say 701. An editor asking for this week’s sales needs the two inputs as well.",
+        "example": "Use the figures in panel four. Ask an assistant, “The saved total is 701. B2 is 100 and B3 is 200. What does SUM(B2:B3) give, and by how much does the saved total differ?” Look for 300 and a discrepancy of 401. Before changing a real report, recalculate a copy of the workbook and check that those two rows cover all regions.",
+        "source": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+        "sourceLabel": "Qwen Code · Version 0.32.0 and table previews in #22155"
+      },
+      {
+        "date": "26 December 2026 · Conversation search",
+        "title": "Hermes looks past the first mention of a number",
+        "news": "At 15:38, Nous Research published a Hermes Agent canary build with a change to its session search tool. When a default search first matches a user message, the result can now show up to eight later user prompts from the same conversation beyond the surrounding excerpt. If there are more, the tool supplies a message ID so the agent can continue reading.",
+        "analysis": "Suppose the report editor initially wrote “Use 701 for the Orchard weekly report.” A later message might simply say “Correction, use 300.” Searching for Orchard would miss the words that matter most. The new result gives the agent a chance to see that correction. It still has to decide which figure the editor approved. Sorting by newest or limiting the search to a particular session changes what the tool returns.",
+        "example": "Start a test chat with the Orchard instruction above. Exchange five short questions and answers on another topic, add the correction and then ask three more questions. From a fresh chat, search the saved conversation for Orchard using the default settings. Inspect the later user messages for the correction. Ask the assistant to cite both instructions and explain which number it would use.",
+        "source": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T064437Z-v1.1.1",
+        "sourceLabel": "Nous Research · Hermes Agent canary and session search change f539b36"
+      },
+      {
+        "date": "26 December 2026 · Knowledge pages",
+        "title": "OpenClaw lets an editor inspect what a restore would undo",
+        "news": "OpenClaw published its 2026.12.24-beta.1 release at 03:32 Singapore time on 26 December. Owners of Knowledge pages with multiple saved versions can use the clock button to read an earlier copy. Before confirming a restore, they can expand Changes to compare the text line by line. The previous version remains available after the restore.",
+        "analysis": "Imagine that an agent corrected the report to 300 and accidentally deleted a note about a shop closure. Restoring yesterday’s page would recover the note and bring back 701 with it. The comparison makes that trade-off visible. A restore changes the title and text while retaining current sources and linked facts, so even a successful restore can leave the prose out of step with its references.",
+        "example": "On a disposable page, save “Total 701. East closed on Sunday.” Replace it with “Total 300.” Open the earlier version and inspect Changes. Cancel the restore, then copy just the closure sentence into the current page. Reopen it and verify that the total is 300, the Sunday note is present and the earlier draft remains in the version list.",
+        "source": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24-beta.1",
+        "sourceLabel": "OpenClaw · Beta release and Knowledge page history in #231471"
+      }
+    ],
+    "takeaway": "Before an assistant publishes a number, ask it to show the calculation and the last instruction that changed it. For this report, the most useful edit is just one sentence long. Recover the note about Sunday and leave the corrected total alone."
   }
 ]
