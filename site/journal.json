@@ -4871,5 +4871,54 @@
       }
     ],
     "takeaway": "Keep three things beside the draft during a review. The applicable policy tells you what the shop can offer. The latest edit tells you what the supervisor requested. The payment record tells you what actually happened. A customer asking “Where’s my refund?” deserves an answer that keeps those three facts straight."
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "2026-12-25-ai-briefing",
+    "title": "How much memory does a model really need?",
+    "scope": "25 December 2026 · Singapore (UTC+8). Times refer to the model upload and software releases, converted to Singapore time. Backfilled on 2026-12-26.",
+    "summary": "A 1.75 GB model file tells you what to download. Three releases show what else to measure at startup and as conversations grow.",
+    "intro": "You have 2 GB free and a model file that weighs 1.75 GB. Will it fit? If you mean space on disk, you can do the arithmetic. If you mean memory while answering a question about a photograph, you need more information. This AI-assisted news digest looks at three separate projects through the eyes of someone choosing a model, starting a server and keeping a conversation going.",
+    "items": [
+      {
+        "date": "25 December 2026 · Small models",
+        "title": "DomainMix combines sixteen models in one download",
+        "news": "At 07:02, inclusionAI uploaded the 0.8B edition of Uni-Merge DomainMix. The team took sixteen models that developers had adapted from the same Qwen3.5 base for tasks including document reading and programming. It used a method called ModuleFit to combine their weights without another round of training. The result is a single 1.75 GB file with weights stored in a 16-bit format.",
+        "analysis": "A shop that needs to read labels in several languages could try a single model before maintaining a collection of specialist tools. The team reports a rise from 24.03 to 28.90 over the base model on ThaiOCRBench, a test of text recognition. That comparison leaves open how often the merged model beats a dedicated reader on the shop’s own labels. Processing each image also takes working memory beyond the space occupied by the weights.",
+        "example": "Photograph a sample label reading “Lot 0071 · 12 pièces”. Ask the base model, DomainMix and a specialist reader to return the lot number and the quantity in English. Score the two fields separately. A response of “71, 12 pieces” gets the count right and loses the leading zeros the stock system needs. Record peak memory for each run at the same image resolution.",
+        "source": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+        "sourceLabel": "inclusionAI · DomainMix 16-in-1 model card and evaluation results"
+      },
+      {
+        "date": "25 December 2026 · Local inference",
+        "title": "llama.cpp skips an expensive read at startup",
+        "news": "At 02:41, llama.cpp published build b13698. It changes how the software opens a different kind of model. In a mixture of experts, a router selects a subset of experts for each token. A computer can run some layers on the GPU while keeping experts in system memory. In that configuration, llama.cpp now skips the request to read the entire memory-mapped file ahead of time.",
+        "analysis": "The old behavior could pull in gigabytes of weights for experts that the first question might never use. In one test described in change #35518, the contributor loaded an 11 GiB model on an Apple M5 with 32 GiB of memory. With direct I/O disabled, load time fell from 3.61 seconds to 1.18 seconds. The change leaves all-CPU and all-GPU setups alone. A reader waiting for an answer still has a reason to keep the stopwatch running.",
+        "example": "Compare the previous build and b13698 with the same model and GPU settings, keeping routed experts on the CPU. Start a timer when the server launches. Mark when it reports ready, then immediately ask “What is 17 times 6?” Mark the first visible token and check for 102. Repeat with a warm file cache. Did the first answer arrive sooner, or did some waiting move into the request?",
+        "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13698",
+        "sourceLabel": "llama.cpp · Build b13698 and startup measurements in #35518"
+      },
+      {
+        "date": "25 December 2026 · Serving long conversations",
+        "title": "vLLM compresses the part of the cache that keeps growing",
+        "news": "At 18:21, vLLM released version 0.36.0. As a model generates an answer, it can reuse calculations from earlier tokens by storing keys and values in a cache. Some models mix layers that look back over the whole conversation with layers that see only a recent window. A new option called nvfp4_swa_fp8 stores the full-history cache in four-bit NVFP4 and the sliding-window cache in eight-bit FP8.",
+        "image": {
+          "src": "https://raw.githubusercontent.com/vllm-project/vllm/v0.36.0/docs/assets/design/hybrid_kv_cache_manager/basic_grouping_example.png",
+          "alt": "The full-attention group holds seven blocks covering tokens 0 to 111. Each sliding-window group keeps two blocks covering tokens 80 to 111.",
+          "caption": "For 112 tokens, vLLM’s example allocates seven blocks in the yellow row and two in each green row. The new setting changes how much space the values in those blocks take up.",
+          "credit": "vLLM contributors · Hybrid KV Cache Manager",
+          "source": "https://github.com/vllm-project/vllm/blob/v0.36.0/docs/design/hybrid_kv_cache_manager.md",
+          "width": 586,
+          "height": 187,
+          "license": "Apache 2.0",
+          "licenseUrl": "https://github.com/vllm-project/vllm/blob/v0.36.0/LICENSE"
+        },
+        "analysis": "As a conversation grows, the yellow row keeps adding blocks while the green rows stay the same size. That makes the yellow row a natural place to save space. In the contributor’s test in #69031, North-Mini-Code-1.0-fp8 held about 1.44 times as many cached tokens across requests as it did with FP8 throughout. The maximum length for an individual request stayed at 200,000 tokens. A service might use that extra room to accommodate more readers at once. Answer quality and response time still need separate checks.",
+        "example": "Put order K41 near the start of a long sample chat and its replacement K14 near the end. Ask for the original and replacement codes in order. Run the same chats under both cache settings on compatible hardware. Increase the number of simultaneous chats until replies miss a chosen time limit or swap the codes. Compare the last passing counts.",
+        "source": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "sourceLabel": "vLLM · Version 0.36.0 and mixed-precision cache tests in #69031"
+      }
+    ],
+    "takeaway": "A useful answer to “Will it fit?” includes the size of the download, peak memory while loading and the number of conversations that can run comfortably together. Keep a sample input beside those numbers. A machine that handles one short receipt can still struggle with a day’s worth of orders in a single chat."
   }
 ]
